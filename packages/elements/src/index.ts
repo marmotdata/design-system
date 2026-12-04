@@ -100,6 +100,7 @@ export * from './components/tag/define.js';
 export * from './components/text/define.js';
 export * from './components/text-field/define.js';
 export * from './components/textarea/define.js';
+export * from './components/tile/define.js';
 export * from './components/timeline/define.js';
 export * from './components/toast/define.js';
 export * from './components/toolbar/define.js';

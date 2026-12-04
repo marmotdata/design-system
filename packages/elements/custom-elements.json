@@ -55102,6 +55102,294 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/tile/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Tiles are cards that are one target: a ready-made task to start from, an asset node in a list\nview of lineage, a way to begin. The whole tile is a button (or a link with `href`) with a short\ntitle, an optional icon or provider logo before it, one quiet line of `description` and an\noptional `meta` row for tags or a status pill. Lay tiles out in a grid; they never nest.\n\nA tile that picks one of a few options is a radio, not a button: use `mm-radio-group variant=\"tiles\"`\nso the group keeps radio semantics and arrow keys. A tile that toggles a choice of its own sets\n`pressed`; one that folds detail open beneath it sets `expanded`, which adds a chevron.\n\nThe tile's text is its accessible name, title first, so keep the description to one short line\nand the meta row to a few words. Hover darkens the border; tiles never lift. Selected (`pressed=\"true\"`) is the neutral selection fill with an ink border, never\nburnt sienna.\n\nKeyboard follows the WAI-ARIA button pattern (https://www.w3.org/WAI/ARIA/apg/patterns/button/):\nTab reaches the tile, Enter and Space activate it; a link tile activates with Enter.",
+          "name": "MmTile",
+          "cssParts": [
+            {
+              "description": "The native button or link.",
+              "name": "tile"
+            },
+            {
+              "description": "The title row.",
+              "name": "title"
+            },
+            {
+              "description": "The description line.",
+              "name": "description"
+            },
+            {
+              "description": "The meta row.",
+              "name": "meta"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The title.",
+              "name": ""
+            },
+            {
+              "description": "A leading mark, if you need more than `icon` or `provider`.",
+              "name": "icon"
+            },
+            {
+              "description": "Tags or a status pill under the description.",
+              "name": "meta"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }"
+            },
+            {
+              "kind": "field",
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "One quiet line under the title.",
+              "attribute": "description"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading Material Symbols icon name.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "provider",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading provider logo (for an asset), in place of `icon`.",
+              "attribute": "provider"
+            },
+            {
+              "kind": "field",
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Renders a link instead of a button.",
+              "attribute": "href"
+            },
+            {
+              "kind": "field",
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "target"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "pressed",
+              "type": {
+                "text": "'true' | 'false' | undefined"
+              },
+              "description": "For a tile that toggles a choice of its own: reflects aria-pressed and shows the selected state.",
+              "attribute": "pressed",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expanded",
+              "type": {
+                "text": "'true' | 'false' | undefined"
+              },
+              "description": "For a tile that folds detail open beneath it: reflects aria-expanded and adds a chevron.",
+              "attribute": "expanded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The id of the element `expanded` shows and hides.",
+              "attribute": "controls"
+            },
+            {
+              "kind": "field",
+              "name": "#tile",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasMeta",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onMeta",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "description",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "One quiet line under the title.",
+              "fieldName": "description"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading Material Symbols icon name.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "provider",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading provider logo (for an asset), in place of `icon`.",
+              "fieldName": "provider"
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Renders a link instead of a button.",
+              "fieldName": "href"
+            },
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "target"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "pressed",
+              "type": {
+                "text": "'true' | 'false' | undefined"
+              },
+              "description": "For a tile that toggles a choice of its own: reflects aria-pressed and shows the selected state.",
+              "fieldName": "pressed"
+            },
+            {
+              "name": "expanded",
+              "type": {
+                "text": "'true' | 'false' | undefined"
+              },
+              "description": "For a tile that folds detail open beneath it: reflects aria-expanded and adds a chevron.",
+              "fieldName": "expanded"
+            },
+            {
+              "name": "controls",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The id of the element `expanded` shows and hides.",
+              "fieldName": "controls"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-tile",
+          "customElement": true,
+          "summary": "A card that is one button or link: icon, title, description."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmTile",
+          "declaration": {
+            "name": "MmTile",
+            "module": "src/components/tile/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/timeline/class.ts",
       "declarations": [
         {
