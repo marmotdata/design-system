@@ -207,7 +207,7 @@
   .mm-code__copy {
     position: absolute; top: 8px; inset-inline-end: 8px; height: 24px; padding: 0 8px;
     font: 600 12px/1 var(--font-text); color: var(--mm-code-text);
-    background: transparent; border: 1px solid var(--mm-syn-comment); border-radius: var(--radius-sm); cursor: pointer;
+    background: transparent; border: 1px solid var(--mm-code-control-border); border-radius: var(--radius-sm); cursor: pointer;
   }
   .mm-code .k { color: var(--mm-syn-keyword); }
   .mm-code .f { color: var(--mm-syn-function); }

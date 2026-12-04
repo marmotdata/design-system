@@ -64,5 +64,9 @@ export const pairs: Pair[] = [
   { fg: 'mm-text-3', bg: 'mm-paper', kind: 'ui', where: 'Chart axes and context series' },
   { fg: 'mm-code-text', bg: 'mm-code-bg', kind: 'text', where: 'Editor text' },
   ...(['mm-syn-keyword', 'mm-syn-function', 'mm-syn-string', 'mm-syn-number', 'mm-syn-comment'] as const).map((fg) => ({ fg, bg: 'mm-code-bg', kind: 'text' as const, where: 'Syntax colour' })),
-  { fg: 'mm-syn-comment', bg: 'mm-code-bg', kind: 'ui', where: 'Code block copy button border (stand-in for token request 3)' },
+  { fg: 'mm-code-control-border', bg: 'mm-code-bg', kind: 'ui', where: 'Control borders on the code ground (copy button, editor search)' },
+  { fg: 'mm-code-control-border', bg: 'mm-code-bg', kind: 'text', where: 'Gutter line numbers' },
+  { fg: 'mm-code-danger', bg: 'mm-code-bg', kind: 'ui', where: 'Lint error underline and gutter mark' },
+  { fg: 'mm-code-text', bg: 'mm-code-selection', kind: 'text', where: 'Selected text and the chosen completion' },
+  ...(['mm-code-text', 'mm-syn-keyword', 'mm-syn-function', 'mm-syn-string', 'mm-syn-number', 'mm-syn-comment'] as const).map((fg) => ({ fg, bg: 'mm-code-line', kind: 'text' as const, where: 'Code on the active line' })),
 ];

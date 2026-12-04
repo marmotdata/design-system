@@ -76,8 +76,7 @@ export class MmCopyButton extends LitElement {
         letter-spacing: var(--tracking-label);
         color: var(--mm-code-text);
         background: transparent;
-        /* docs/open-items.md, item 3: mm-code-control-border does not exist yet; the comment colour stands in. */
-        border-color: var(--mm-syn-comment);
+        border-color: var(--mm-code-control-border);
         border-radius: var(--radius-sm);
       }
       :host([tone='code']:not([icon-only='false'])) mm-button::part(button) {

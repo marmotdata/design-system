@@ -1,8 +1,9 @@
 /**
  * The Marmot CodeMirror theme: the warm near-black code ground in both themes, Geist Mono,
  * and the `mm-syn-*` syntax colours. Every colour is a `var(--mm-…)` string, so the editor
- * follows the tokens without a rebuild. Selection, cursor, gutters, the active line and matching
- * brackets are mixed from `mm-code-text`, `mm-code-bg` and `mm-syn-keyword`.
+ * follows the tokens without a rebuild. Selection, the active line, hairlines, gutter numbers,
+ * panel controls and errors use the `mm-code-*` tokens; matching brackets and search matches are
+ * mixed from `mm-code-text` and `mm-syn-function`.
  *
  * Importing this module pulls in `@codemirror/view` and `@codemirror/language`. `mm-code-editor`
  * only loads it lazily; import it yourself only where you build your own CodeMirror view.
@@ -15,9 +16,9 @@ import type { Extension } from '@codemirror/state';
 const mix = (a: string, pct: number, b = 'transparent') => `color-mix(in oklab, var(${a}) ${pct}%, ${b.startsWith('--') ? `var(${b})` : b})`;
 
 /** Selection and the selected completion row: burnt sienna's code-ground keyword colour at low strength. */
-const selection = mix('--mm-syn-keyword', 30, '--mm-code-bg');
+const selection = 'var(--mm-code-selection)';
 /** Crimson lifted toward the code ink so the underline reads on the dark ground in Light as well as Peat. */
-export const codeDanger = mix('--mm-danger', 72, '--mm-code-text');
+export const codeDanger = 'var(--mm-code-danger)';
 /** Ochre for warnings on the code ground. */
 export const codeWarning = 'var(--mm-syn-function)';
 /** Slate for info diagnostics on the code ground. */
@@ -52,16 +53,16 @@ export const marmotEditorThemeSpec: Record<string, Record<string, string>> = {
     backgroundColor: selection,
   },
   '.cm-selectionMatch': { backgroundColor: mix('--mm-code-text', 12) },
-  '.cm-activeLine': { backgroundColor: mix('--mm-code-text', 5) },
+  '.cm-activeLine': { backgroundColor: 'var(--mm-code-line)' },
   '.cm-gutters': {
     backgroundColor: 'var(--mm-code-bg)',
-    color: 'var(--mm-syn-comment)',
+    color: 'var(--mm-code-control-border)',
     border: 'none',
     borderStartStartRadius: 'inherit',
     borderEndStartRadius: 'inherit',
   },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 8px 0 16px', minWidth: '2.5ch' },
-  '.cm-activeLineGutter': { backgroundColor: mix('--mm-code-text', 5), color: 'var(--mm-code-text)' },
+  '.cm-activeLineGutter': { backgroundColor: 'var(--mm-code-line)', color: 'var(--mm-code-text)' },
   '&.cm-focused .cm-matchingBracket': {
     backgroundColor: mix('--mm-code-text', 16),
     outline: `1px solid ${mix('--mm-code-text', 45)}`,
@@ -78,14 +79,14 @@ export const marmotEditorThemeSpec: Record<string, Record<string, string>> = {
     color: 'var(--mm-code-text)',
   },
   '.cm-panels': { backgroundColor: 'var(--mm-code-bg)', color: 'var(--mm-code-text)' },
-  '.cm-panels.cm-panels-bottom': { borderTop: `1px solid ${mix('--mm-code-text', 18)}` },
-  '.cm-panels.cm-panels-top': { borderBottom: `1px solid ${mix('--mm-code-text', 18)}` },
+  '.cm-panels.cm-panels-bottom': { borderTop: '1px solid var(--mm-code-rule)' },
+  '.cm-panels.cm-panels-top': { borderBottom: '1px solid var(--mm-code-rule)' },
   '.cm-searchMatch': { backgroundColor: mix('--mm-syn-function', 28), outline: `1px solid ${mix('--mm-syn-function', 60)}` },
   '.cm-searchMatch.cm-searchMatch-selected': { backgroundColor: selection },
   '.cm-textfield': {
     backgroundColor: 'var(--mm-code-bg)',
     color: 'var(--mm-code-text)',
-    border: '1px solid var(--mm-syn-comment)',
+    border: '1px solid var(--mm-code-control-border)',
     borderRadius: 'var(--radius-sm)',
     font: 'var(--text-mono-dense)',
   },
@@ -93,7 +94,7 @@ export const marmotEditorThemeSpec: Record<string, Record<string, string>> = {
     backgroundImage: 'none',
     backgroundColor: 'transparent',
     color: 'var(--mm-code-text)',
-    border: '1px solid var(--mm-syn-comment)',
+    border: '1px solid var(--mm-code-control-border)',
     borderRadius: 'var(--radius-sm)',
     font: 'var(--text-label)',
   },
@@ -102,7 +103,7 @@ export const marmotEditorThemeSpec: Record<string, Record<string, string>> = {
   '.cm-tooltip': {
     backgroundColor: 'var(--mm-code-bg)',
     color: 'var(--mm-code-text)',
-    border: `1px solid ${mix('--mm-code-text', 22)}`,
+    border: '1px solid var(--mm-code-rule)',
     borderRadius: 'var(--radius-sm)',
     boxShadow: 'var(--shadow-float)',
     font: 'var(--text-mono-dense)',
@@ -146,7 +147,7 @@ export const marmotEditorThemeSpec: Record<string, Record<string, string>> = {
   '.cm-completionInfo': {
     backgroundColor: 'var(--mm-code-bg)',
     color: 'var(--mm-code-text)',
-    border: `1px solid ${mix('--mm-code-text', 22)}`,
+    border: '1px solid var(--mm-code-rule)',
     borderRadius: 'var(--radius-sm)',
     padding: '6px 8px',
     font: 'var(--text-caption)',

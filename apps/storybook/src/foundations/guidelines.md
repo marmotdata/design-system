@@ -88,7 +88,7 @@ Every value is a CSS custom property named after its token (`--mm-text`, `--mm-p
 | Slate | `mm-info` | #506775 | #93aab8 | Running, informational, people |
 | Crimson | `mm-danger` | #a83634 | #ef8a84 | Failed, denied, destructive |
 
-Each status has a `-soft` fill (`mm-success-soft`, `mm-warning-soft`, `mm-info-soft`, `mm-danger-soft`): the same hue at about 95% lightness. Text on a soft fill uses `mm-text` or the status text colour, never a lighter step. The editor has its own fixed set: `mm-code-bg` #171513 with `mm-code-text` and the `mm-syn-*` syntax colours.
+Each status has a `-soft` fill (`mm-success-soft`, `mm-warning-soft`, `mm-info-soft`, `mm-danger-soft`): the same hue at about 95% lightness. Text on a soft fill uses `mm-text` or the status text colour, never a lighter step. The editor has its own fixed set, the same in both themes because the code ground is dark in both: `mm-code-bg` #171513 with `mm-code-text` and the `mm-syn-*` syntax colours (`keyword`, `function` for functions, types and keys, `string`, `number`, `comment`), plus `mm-code-selection` (selected text, the chosen completion), `mm-code-line` (the active line), `mm-code-rule` (hairlines), `mm-code-control-border` (control borders and gutter numbers) and `mm-code-danger` (lint errors; warnings use `mm-syn-function`, notes `mm-syn-number`). Any CodeMirror view takes them all from `@marmotdata/elements/codemirror-theme.js` (`marmotEditor`) rather than its own palette.
 
 Lineage: these values refine Marmot's existing earthy palette. The old `earthy-terracotta-700` maps to `mm-primary` and `earthy-brown-50` maps to `mm-paper`. If an existing screen uses an `earthy-*` class, translate it to the nearest semantic token rather than keeping the old value.
 

@@ -21,7 +21,8 @@ const groups: [string, (n: string) => boolean][] = [
 /** The background a token is read against, for the ratio column. */
 const against = (n: string) =>
   /-soft$|paper|surface|raised|sunken|rule|tint|contour/.test(n) && !n.startsWith('mm-contour') ? null
-  : n.startsWith('mm-syn') || n === 'mm-code-text' ? 'mm-code-bg'
+  : n === 'mm-code-bg' || n === 'mm-code-selection' || n === 'mm-code-line' || n === 'mm-code-rule' ? null
+  : n.startsWith('mm-syn') || n.startsWith('mm-code-') ? 'mm-code-bg'
   : n === 'mm-on-primary' ? 'mm-primary-fill'
   : n === 'mm-on-inverse' ? 'mm-text'
   : n.endsWith('-fill') || n.endsWith('-hover') || n === 'mm-code-bg' ? null
