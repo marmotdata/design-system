@@ -31,3 +31,4 @@ support-agent monitor-heart space-dashboard
 123 match-case toggle-on data-array calendar-clock
 unfold-less density-small
 notifications-active
+undo fingerprint
