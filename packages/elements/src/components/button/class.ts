@@ -13,6 +13,11 @@ import '@marmotdata/icons/define.js';
  *
  * Icon-only buttons need `label`, which is announced and shown as a tooltip.
  *
+ * `text` is a quiet button set in line with the text it follows: ink-2 with a hairline underline,
+ * no box. Use it for small in-place actions such as "Show more" or "Show all 12 runs", with
+ * `expanded` when it folds content open or shut. It is an action, so it never navigates: a
+ * destination is an `mm-link`.
+ *
  * @tagname mm-button
  * @summary Triggers one action.
  * @slot - The label.
@@ -110,6 +115,29 @@ export class MmButton extends LitElement {
       .danger:active {
         background: color-mix(in oklab, var(--mm-danger-fill), var(--mm-code-bg) 14%);
       }
+      :host([variant='text']) {
+        vertical-align: baseline;
+      }
+      .text {
+        height: auto;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        gap: var(--space-1);
+        color: var(--mm-text-2);
+        font: var(--text-dense);
+        text-decoration: underline var(--mm-rule);
+        text-underline-offset: 3px;
+      }
+      :host([size='sm']) .text {
+        padding: 0;
+        font: var(--text-caption);
+      }
+      .text:hover,
+      .text:active {
+        color: var(--mm-text);
+        text-decoration-color: currentColor;
+      }
       .btn[aria-disabled='true'] {
         opacity: 0.5;
         cursor: not-allowed;
@@ -129,6 +157,10 @@ export class MmButton extends LitElement {
       }
       .danger[aria-disabled='true'] {
         background: var(--mm-danger-fill);
+      }
+      .text[aria-disabled='true'] {
+        color: var(--mm-text-2);
+        text-decoration-color: var(--mm-rule);
       }
       .label {
         display: inline-flex;
@@ -183,8 +215,8 @@ export class MmButton extends LitElement {
     `,
   ];
 
-  /** `primary`, `secondary` (default), `ghost` or `danger`. */
-  @property({ reflect: true }) accessor variant: 'primary' | 'secondary' | 'ghost' | 'danger' = 'secondary';
+  /** `primary`, `secondary` (default), `ghost`, `danger` or `text` (an underlined in-line action such as "Show more"). */
+  @property({ reflect: true }) accessor variant: 'primary' | 'secondary' | 'ghost' | 'danger' | 'text' = 'secondary';
   /** `md` (36px, default) or `sm` (30px). */
   @property({ reflect: true }) accessor size: 'md' | 'sm' = 'md';
   /** Leading Material Symbols icon name. Required for `danger`. */

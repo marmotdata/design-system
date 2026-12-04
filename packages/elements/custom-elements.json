@@ -5109,7 +5109,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Buttons trigger one action, labelled with a verb plus an object (\"Run query\", \"Add plugin\",\n\"Delete asset\"). One primary per view region. Danger buttons always carry an icon and a word\nnaming what is destroyed. Hover changes colour only: buttons never lift or scale, and labels\nnever end in \"→\".\n\nIcon-only buttons need `label`, which is announced and shown as a tooltip.",
+          "description": "Buttons trigger one action, labelled with a verb plus an object (\"Run query\", \"Add plugin\",\n\"Delete asset\"). One primary per view region. Danger buttons always carry an icon and a word\nnaming what is destroyed. Hover changes colour only: buttons never lift or scale, and labels\nnever end in \"→\".\n\nIcon-only buttons need `label`, which is announced and shown as a tooltip.\n\n`text` is a quiet button set in line with the text it follows: ink-2 with a hairline underline,\nno box. Use it for small in-place actions such as \"Show more\" or \"Show all 12 runs\", with\n`expanded` when it folds content open or shut. It is an action, so it never navigates: a\ndestination is an `mm-link`.",
           "name": "MmButton",
           "cssParts": [
             {
@@ -5162,10 +5162,10 @@
               "kind": "field",
               "name": "variant",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost' | 'danger'"
+                "text": "'primary' | 'secondary' | 'ghost' | 'danger' | 'text'"
               },
               "default": "'secondary'",
-              "description": "`primary`, `secondary` (default), `ghost` or `danger`.",
+              "description": "`primary`, `secondary` (default), `ghost`, `danger` or `text` (an underlined in-line action such as \"Show more\").",
               "attribute": "variant",
               "reflects": true
             },
@@ -5392,10 +5392,10 @@
             {
               "name": "variant",
               "type": {
-                "text": "'primary' | 'secondary' | 'ghost' | 'danger'"
+                "text": "'primary' | 'secondary' | 'ghost' | 'danger' | 'text'"
               },
               "default": "'secondary'",
-              "description": "`primary`, `secondary` (default), `ghost` or `danger`.",
+              "description": "`primary`, `secondary` (default), `ghost`, `danger` or `text` (an underlined in-line action such as \"Show more\").",
               "fieldName": "variant"
             },
             {

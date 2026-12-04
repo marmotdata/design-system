@@ -21,7 +21,7 @@ const meta: Meta<Args> = {
   component: 'mm-button',
   args: { variant: 'primary', size: 'md', icon: '', label: '', disabled: false, loading: false, text: 'Run query' },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'danger'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'danger', 'text'] },
     size: { control: 'inline-radio', options: ['md', 'sm'] },
     text: { name: 'label text (slot)' },
   },
@@ -61,6 +61,35 @@ export const Primary: Story = { args: { icon: 'play-arrow' } };
 export const Secondary: Story = { args: { variant: 'secondary', text: 'Add plugin', icon: 'add' } };
 export const Ghost: Story = { args: { variant: 'ghost', text: 'View lineage', icon: 'account-tree' } };
 export const Danger: Story = { args: { variant: 'danger', text: 'Delete asset', icon: 'delete' } };
+export const Text: Story = {
+  name: 'Text: an in-line action such as Show more',
+  render: () => {
+    const toggle = (e: Event) => {
+      const b = e.currentTarget as HTMLElement & { expanded?: string };
+      const open = b.expanded !== 'true';
+      b.expanded = open ? 'true' : 'false';
+      b.textContent = open ? 'Show less' : 'Show 9 more columns';
+      (b.closest('div')!.querySelector('#more') as HTMLElement).hidden = !open;
+    };
+    return html`<div style="display:grid;gap:var(--space-2);justify-items:start;font:var(--text-dense);color:var(--mm-text)">
+      <span>order_id, customer_id, placed_at</span>
+      <span id="more" hidden>status, currency, total_amount, discount, shipping, tax, updated_at, source, region</span>
+      <mm-button variant="text" expanded="false" controls="more" @click=${toggle}>Show 9 more columns</mm-button>
+      <mm-button variant="text" size="sm">Show all 12 runs</mm-button>
+    </div>`;
+  },
+  play: async ({ canvasElement }) => {
+    const btn = canvasElement.querySelector('mm-button')!;
+    const inner = btn.shadowRoot!.querySelector('button')!;
+    await tab();
+    await expect(deepActive()).toBe(inner);
+    await press('{Enter}');
+    await expect(inner).toHaveAttribute('aria-expanded', 'true');
+    await expect(canvasElement.querySelector('#more')).not.toHaveAttribute('hidden');
+    await press('{Space}');
+    await expect(inner).toHaveAttribute('aria-expanded', 'false');
+  },
+};
 export const ProviderLogo: Story = {
   name: 'Provider logo on a filled button (mono)',
   render: () => html`<div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
@@ -89,6 +118,7 @@ export const AllVariants: Story = {
       <mm-button variant="secondary" icon="add">Add plugin</mm-button>
       <mm-button variant="ghost" icon="account-tree">View lineage</mm-button>
       <mm-button variant="danger" icon="delete">Delete asset</mm-button>
+      <mm-button variant="text">Show more</mm-button>
       <mm-button variant="secondary" size="sm" icon="play-arrow">Run now</mm-button>
       <mm-button variant="ghost" icon="content-copy" label="Copy MRN"></mm-button>
     </div>`,
@@ -110,7 +140,8 @@ export const Hover: Story = {
     html`<div style="display:flex;gap:var(--space-2)">
       <mm-button variant="primary">Run query</mm-button><mm-button variant="secondary">Add plugin</mm-button
       ><mm-button variant="ghost">View lineage</mm-button
-      ><mm-button variant="danger" icon="delete">Delete asset</mm-button>
+      ><mm-button variant="danger" icon="delete">Delete asset</mm-button
+      ><mm-button variant="text">Show more</mm-button>
     </div>`,
 };
 export const Active: Story = { parameters: { pseudo: { active: true } }, render: Hover.render };
@@ -127,7 +158,8 @@ export const Disabled: Story = {
       <mm-button variant="primary" disabled>Run query</mm-button
       ><mm-button variant="secondary" disabled>Add plugin</mm-button
       ><mm-button variant="ghost" disabled>View lineage</mm-button
-      ><mm-button variant="danger" icon="delete" disabled>Delete asset</mm-button>
+      ><mm-button variant="danger" icon="delete" disabled>Delete asset</mm-button
+      ><mm-button variant="text" disabled>Show more</mm-button>
     </div>`,
 };
 export const Loading: Story = { args: { loading: true, text: 'Running query' } };
