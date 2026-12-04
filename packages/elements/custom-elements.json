@@ -26287,6 +26287,365 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/instructions/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Numbered instructions a person follows in order outside the current screen, such as setting up an\nexisting GitHub App: copy this URL, then paste the App ID, then upload the key. Each step is an\n`mm-instruction` with a short heading and whatever it needs beneath (fields, a copy button, a\ncaption). It is an ordered list: the numbers are drawn for sight and assistive technology reads the\nposition from the list itself.\n\nWhen the page can check the steps (a value entered, a file uploaded), set `state` on each\n`mm-instruction` (`done`, `current` or `upcoming`). A rail then joins the numbers on the left,\nburnt sienna up to the current step, and finished steps fold away to their heading and a one-line\nsummary with an Edit button. Steps the page can't check stay stateless, and a list with no states\nlooks exactly as before.\n\nUse `mm-stepper` instead for a multi-page flow that tracks progress, and a plain stack for a form\nwhose fields can be filled in any order. Don't number fewer than two steps.",
+          "name": "MmInstructions",
+          "cssProperties": [
+            {
+              "description": "Space between steps.",
+              "name": "--mm-instructions-gap",
+              "default": "var(--space-8)"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The wrapper that stacks the steps.",
+              "name": "list"
+            }
+          ],
+          "slots": [
+            {
+              "description": "`mm-instruction` elements.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "#observer",
+              "privacy": "private",
+              "type": {
+                "text": "MutationObserver | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#sync",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-instructions",
+          "customElement": true,
+          "summary": "Numbered steps a person follows in order."
+        },
+        {
+          "kind": "class",
+          "description": "One step in an `mm-instructions` list: its number, a short heading saying what to do (\"Paste the\nApp ID and client ID\") and the content that does it beneath. The number is set by the list.\n\nWith `state`, the step shows where the person is. `done` draws a filled marker with a check and\nfolds the step to its heading, the `summary` line (\"App ID 1284019\") and an Edit button that opens\nit again; `current` draws a burnt-sienna outline round the number and has `aria-current=\"step\"`;\n`upcoming` shows only the heading until `open` is set. Each state is also given as a word to\nassistive technology. A step that loses focus while it is still being typed in stays open until\nfocus leaves it, so it never folds under the cursor.",
+          "name": "MmInstruction",
+          "cssParts": [
+            {
+              "description": "The number, or the check when done.",
+              "name": "marker"
+            },
+            {
+              "description": "The heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The one-line summary of a done step.",
+              "name": "summary"
+            },
+            {
+              "description": "The wrapper around the content.",
+              "name": "content"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The step's content: fields, a copy button, a caption.",
+              "name": ""
+            },
+            {
+              "description": "The heading, if it needs markup. Otherwise use `heading`.",
+              "name": "heading"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What to do in this step, in a few words and sentence case.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The step's number, starting at 1. Set by `mm-instructions`.",
+              "attribute": "index",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "MmInstructionState | undefined"
+              },
+              "description": "Where the person is: `done`, `current` or `upcoming`. Leave it unset for steps the page can't check.",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "One line shown under the heading once the step is done, such as \"App ID 1284019\".",
+              "attribute": "summary"
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the content of a done or upcoming step. Edit and Close set it.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rail",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `mm-instructions` when any step has a state, to draw the rail.",
+              "attribute": "rail",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "last",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `mm-instructions` on the final step, which has no rail below it.",
+              "attribute": "last",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#filled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#held",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Kept open while focus is inside, so a step never folds under the cursor."
+            },
+            {
+              "kind": "field",
+              "name": "#offStrings",
+              "privacy": "private",
+              "type": {
+                "text": "() => void | undefined"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "description": "Moves focus to the step's heading, for example after the step before it is finished."
+            },
+            {
+              "kind": "field",
+              "name": "#onFocusOut",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#folds",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "description": "Whether the state alone would hide the content."
+            },
+            {
+              "kind": "field",
+              "name": "#toggle",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#onContent",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#word",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "Edit or Close was pressed on a done step.",
+              "name": "mm-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What to do in this step, in a few words and sentence case.",
+              "fieldName": "heading"
+            },
+            {
+              "name": "index",
+              "type": {
+                "text": "number"
+              },
+              "default": "0",
+              "description": "The step's number, starting at 1. Set by `mm-instructions`.",
+              "fieldName": "index"
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "MmInstructionState | undefined"
+              },
+              "description": "Where the person is: `done`, `current` or `upcoming`. Leave it unset for steps the page can't check.",
+              "fieldName": "state"
+            },
+            {
+              "name": "summary",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "One line shown under the heading once the step is done, such as \"App ID 1284019\".",
+              "fieldName": "summary"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the content of a done or upcoming step. Edit and Close set it.",
+              "fieldName": "open"
+            },
+            {
+              "name": "rail",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `mm-instructions` when any step has a state, to draw the rail.",
+              "fieldName": "rail"
+            },
+            {
+              "name": "last",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by `mm-instructions` on the final step, which has no rail below it.",
+              "fieldName": "last"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-instruction",
+          "customElement": true,
+          "summary": "One numbered step: a heading and its content."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmInstructions",
+          "declaration": {
+            "name": "MmInstructions",
+            "module": "src/components/instructions/class.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MmInstruction",
+          "declaration": {
+            "name": "MmInstruction",
+            "module": "src/components/instructions/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/kbd/class.ts",
       "declarations": [
         {

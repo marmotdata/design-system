@@ -41,6 +41,7 @@ export * from './components/file-drop/define.js';
 export * from './components/filter-pill/define.js';
 export * from './components/form-field/define.js';
 export * from './components/hover-card/define.js';
+export * from './components/instructions/define.js';
 export * from './components/kbd/define.js';
 export * from './components/key-value-editor/define.js';
 export * from './components/kpi-tile/define.js';
