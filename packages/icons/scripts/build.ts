@@ -2,7 +2,7 @@
  * Builds the offline icon data for @marmotdata/icons. Icons are never fetched at runtime:
  * self-hosted Marmot can run without internet access.
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,22 @@ const monogram = readFileSync(join(here, '../../tokens/source/logos/marmot-monog
 const [minX, minY, mw, mh] = monogram.match(/viewBox="([^"]+)"/)![1]!.split(/\s+/).map(Number) as [number, number, number, number];
 const monogramBody = monogram.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/<path /g, '<path fill="currentColor" ');
 sets.marmot = { prefix: 'marmot', icons: { monogram: { body: `<g transform="translate(${-minX} ${-minY})">${monogramBody}</g>`, width: mw, height: mh } } };
+
+// Official marks no icon set carries (Apache Pinot, Confluent, AWS and Google Cloud service icons), kept as optimised
+// SVGs in src/marks. THIRD-PARTY-NOTICES.md lists each file's source and licence.
+const marksDir = join(here, '../src/marks');
+sets.marks = { prefix: 'marks', icons: {} };
+for (const file of readdirSync(marksDir).filter((f) => f.endsWith('.svg'))) {
+  const svg = readFileSync(join(marksDir, file), 'utf8');
+  if (/<image|data:/.test(svg)) throw new Error(`marks/${file} embeds a raster image`);
+  const [x, y, w, h] = svg.match(/viewBox="([^"]+)"/)![1]!.split(/\s+/).map(Number) as [number, number, number, number];
+  const rootFill = svg.match(/^<svg[^>]*\sfill="([^"]+)"/)?.[1];
+  let body = svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+  if (rootFill) body = `<g fill="${rootFill}">${body}</g>`;
+  // Marks centred in a square viewBox start off the origin; the renderer's viewBox always starts at 0 0.
+  if (x || y) body = `<g transform="translate(${-x} ${-y})">${body}</g>`;
+  sets.marks.icons[file.replace(/\.svg$/, '')] = { body, width: w, height: h };
+}
 
 export interface IconData { body: string; width: number; height: number }
 
