@@ -38764,7 +38764,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "One option in an `mm-radio-group`. The slotted text is the label; `description` adds a second\nline. The group manages `checked`, focus and keyboard.",
+          "description": "One option in an `mm-radio-group`. The slotted text is the label; `description` adds a second\nline. The group manages `checked`, focus and keyboard, and sets `tile` when it has\n`variant=\"tiles\"`.\n\n`meta` holds a short tag, such as \"Recommended\" on the one option most people should pick. It\nsits at the end of the title line when both fit; when they do not, it moves onto its own line\nunder the title, so it never squeezes the title or breaks it mid-word. Its text is part of the\noption's accessible name, so keep it to a word or two, and give at most one option in a group\na \"Recommended\" tag.\n\nIn a tiles group, give every option a one-line `description` of similar length so the tiles\nread as a set.",
           "name": "MmRadio",
           "cssParts": [
             {
@@ -38776,6 +38776,10 @@
               "name": "label"
             },
             {
+              "description": "The meta wrapper after the title.",
+              "name": "meta"
+            },
+            {
               "description": "The description line.",
               "name": "description"
             }
@@ -38784,6 +38788,10 @@
             {
               "description": "The option label.",
               "name": ""
+            },
+            {
+              "description": "A short tag after the title, such as a \"Recommended\" `mm-tag`.",
+              "name": "meta"
             }
           ],
           "members": [
@@ -38835,6 +38843,31 @@
               },
               "default": "false",
               "description": "Set by the group when the whole group is disabled."
+            },
+            {
+              "kind": "field",
+              "name": "tile",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by the group when it has `variant=\"tiles\"`: draws the option as a bordered tile.",
+              "attribute": "tile",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#hasMeta",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#onMeta",
+              "privacy": "private"
             }
           ],
           "attributes": [
@@ -38872,6 +38905,15 @@
               "default": "''",
               "description": "A second line under the label.",
               "fieldName": "description"
+            },
+            {
+              "name": "tile",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set by the group when it has `variant=\"tiles\"`: draws the option as a bordered tile.",
+              "fieldName": "tile"
             }
           ],
           "superclass": {
@@ -38884,7 +38926,7 @@
         },
         {
           "kind": "class",
-          "description": "Radio groups pick exactly one of a few options that are all worth seeing at once: a refresh\nschedule, a sampling strategy, a lineage depth. For more than five options, use a select. The\ngroup label works as a legend: it names the group and sits above it in the label style.\n\nKeyboard follows the WAI-ARIA radio group pattern\n(https://www.w3.org/WAI/ARIA/apg/patterns/radio/): Tab enters the group on the chosen option (or\nthe first), arrow keys move and choose (Left and Right swap in right-to-left), Space chooses the\nfocused option, and Tab leaves the group. `orientation` only changes the layout.\n\nForm-associated: submits the chosen `value` under `name`. `required` means one must be chosen.\nThe `value` attribute, or the `checked` attribute on an `mm-radio`, is the default the form\nresets to.",
+          "description": "Radio groups pick exactly one of a few options that are all worth seeing at once: a refresh\nschedule, a sampling strategy, a lineage depth. For more than five options, use a select. The\ngroup label works as a legend: it names the group and sits above it in the label style.\n\nKeyboard follows the WAI-ARIA radio group pattern\n(https://www.w3.org/WAI/ARIA/apg/patterns/radio/): Tab enters the group on the chosen option (or\nthe first), arrow keys move and choose (Left and Right swap in right-to-left), Space chooses the\nfocused option, and Tab leaves the group. `orientation` only changes the layout.\n\n`variant=\"tiles\"` draws each option as a bordered tile, with a 600 title and the description\nbeneath: for a choice that leads a form, such as how a task starts. The number of options sets\nthe grid, so no tile sits alone on a row: two or three side by side, four in two rows of two, and\nfive or more one under another. A group too narrow for its columns stacks the tiles. The keyboard\nand semantics are the same. For tiles that act at once rather than choose, use `mm-tile`.\n\nForm-associated: submits the chosen `value` under `name`. `required` means one must be chosen.\nThe `value` attribute, or the `checked` attribute on an `mm-radio`, is the default the form\nresets to.",
           "name": "MmRadioGroup",
           "cssParts": [
             {
@@ -38930,6 +38972,17 @@
               "default": "'vertical'",
               "description": "`vertical` (default) or `horizontal` layout. Arrow keys work in both directions either way.",
               "attribute": "orientation",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "'list' | 'tiles'"
+              },
+              "default": "'list'",
+              "description": "`list` (default) or `tiles`: each option a bordered tile, in a grid the number of options sets.",
+              "attribute": "variant",
               "reflects": true
             },
             {
@@ -39714,6 +39767,15 @@
               "default": "'vertical'",
               "description": "`vertical` (default) or `horizontal` layout. Arrow keys work in both directions either way.",
               "fieldName": "orientation"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'list' | 'tiles'"
+              },
+              "default": "'list'",
+              "description": "`list` (default) or `tiles`: each option a bordered tile, in a grid the number of options sets.",
+              "fieldName": "variant"
             },
             {
               "name": "label",

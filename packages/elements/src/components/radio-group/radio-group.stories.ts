@@ -5,6 +5,7 @@ import { deepActive, press, tab } from '../../../../../apps/storybook/src/suppor
 import { themes } from '../../../../../apps/storybook/src/support/themes.ts';
 import '@marmotdata/elements/radio-group.js';
 import '@marmotdata/elements/button.js';
+import '@marmotdata/elements/tag.js';
 
 type Args = { label: string; help: string; error: string; value: string; orientation: string; required: boolean; disabled: boolean };
 
@@ -68,6 +69,149 @@ export const Horizontal: Story = {
   render: (a) => html`<mm-radio-group label=${a.label} value=${a.value} orientation="horizontal">
     <mm-radio value="1">1 hop</mm-radio><mm-radio value="2">2 hops</mm-radio><mm-radio value="3">3 hops</mm-radio><mm-radio value="all">All</mm-radio>
   </mm-radio-group>`,
+};
+export const Tiles: Story = {
+  name: 'Tiles: a choice that leads a form',
+  render: () => html`<div style="max-width:720px">
+    <mm-radio-group label="When does this task run?" hide-label variant="tiles" value="schedule">
+      <mm-radio value="manual" description="Only when someone runs it.">Manually</mm-radio>
+      <mm-radio value="schedule" description="Every day, week or month, or once.">On a schedule</mm-radio>
+      <mm-radio value="event" description="When a run fails or an alert fires.">When something happens</mm-radio>
+    </mm-radio-group>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const group = canvasElement.querySelector('mm-radio-group')!;
+    const radios = Array.from(canvasElement.querySelectorAll('mm-radio'));
+    await expect(radios.every((r) => r.hasAttribute('tile'))).toBe(true);
+    await expect(group.shadowRoot!.querySelector('[role="radiogroup"]')).not.toBeNull();
+    await tab();
+    await expect(deepActive()).toBe(radios[1]);
+    await press('{ArrowRight}');
+    await expect(group.value).toBe('event');
+    await expect(radios[2]).toHaveAttribute('aria-checked', 'true');
+    await press('{ArrowLeft}{ArrowLeft}');
+    await expect(group.value).toBe('manual');
+  },
+};
+export const TilesWithMeta: Story = {
+  name: 'Tiles: a Recommended tag in the meta slot',
+  render: () => html`<div style="max-width:560px">
+    <mm-radio-group label="How Marmot connects to GitHub" variant="tiles" value="app">
+      <mm-radio value="app" description="Pick repositories once; access renews itself."
+        >GitHub App<mm-tag slot="meta">Recommended</mm-tag></mm-radio
+      >
+      <mm-radio value="token" description="Paste a personal access token you manage yourself.">Personal access token</mm-radio>
+    </mm-radio-group>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const [app, token] = Array.from(canvasElement.querySelectorAll('mm-radio'));
+    const meta = app!.shadowRoot!.querySelector('[part="meta"]')!;
+    const label = app!.shadowRoot!.querySelector('[part="label"]')!;
+    await expect(getComputedStyle(meta).display).not.toBe('none');
+    // On the title line, after the title.
+    await expect(Math.abs(meta.getBoundingClientRect().top - label.getBoundingClientRect().top)).toBeLessThan(8);
+    await expect(meta.getBoundingClientRect().left).toBeGreaterThan(label.getBoundingClientRect().left);
+    await expect(getComputedStyle(token!.shadowRoot!.querySelector('[part="meta"]')!).display).toBe('none');
+  },
+};
+const kubernetes = html`
+  <mm-radio value="marmot" description="Nothing to paste. Set Kubernetes to trust this pipeline.">Marmot's identity</mm-radio>
+  <mm-radio value="in-cluster" description="Nothing to create. Uses the service account Marmot runs as."
+    >This cluster's service account<mm-tag slot="meta">Recommended</mm-tag></mm-radio
+  >
+  <mm-radio value="token" description="Paste a server URL and a token.">API server and token</mm-radio>
+  <mm-radio value="kubeconfig" description="Point to a kubeconfig on the server.">Kubeconfig file</mm-radio>
+`;
+
+/** True when no word of the option's title is split across two lines. */
+function wordsWhole(radio: Element): boolean {
+  const walker = document.createTreeWalker(radio, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.parentElement?.closest('[slot="meta"]')) continue;
+    const text = node.textContent ?? '';
+    for (const match of text.matchAll(/\S+/g)) {
+      const range = document.createRange();
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const tops = new Set(Array.from(range.getClientRects()).map((r) => Math.round(r.top)));
+      if (tops.size > 1) return false;
+    }
+  }
+  return true;
+}
+
+/** The tag is beside the title on its first line, or on a line of its own under it. */
+async function tagBesideOrUnder(radio: Element) {
+  const meta = radio.shadowRoot!.querySelector('[part="meta"]')!.getBoundingClientRect();
+  const label = radio.shadowRoot!.querySelector('[part="label"]')!.getBoundingClientRect();
+  const beside = Math.abs(meta.top - label.top) < 8 && meta.left >= label.right - 1;
+  const under = meta.top >= label.bottom - 1;
+  await expect(beside || under).toBe(true);
+}
+
+export const TilesNarrowWithMeta: Story = {
+  name: 'Tiles: a tag that does not fit moves under the title',
+  render: () => html`<div style="display:grid;gap:var(--space-6)">
+    ${[720, 560, 420, 280].map(
+      (w) => html`<div style="width:${w}px">
+        <mm-radio-group label="How should Marmot sign in to Kubernetes?" variant="tiles" value="in-cluster">${kubernetes}</mm-radio-group>
+      </div>`
+    )}
+  </div>`,
+  play: async ({ canvasElement }) => {
+    for (const radio of Array.from(canvasElement.querySelectorAll('mm-radio'))) {
+      await expect(wordsWhole(radio)).toBe(true);
+      if (radio.querySelector('[slot="meta"]')) await tagBesideOrUnder(radio);
+    }
+    // At 280px the tiles stack and the tag still never squeezes the title.
+    const narrow = canvasElement.querySelectorAll('mm-radio-group')[3]!;
+    const lefts = new Set(Array.from(narrow.querySelectorAll('mm-radio')).map((r) => Math.round(r.getBoundingClientRect().left)));
+    await expect(lefts.size).toBe(1);
+  },
+};
+
+function columns(group: Element): number {
+  const radios = Array.from(group.querySelectorAll('mm-radio'));
+  return new Set(radios.map((r) => Math.round(r.getBoundingClientRect().left))).size;
+}
+
+const choices = ['Manually', 'On a schedule', 'When something happens', 'After another task', 'From the API'];
+export const TilesCountSetsTheGrid: Story = {
+  name: 'Tiles: the number of options sets the grid',
+  render: () => html`<div style="display:grid;gap:var(--space-6);max-width:720px">
+    ${[2, 3, 4, 5].map(
+      (n) => html`<mm-radio-group label=${`${n} options`} variant="tiles" value="0">
+        ${choices.slice(0, n).map((c, i) => html`<mm-radio value=${String(i)} description="One short line about this option.">${c}</mm-radio>`)}
+      </mm-radio-group>`
+    )}
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const groups = Array.from(canvasElement.querySelectorAll('mm-radio-group'));
+    // Two side by side, three side by side, four as two by two, five one under another.
+    await expect(groups.map(columns)).toEqual([2, 3, 2, 1]);
+  },
+};
+export const TilesNarrowStack: Story = {
+  name: 'Tiles: a narrow group stacks its tiles',
+  render: () => html`<div style="width:360px">
+    <mm-radio-group label="When does this task run?" variant="tiles" value="schedule">
+      <mm-radio value="manual" description="Only when someone runs it.">Manually</mm-radio>
+      <mm-radio value="schedule" description="Every day, week or month, or once.">On a schedule</mm-radio>
+      <mm-radio value="event" description="When a run fails or an alert fires.">When something happens</mm-radio>
+    </mm-radio-group>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    await expect(columns(canvasElement.querySelector('mm-radio-group')!)).toBe(1);
+  },
+};
+export const TilesBothThemes: Story = {
+  name: 'Tiles in both themes',
+  render: () =>
+    themes(html`<mm-radio-group label="When does this task run?" variant="tiles" value="schedule">
+      <mm-radio value="manual" description="Only when someone runs it.">Manually</mm-radio>
+      <mm-radio value="schedule" description="Every day, week or month, or once.">On a schedule<mm-tag slot="meta">Recommended</mm-tag></mm-radio>
+      <mm-radio value="event" disabled description="Connect an alert source first.">When something happens</mm-radio>
+    </mm-radio-group>`),
 };
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
 export const Focus: Story = {

@@ -8,13 +8,25 @@ import { MmFieldControl, fieldStyles, str, type MmValueDetail, type ValidityResu
 
 /**
  * One option in an `mm-radio-group`. The slotted text is the label; `description` adds a second
- * line. The group manages `checked`, focus and keyboard.
+ * line. The group manages `checked`, focus and keyboard, and sets `tile` when it has
+ * `variant="tiles"`.
+ *
+ * `meta` holds a short tag, such as "Recommended" on the one option most people should pick. It
+ * sits at the end of the title line when both fit; when they do not, it moves onto its own line
+ * under the title, so it never squeezes the title or breaks it mid-word. Its text is part of the
+ * option's accessible name, so keep it to a word or two, and give at most one option in a group
+ * a "Recommended" tag.
+ *
+ * In a tiles group, give every option a one-line `description` of similar length so the tiles
+ * read as a set.
  *
  * @tagname mm-radio
  * @summary One option in a radio group.
  * @slot - The option label.
+ * @slot meta - A short tag after the title, such as a "Recommended" `mm-tag`.
  * @csspart control - The circle.
  * @csspart label - The label wrapper.
+ * @csspart meta - The meta wrapper after the title.
  * @csspart description - The description line.
  */
 export class MmRadio extends LitElement {
@@ -85,11 +97,77 @@ export class MmRadio extends LitElement {
       .text {
         display: grid;
         min-width: 0;
-        overflow-wrap: anywhere;
+      }
+      /* The title has priority. Each item starts at its full width, so when the title and the tag
+         do not fit on one line the tag wraps onto its own line under the title instead of
+         squeezing it; the title then grows to fill its line, which keeps a tag that fits at the
+         line end. */
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--space-1) var(--space-2);
+        min-width: 0;
+      }
+      .head [part='label'] {
+        flex: 1 1 auto;
+        min-width: 0;
+        /* Breaks only a word too long for a line of its own, such as an identifier; never mid-word otherwise. */
+        overflow-wrap: break-word;
+      }
+      .meta {
+        display: inline-flex;
+        flex: none;
+        gap: var(--space-1);
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .meta:not(.has) {
+        display: none;
       }
       .description {
         font: var(--text-caption);
         color: var(--mm-text-3);
+        overflow-wrap: break-word;
+      }
+      /* Tile: the whole bordered card is the target, the radio mark stays at rest beside a 600 title. */
+      :host([tile]) {
+        gap: var(--space-3);
+        min-width: 0;
+        padding: var(--space-3) var(--space-4);
+        border: 1px solid var(--mm-control-border);
+        border-radius: var(--radius-md);
+        background: var(--mm-surface);
+        transition:
+          border-color var(--mm-dur-press) var(--mm-ease),
+          background-color var(--mm-dur-press) var(--mm-ease);
+      }
+      :host([tile]:hover) {
+        border-color: var(--mm-text);
+      }
+      :host([tile][aria-checked='true']) {
+        border-color: var(--mm-text);
+        background: var(--mm-selected);
+        box-shadow: inset 0 0 0 1px var(--mm-text);
+      }
+      :host([tile][data-invalid]) {
+        border-color: var(--mm-danger);
+      }
+      :host([tile][aria-disabled='true']) {
+        background: var(--mm-sunken);
+        border-color: var(--mm-rule);
+      }
+      :host([tile]) [part='label'] {
+        font-weight: 600;
+        /* A tile title is a few plain words: they wrap between words, never inside one. */
+        overflow-wrap: normal;
+      }
+      :host([tile]) .text {
+        gap: var(--space-1);
+      }
+      /* Peat contrast: tertiary text on a tile, selected or not, steps up to ink-2. */
+      :host([tile]) .description {
+        color: var(--mm-text-2);
       }
     `,
   ];
@@ -103,6 +181,8 @@ export class MmRadio extends LitElement {
   @property() accessor description = '';
   /** Set by the group when the whole group is disabled. */
   @property({ attribute: false }) accessor groupDisabled = false;
+  /** Set by the group when it has `variant="tiles"`: draws the option as a bordered tile. */
+  @property({ type: Boolean, reflect: true }) accessor tile = false;
 
   override connectedCallback(): void {
     super.connectedCallback();
@@ -118,10 +198,18 @@ export class MmRadio extends LitElement {
     else this.removeAttribute('aria-description');
   }
 
+  #hasMeta = false;
+  #onMeta = (e: Event) => {
+    this.#hasMeta = (e.target as HTMLSlotElement).assignedElements().length > 0;
+    this.requestUpdate();
+  };
+
   override render() {
     return html`<span part="control" class="circle"></span
       ><span class="text"
-        ><span part="label"><slot></slot></span
+        ><span class="head"
+          ><span part="label"><slot></slot></span
+          ><span part="meta" class=${this.#hasMeta ? 'meta has' : 'meta'}><slot name="meta" @slotchange=${this.#onMeta}></slot></span></span
         >${this.description ? html`<span part="description" class="description" aria-hidden="true">${this.description}</span>` : nothing}</span
       >`;
   }
@@ -136,6 +224,12 @@ export class MmRadio extends LitElement {
  * (https://www.w3.org/WAI/ARIA/apg/patterns/radio/): Tab enters the group on the chosen option (or
  * the first), arrow keys move and choose (Left and Right swap in right-to-left), Space chooses the
  * focused option, and Tab leaves the group. `orientation` only changes the layout.
+ *
+ * `variant="tiles"` draws each option as a bordered tile, with a 600 title and the description
+ * beneath: for a choice that leads a form, such as how a task starts. The number of options sets
+ * the grid, so no tile sits alone on a row: two or three side by side, four in two rows of two, and
+ * five or more one under another. A group too narrow for its columns stacks the tiles. The keyboard
+ * and semantics are the same. For tiles that act at once rather than choose, use `mm-tile`.
  *
  * Form-associated: submits the chosen `value` under `name`. `required` means one must be chosen.
  * The `value` attribute, or the `checked` attribute on an `mm-radio`, is the default the form
@@ -175,6 +269,26 @@ export class MmRadioGroup extends MmFieldControl {
         flex-wrap: wrap;
         gap: var(--space-2) var(--space-5);
       }
+      /* Tiles: the option count picks the columns (2, 3, 2 by 2, then one column), and the group's
+         own width decides whether there is room for them, so a tile is never left alone on a row. */
+      :host([variant='tiles']) .group {
+        container-type: inline-size;
+      }
+      :host([variant='tiles']) .options {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-3);
+      }
+      @container (min-width: 27rem) {
+        :host([variant='tiles']) .options:is([data-count='2'], [data-count='4']) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @container (min-width: 40rem) {
+        :host([variant='tiles']) .options[data-count='3'] {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
     `,
   ];
 
@@ -182,6 +296,8 @@ export class MmRadioGroup extends MmFieldControl {
   @property() accessor value = '';
   /** `vertical` (default) or `horizontal` layout. Arrow keys work in both directions either way. */
   @property({ reflect: true }) accessor orientation: 'vertical' | 'horizontal' = 'vertical';
+  /** `list` (default) or `tiles`: each option a bordered tile, in a grid the number of options sets. */
+  @property({ reflect: true }) accessor variant: 'list' | 'tiles' = 'list';
 
   /** The options, in order. */
   get radios(): MmRadio[] {
@@ -239,11 +355,13 @@ export class MmRadioGroup extends MmFieldControl {
     const disabled = this.isDisabled;
     const invalid = !!this.errorText;
     const chosen = this.value ? radios.find((r) => r.value === this.value) : undefined;
+    this.renderRoot.querySelector('.options')?.setAttribute('data-count', String(radios.length));
     const stop = chosen && !chosen.disabled ? chosen : radios.find((r) => !r.disabled);
     for (const r of radios) {
       r.checked = r === chosen;
       r.groupDisabled = disabled;
       r.toggleAttribute('data-invalid', invalid);
+      r.tile = this.variant === 'tiles';
       r.tabIndex = !disabled && r === stop ? 0 : -1;
     }
   }
