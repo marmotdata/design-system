@@ -27,6 +27,10 @@ function loadProvider(key: string): Promise<void> | undefined {
  * other providers (an agent's vendor, say) registers their marks itself with `registerProviders()`
  * from `@marmotdata/icons`, so the design system carries no product names it doesn't use.
  *
+ * `mono` draws the mark as a one-colour silhouette in `currentColor`. Use it only where the logo sits
+ * on a filled control, such as the icon of a primary `mm-button` ("Connect to GitHub"), so it takes
+ * the button's text colour instead of clashing with the fill. Everywhere else keep the full mark.
+ *
  * @summary Provider logo, bundled offline.
  * @csspart svg - The SVG element.
  */
@@ -50,6 +54,16 @@ export class MmProviderLogo extends LitElement {
     :host([data-tone='generic']) svg {
       color: var(--mm-text-2);
     }
+    /* Mono: every part of the mark in the surrounding text colour, overriding the artwork's own fills. */
+    :host([mono]) svg {
+      color: inherit !important;
+    }
+    :host([mono]) svg *:not([fill='none']) {
+      fill: currentColor !important;
+    }
+    :host([mono]) svg [stroke]:not([stroke='none']) {
+      stroke: currentColor !important;
+    }
   `;
 
   /** Provider key as used in MRNs, e.g. `postgresql`, `kafka`, `bigquery`. */
@@ -58,6 +72,8 @@ export class MmProviderLogo extends LitElement {
   @property({ type: Number }) accessor size = 16;
   /** Hide from assistive technology when the provider name is already printed beside the logo. */
   @property({ type: Boolean }) accessor decorative = false;
+  /** One colour in `currentColor`, for a logo on a filled control such as a primary button. */
+  @property({ type: Boolean, reflect: true }) accessor mono = false;
 
   @state() accessor #mark: ProviderMark | undefined;
   #scheme = new SchemeController(this);
@@ -101,10 +117,11 @@ export class MmProviderLogo extends LitElement {
     const mark = this.#mark;
     const label = MmProviderLogo.displayName(this.provider);
     if (!mark) return html`<svg part="svg" aria-hidden="true"></svg>`;
-    const icon = this.#scheme.scheme === 'dark' && mark.dark ? mark.dark : mark.light;
+    // A silhouette has no light or dark artwork to choose between: the light mark's shapes are used.
+    const icon = !this.mono && this.#scheme.scheme === 'dark' && mark.dark ? mark.dark : mark.light;
     this.dataset.tone = mark.generic ? 'generic' : mark.tone;
     // Brand marks carry their published colour, which is artwork data rather than UI colour.
-    const style = mark.tone === 'brand' && mark.brand ? `color:${mark.brand}` : nothing;
+    const style = !this.mono && mark.tone === 'brand' && mark.brand ? `color:${mark.brand}` : nothing;
     return html`<svg
       part="svg"
       viewBox="0 0 ${icon.width} ${icon.height}"

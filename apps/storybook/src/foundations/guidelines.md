@@ -100,7 +100,7 @@ In Peat, keep neutral chroma at or below about 0.008 so it reads as warm graphit
 - Burnt sienna is for the primary button, links, the active tab underline and the logo only. It carries no status meaning and is not used as a large fill. Selected items use the neutral `mm-selected`. Per row or card, burnt sienna appears at most once.
 - Destructive actions use crimson plus an icon plus the word ("Delete asset"), so they can never be mistaken for the primary.
 - Agents and people are told apart by icon and label (Material Symbols `smart-toy` versus `person`). The tint is secondary: `mm-primary-tint` for agents, `mm-info-soft` for people.
-- Provider logos (PostgreSQL, Kafka, Snowflake and so on) are the only full-colour artwork in working views. They identify sources and are never recoloured.
+- Provider logos (PostgreSQL, Kafka, Snowflake and so on) are the only full-colour artwork in working views. They identify sources and are never recoloured. The one exception is a logo on a filled control, such as the GitHub mark on a primary "Connect to GitHub" button: there it is `mono`, a silhouette in the button's text colour, so it never clashes with the fill.
 
 ### Typography
 

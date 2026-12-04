@@ -4,6 +4,7 @@ import { expect, fn, userEvent } from 'storybook/test';
 import { click, deepActive, press, tab } from '../../../../../apps/storybook/src/support/keys.ts';
 import { themes } from '../../../../../apps/storybook/src/support/themes.ts';
 import '@marmotdata/elements/button.js';
+import '@marmotdata/icons/define.js';
 
 type Args = {
   variant: string;
@@ -45,6 +46,7 @@ const meta: Meta<Args> = {
 <MmButton variant="danger" icon="delete" onClick={confirmDelete}>Delete asset</MmButton>`,
       svelte: `<script lang="ts">
   import '@marmotdata/elements/button.js';
+import '@marmotdata/icons/define.js';
 </script>
 
 <mm-button variant="primary" icon="play-arrow" onclick={run}>Run query</mm-button>
@@ -59,6 +61,25 @@ export const Primary: Story = { args: { icon: 'play-arrow' } };
 export const Secondary: Story = { args: { variant: 'secondary', text: 'Add plugin', icon: 'add' } };
 export const Ghost: Story = { args: { variant: 'ghost', text: 'View lineage', icon: 'account-tree' } };
 export const Danger: Story = { args: { variant: 'danger', text: 'Delete asset', icon: 'delete' } };
+export const ProviderLogo: Story = {
+  name: 'Provider logo on a filled button (mono)',
+  render: () => html`<div style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+    <mm-button variant="primary"><mm-provider-logo slot="icon" provider="github" size="16" mono decorative></mm-provider-logo>Connect to GitHub</mm-button>
+    <mm-button variant="secondary"><mm-provider-logo slot="icon" provider="github" size="16" decorative></mm-provider-logo>Open on GitHub</mm-button>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const btn = canvasElement.querySelector('mm-button')!;
+    const logo = btn.querySelector('mm-provider-logo')!;
+    await expect(logo).toHaveAttribute('mono');
+    const inner = btn.shadowRoot!.querySelector('button')!;
+    // The mark takes the button's text colour, whatever colour the artwork carries.
+    await new Promise((r) => setTimeout(r, 300));
+    const svg = logo.shadowRoot!.querySelector('svg')!;
+    await expect(getComputedStyle(svg).color).toBe(getComputedStyle(inner).color);
+    const shape = svg.querySelector('path, circle, rect, polygon');
+    if (shape) await expect(getComputedStyle(shape).fill).toBe(getComputedStyle(inner).color);
+  },
+};
 export const Small: Story = { args: { size: 'sm', variant: 'secondary', text: 'Run now', icon: 'play-arrow' } };
 
 export const AllVariants: Story = {
