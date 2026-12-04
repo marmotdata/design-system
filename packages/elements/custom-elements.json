@@ -14646,6 +14646,3554 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/date-field/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Date fields take a calendar day: a retention cut-off, a start date, the day a grant expires. The\nfield is a native date input in the Marmot field box, so the day is written in the reader's own\norder and language while `value` is always ISO 8601 (`2026-12-03`). Use `mm-date-range-picker`\nfor a time window and `mm-date-time-field` when the time of day matters.\n\nKeyboard: the day, month and year are separate segments. Type digits, or use ArrowUp and\nArrowDown to change the focused segment and ArrowLeft and ArrowRight (or Tab) to move between\nthem. The calendar button stays out of the tab order, since the keys do the same job; in Firefox\nthe browser's own calendar button is kept. Enter submits the owning form.\n\nForm-associated: submits the ISO value under `name`, validates `required`, `min`, `max` and `step`\nwith the browser's localised messages, resets with the form and is disabled by a disabled fieldset.",
+          "name": "MmDateField",
+          "cssParts": [
+            {
+              "description": "The label.",
+              "name": "label"
+            },
+            {
+              "description": "The bordered box.",
+              "name": "control"
+            },
+            {
+              "description": "The native date input.",
+              "name": "input"
+            },
+            {
+              "description": "The time zone suffix.",
+              "name": "zone"
+            },
+            {
+              "description": "The calendar button.",
+              "name": "picker"
+            },
+            {
+              "description": "The help line.",
+              "name": "help"
+            },
+            {
+              "description": "The error line.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "Kind"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "'date'",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pickerIcon",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "'calendar-month'",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pickerLabel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value in ISO 8601: `YYYY-MM-DD`, `HH:MM` (or `HH:MM:SS` with a step under a minute), or `YYYY-MM-DDTHH:MM`, with no zone. Empty when unset. The `value` attribute is the default the form resets to.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest value allowed, in the same ISO 8601 form as `value`.",
+              "attribute": "min",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest value allowed, in the same ISO 8601 form as `value`.",
+              "attribute": "max",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Granularity: days for dates, seconds for times and date-times (default 60, whole minutes).",
+              "attribute": "step",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "zone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The time zone the value is in, shown after it and read with the label, such as `UTC`. The value itself never carries a zone.",
+              "attribute": "zone",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "autocomplete",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ownPicker",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showPicker",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the browser's date or time picker, where it has one.",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "computeValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "ValidityResult"
+                }
+              },
+              "description": "Subclasses report their own validity; the default is always valid.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the initial value when the owning form resets.",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Field label. Rendered above the control unless `hide-label`, and always the accessible name.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control.",
+              "attribute": "help",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error text: a sentence saying what to fix. Shows the crimson border, an icon and sets aria-invalid.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "attribute": "hide-label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the field as optional, in words.",
+              "attribute": "optional",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "touched",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "True once the user has submitted the form or committed a value, so validation messages show.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "default": "''",
+              "description": "The current validation message (empty when valid).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ids",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "{ control: uid('mm-ctl'), label: uid('mm-label'), help: uid('mm-help'), error: uid('mm-error'), desc: uid('mm-desc') }",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The visible error: the `error` attribute, or the validation message after a submit attempt.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetField",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the touched state; call from `formResetCallback`.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitInput",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                },
+                {
+                  "name": "native",
+                  "default": "false"
+                }
+              ],
+              "description": "Dispatches `mm-input` and, when the change was not made by a native control, a composed `input`.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                }
+              ],
+              "description": "Dispatches `mm-change` and a bubbling native `change` on the host (native `change` is not composed).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "implicitSubmit",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Native implicit submission: Enter in a single-line field submits the owning form.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describedBy",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "extra",
+                  "type": {
+                    "text": "Array<string | false | undefined>"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMarker",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "forControl",
+                  "default": "true"
+                }
+              ],
+              "description": "The label above the control. Pass `false` to render a plain element for groups (named with aria-labelledby).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMessages",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "trailing",
+                  "default": "nothing",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The error line, then the help line with an optional trailing element (a counter).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name submitted with the form.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from submission.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Requires a value before the form submits.",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when disabled directly or by a disabled ancestor fieldset.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "flags",
+                  "type": {
+                    "text": "ValidityStateFlags"
+                  }
+                },
+                {
+                  "name": "message",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validationAnchor",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | undefined"
+                }
+              },
+              "description": "The element browser validation bubbles point at.",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "On every edit that changes the value.",
+              "name": "mm-input",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "description": "When a complete value is committed, or cleared.",
+              "name": "mm-change",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "InputEvent"
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              },
+              "description": "Native, composed; on every edit."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              },
+              "description": "Native, re-dispatched on the host when the value is committed."
+            }
+          ],
+          "superclass": {
+            "name": "MmDateFieldBase",
+            "module": "src/components/date-field/class.ts"
+          },
+          "tagName": "mm-date-field",
+          "customElement": true,
+          "summary": "A calendar day, shown in the reader's locale, valued in ISO 8601.",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value in ISO 8601: `YYYY-MM-DD`, `HH:MM` (or `HH:MM:SS` with a step under a minute), or `YYYY-MM-DDTHH:MM`, with no zone. Empty when unset. The `value` attribute is the default the form resets to.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest value allowed, in the same ISO 8601 form as `value`.",
+              "fieldName": "min",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest value allowed, in the same ISO 8601 form as `value`.",
+              "fieldName": "max",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Granularity: days for dates, seconds for times and date-times (default 60, whole minutes).",
+              "fieldName": "step",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The time zone the value is in, shown after it and read with the label, such as `UTC`. The value itself never carries a zone.",
+              "fieldName": "zone",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "autocomplete",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Field label. Rendered above the control unless `hide-label`, and always the accessible name.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control.",
+              "fieldName": "help",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error text: a sentence saying what to fix. Shows the crimson border, an icon and sets aria-invalid.",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "fieldName": "hideLabel",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the field as optional, in words.",
+              "fieldName": "optional",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name submitted with the form.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from submission.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Requires a value before the form submits.",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Time fields take a time of day: when a daily task runs, the start of a maintenance window. A\nnative time input in the Marmot field box, so the time shows as the reader's locale writes it\n(24-hour or with AM and PM) while `value` is always ISO 8601 `HH:MM`, or `HH:MM:SS` when `step`\nis under 60 seconds. Give `zone` when the time is not the reader's local time (\"UTC\").\n\nKeyboard: hours, minutes and the AM/PM marker are separate segments. Type digits, or use ArrowUp\nand ArrowDown on the focused segment and ArrowLeft and ArrowRight (or Tab) to move between them.\nEnter submits the owning form.\n\nForm-associated: submits the ISO value under `name`, validates `required`, `min`, `max` and\n`step`, resets with the form and is disabled by a disabled fieldset.",
+          "name": "MmTimeField",
+          "cssParts": [
+            {
+              "description": "The label.",
+              "name": "label"
+            },
+            {
+              "description": "The bordered box.",
+              "name": "control"
+            },
+            {
+              "description": "The native time input.",
+              "name": "input"
+            },
+            {
+              "description": "The time zone suffix.",
+              "name": "zone"
+            },
+            {
+              "description": "The clock button.",
+              "name": "picker"
+            },
+            {
+              "description": "The help line.",
+              "name": "help"
+            },
+            {
+              "description": "The error line.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "Kind"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "'time'",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pickerIcon",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "'schedule'",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pickerLabel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value in ISO 8601: `YYYY-MM-DD`, `HH:MM` (or `HH:MM:SS` with a step under a minute), or `YYYY-MM-DDTHH:MM`, with no zone. Empty when unset. The `value` attribute is the default the form resets to.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest value allowed, in the same ISO 8601 form as `value`.",
+              "attribute": "min",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest value allowed, in the same ISO 8601 form as `value`.",
+              "attribute": "max",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Granularity: days for dates, seconds for times and date-times (default 60, whole minutes).",
+              "attribute": "step",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "zone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The time zone the value is in, shown after it and read with the label, such as `UTC`. The value itself never carries a zone.",
+              "attribute": "zone",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "autocomplete",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ownPicker",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showPicker",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the browser's date or time picker, where it has one.",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "computeValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "ValidityResult"
+                }
+              },
+              "description": "Subclasses report their own validity; the default is always valid.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the initial value when the owning form resets.",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Field label. Rendered above the control unless `hide-label`, and always the accessible name.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control.",
+              "attribute": "help",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error text: a sentence saying what to fix. Shows the crimson border, an icon and sets aria-invalid.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "attribute": "hide-label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the field as optional, in words.",
+              "attribute": "optional",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "touched",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "True once the user has submitted the form or committed a value, so validation messages show.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "default": "''",
+              "description": "The current validation message (empty when valid).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ids",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "{ control: uid('mm-ctl'), label: uid('mm-label'), help: uid('mm-help'), error: uid('mm-error'), desc: uid('mm-desc') }",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The visible error: the `error` attribute, or the validation message after a submit attempt.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetField",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the touched state; call from `formResetCallback`.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitInput",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                },
+                {
+                  "name": "native",
+                  "default": "false"
+                }
+              ],
+              "description": "Dispatches `mm-input` and, when the change was not made by a native control, a composed `input`.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                }
+              ],
+              "description": "Dispatches `mm-change` and a bubbling native `change` on the host (native `change` is not composed).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "implicitSubmit",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Native implicit submission: Enter in a single-line field submits the owning form.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describedBy",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "extra",
+                  "type": {
+                    "text": "Array<string | false | undefined>"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMarker",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "forControl",
+                  "default": "true"
+                }
+              ],
+              "description": "The label above the control. Pass `false` to render a plain element for groups (named with aria-labelledby).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMessages",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "trailing",
+                  "default": "nothing",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The error line, then the help line with an optional trailing element (a counter).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name submitted with the form.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from submission.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Requires a value before the form submits.",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when disabled directly or by a disabled ancestor fieldset.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "flags",
+                  "type": {
+                    "text": "ValidityStateFlags"
+                  }
+                },
+                {
+                  "name": "message",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validationAnchor",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | undefined"
+                }
+              },
+              "description": "The element browser validation bubbles point at.",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "On every edit that changes the value.",
+              "name": "mm-input",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "description": "When a complete value is committed, or cleared.",
+              "name": "mm-change",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "InputEvent"
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              },
+              "description": "Native, composed; on every edit."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              },
+              "description": "Native, re-dispatched on the host when the value is committed."
+            }
+          ],
+          "superclass": {
+            "name": "MmDateFieldBase",
+            "module": "src/components/date-field/class.ts"
+          },
+          "tagName": "mm-time-field",
+          "customElement": true,
+          "summary": "A time of day, shown in the reader's locale, valued in ISO 8601.",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value in ISO 8601: `YYYY-MM-DD`, `HH:MM` (or `HH:MM:SS` with a step under a minute), or `YYYY-MM-DDTHH:MM`, with no zone. Empty when unset. The `value` attribute is the default the form resets to.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest value allowed, in the same ISO 8601 form as `value`.",
+              "fieldName": "min",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest value allowed, in the same ISO 8601 form as `value`.",
+              "fieldName": "max",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Granularity: days for dates, seconds for times and date-times (default 60, whole minutes).",
+              "fieldName": "step",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The time zone the value is in, shown after it and read with the label, such as `UTC`. The value itself never carries a zone.",
+              "fieldName": "zone",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "autocomplete",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Field label. Rendered above the control unless `hide-label`, and always the accessible name.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control.",
+              "fieldName": "help",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error text: a sentence saying what to fix. Shows the crimson border, an icon and sets aria-invalid.",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "fieldName": "hideLabel",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the field as optional, in words.",
+              "fieldName": "optional",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name submitted with the form.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from submission.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Requires a value before the form submits.",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "class",
+          "description": "Date-time fields take one moment: when a one-off task runs, when a grant expires. A native\ndate-time input in the Marmot field box, shown in the reader's locale, with `value` always ISO\n8601 without a zone (`2026-12-03T09:00`). The value means wall-clock time in `zone` when given\n(\"UTC\"), otherwise the reader's own time; convert it yourself before storing an instant.\n\nKeyboard: each part of the date and time is a segment. Type digits, or use ArrowUp and ArrowDown\non the focused segment and ArrowLeft and ArrowRight (or Tab) to move between them. Enter submits\nthe owning form.\n\nForm-associated: submits the ISO value under `name`, validates `required`, `min`, `max` and\n`step`, resets with the form and is disabled by a disabled fieldset.",
+          "name": "MmDateTimeField",
+          "cssParts": [
+            {
+              "description": "The label.",
+              "name": "label"
+            },
+            {
+              "description": "The bordered box.",
+              "name": "control"
+            },
+            {
+              "description": "The native date-time input.",
+              "name": "input"
+            },
+            {
+              "description": "The time zone suffix.",
+              "name": "zone"
+            },
+            {
+              "description": "The calendar button.",
+              "name": "picker"
+            },
+            {
+              "description": "The help line.",
+              "name": "help"
+            },
+            {
+              "description": "The error line.",
+              "name": "error"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "kind",
+              "type": {
+                "text": "Kind"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "'datetime-local'",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pickerIcon",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "'calendar-month'",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "pickerLabel",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value in ISO 8601: `YYYY-MM-DD`, `HH:MM` (or `HH:MM:SS` with a step under a minute), or `YYYY-MM-DDTHH:MM`, with no zone. Empty when unset. The `value` attribute is the default the form resets to.",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest value allowed, in the same ISO 8601 form as `value`.",
+              "attribute": "min",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest value allowed, in the same ISO 8601 form as `value`.",
+              "attribute": "max",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Granularity: days for dates, seconds for times and date-times (default 60, whole minutes).",
+              "attribute": "step",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "zone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The time zone the value is in, shown after it and read with the label, such as `UTC`. The value itself never carries a zone.",
+              "attribute": "zone",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "attribute": "autocomplete",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ownPicker",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "showPicker",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Opens the browser's date or time picker, where it has one.",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "computeValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "ValidityResult"
+                }
+              },
+              "description": "Subclasses report their own validity; the default is always valid.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Restore the initial value when the owning form resets.",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "state",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Field label. Rendered above the control unless `hide-label`, and always the accessible name.",
+              "attribute": "label",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control.",
+              "attribute": "help",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error text: a sentence saying what to fix. Shows the crimson border, an icon and sets aria-invalid.",
+              "attribute": "error",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "attribute": "hide-label",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the field as optional, in words.",
+              "attribute": "optional",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "touched",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "protected",
+              "default": "false",
+              "description": "True once the user has submitted the form or committed a value, so validation messages show.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "default": "''",
+              "description": "The current validation message (empty when valid).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "ids",
+              "type": {
+                "text": "object"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "default": "{ control: uid('mm-ctl'), label: uid('mm-label'), help: uid('mm-help'), error: uid('mm-error'), desc: uid('mm-desc') }",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#custom",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "errorText",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "protected",
+              "description": "The visible error: the `error` attribute, or the validation message after a submit attempt.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setCustomValidity",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "message",
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "updateValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onInvalid",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "resetField",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Clears the touched state; call from `formResetCallback`.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitInput",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                },
+                {
+                  "name": "native",
+                  "default": "false"
+                }
+              ],
+              "description": "Dispatches `mm-input` and, when the change was not made by a native control, a composed `input`.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "emitChange",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "detail",
+                  "type": {
+                    "text": "T"
+                  }
+                }
+              ],
+              "description": "Dispatches `mm-change` and a bubbling native `change` on the host (native `change` is not composed).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "implicitSubmit",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Native implicit submission: Enter in a single-line field submits the owning form.",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "describedBy",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "string | undefined"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "extra",
+                  "type": {
+                    "text": "Array<string | false | undefined>"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMarker",
+              "privacy": "protected",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderLabel",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "forControl",
+                  "default": "true"
+                }
+              ],
+              "description": "The label above the control. Pass `false` to render a plain element for groups (named with aria-labelledby).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderMessages",
+              "privacy": "protected",
+              "parameters": [
+                {
+                  "name": "trailing",
+                  "default": "nothing",
+                  "type": {
+                    "text": "unknown"
+                  }
+                }
+              ],
+              "description": "The error line, then the help line with an optional trailing element (a counter).",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "type": {
+                "text": "ElementInternals"
+              },
+              "privacy": "protected",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name submitted with the form.",
+              "attribute": "name",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from submission.",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Requires a value before the form submits.",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#formDisabled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "type": {
+                "text": "HTMLFormElement | null"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "type": {
+                "text": "ValidityState"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "type": {
+                "text": "string"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "type": {
+                "text": "boolean"
+              },
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "isDisabled",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True when disabled directly or by a disabled ancestor fieldset.",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "return": {
+                "type": {
+                  "text": "boolean"
+                }
+              },
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setFormValue",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                },
+                {
+                  "name": "state",
+                  "optional": true,
+                  "type": {
+                    "text": "string | FormData | null"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setValidity",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "flags",
+                  "type": {
+                    "text": "ValidityStateFlags"
+                  }
+                },
+                {
+                  "name": "message",
+                  "optional": true,
+                  "type": {
+                    "text": "string"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "validationAnchor",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "HTMLElement | undefined"
+                }
+              },
+              "description": "The element browser validation bubbles point at.",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "disabled",
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            }
+          ],
+          "events": [
+            {
+              "description": "On every edit that changes the value.",
+              "name": "mm-input",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "description": "When a complete value is committed, or cleared.",
+              "name": "mm-change",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "name": "input",
+              "type": {
+                "text": "InputEvent"
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              },
+              "description": "Native, composed; on every edit."
+            },
+            {
+              "name": "change",
+              "type": {
+                "text": "Event"
+              },
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              },
+              "description": "Native, re-dispatched on the host when the value is committed."
+            }
+          ],
+          "superclass": {
+            "name": "MmDateFieldBase",
+            "module": "src/components/date-field/class.ts"
+          },
+          "tagName": "mm-date-time-field",
+          "customElement": true,
+          "summary": "A date and time, shown in the reader's locale, valued in ISO 8601.",
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value in ISO 8601: `YYYY-MM-DD`, `HH:MM` (or `HH:MM:SS` with a step under a minute), or `YYYY-MM-DDTHH:MM`, with no zone. Empty when unset. The `value` attribute is the default the form resets to.",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "min",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Earliest value allowed, in the same ISO 8601 form as `value`.",
+              "fieldName": "min",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "max",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Latest value allowed, in the same ISO 8601 form as `value`.",
+              "fieldName": "max",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "step",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Granularity: days for dates, seconds for times and date-times (default 60, whole minutes).",
+              "fieldName": "step",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "zone",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The time zone the value is in, shown after it and read with the label, such as `UTC`. The value itself never carries a zone.",
+              "fieldName": "zone",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string | undefined"
+              },
+              "fieldName": "autocomplete",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Field label. Rendered above the control unless `hide-label`, and always the accessible name.",
+              "fieldName": "label",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "help",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Help text under the control.",
+              "fieldName": "help",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "error",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Error text: a sentence saying what to fix. Shows the crimson border, an icon and sets aria-invalid.",
+              "fieldName": "error",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "fieldName": "hideLabel",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "optional",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the field as optional, in words.",
+              "fieldName": "optional",
+              "inheritedFrom": {
+                "name": "MmFieldControl",
+                "module": "src/components/form-field/class.ts"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Name submitted with the form.",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables the control and excludes it from submission.",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Requires a value before the form submits.",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "MmFormControl",
+                "module": "src/core/form-control.ts"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmDateField",
+          "declaration": {
+            "name": "MmDateField",
+            "module": "src/components/date-field/class.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MmTimeField",
+          "declaration": {
+            "name": "MmTimeField",
+            "module": "src/components/date-field/class.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MmDateTimeField",
+          "declaration": {
+            "name": "MmDateTimeField",
+            "module": "src/components/date-field/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/date-range-picker/class.ts",
       "declarations": [
         {

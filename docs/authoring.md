@@ -81,6 +81,7 @@ Feedback: the UI was too busy and looked like too many fonts, mostly from overus
 - The number of tiles drives the grid, not the page: `mm-radio-group variant="tiles"` puts two or three side by side, four in two rows of two and five or more one under another, so no tile sits alone on a row. Don't override its columns per page.
 - Tiles in a choice group each get a one-line description of similar length; a tag sits on the title line. Keep titles short and describe what the person does with that option, so the tiles read as a set with no tall tile beside empty ones.
 - In-place "Show more" or "Show all 12 runs" is `mm-button variant="text"` with `expanded`; a destination is an `mm-link`.
+- Dates and times use `mm-date-field`, `mm-time-field` or `mm-date-time-field` (values in ISO 8601, shown in the reader's locale, `zone="UTC"` when not local time), never a bare native input.
 - Logs and long code in drawers and panels use `mm-code-sample wrap`, so nothing hides off the edge; give a `filename` and Copy moves up beside it.
 - Show each piece of state once: applied filters show once (the search bar tokens where there is a search bar, with the facet sidebar set to `hide-applied`), result counts do not repeat the query, and one value is never edited in two places on screen at the same time.
 - Fewer boxes: don't wrap single values in pills, tags or chips just to group them; prefer plain text separated by " · ".

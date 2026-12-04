@@ -26,6 +26,7 @@ export * from './components/copy-button/define.js';
 export * from './components/count/define.js';
 export * from './components/cron-field/define.js';
 export * from './components/data-table/define.js';
+export * from './components/date-field/define.js';
 export * from './components/date-range-picker/define.js';
 export * from './components/description-list/define.js';
 export * from './components/details-blade/define.js';
