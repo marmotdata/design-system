@@ -32,3 +32,4 @@ support-agent monitor-heart space-dashboard
 unfold-less density-small
 notifications-active
 undo fingerprint
+inbox link-off sync-problem pending-actions
