@@ -23,7 +23,15 @@ const footer = html`<span slot="footer" style="display:inline-flex;align-items:c
   <mm-provider-logo provider="discord" size="16" label="Discord"></mm-provider-logo
 ></span>`;
 
+const ideas = [
+  { provider: 'kubernetes', text: 'When a pod crash loops, find out why and propose a restart' },
+  { provider: 'grafana', text: "Every morning, summarise yesterday's error logs" },
+  { provider: 'github', text: 'Every Friday, summarise the pull requests merged this week' },
+];
+const suggestions = html`${ideas.map((i) => html`<mm-suggestion slot="suggestions" provider=${i.provider}>${i.text}</mm-suggestion>`)}`;
+
 const onSubmit = fn();
+const onSuggest = fn();
 const onInput = fn();
 
 const meta: Meta<Args> = {
@@ -49,27 +57,40 @@ const meta: Meta<Args> = {
     </div>`,
   parameters: {
     usage: {
-      html: `<mm-composer label="What should it do?" hide-label submit-label="Draft task">
+      html: `<mm-composer label="What should it do?" hide-label placeholder="Describe the job and when it should run" submit-label="Draft task">
   <span slot="footer">Marmot can use <mm-provider-logo provider="kubernetes" size="16" label="Kubernetes"></mm-provider-logo></span>
+  <mm-suggestion slot="suggestions" provider="kubernetes">When a pod crash loops, find out why and propose a restart</mm-suggestion>
 </mm-composer>`,
       react: `import { MmComposer } from '@marmotdata/react';
 
-<MmComposer label="What should it do?" hideLabel submitLabel="Draft task" placeholders={examples} onMmSubmit={(e) => draft(e.detail.value)}>
+<MmComposer label="What should it do?" hideLabel submitLabel="Draft task" placeholder="Describe the job and when it should run" onMmSubmit={(e) => draft(e.detail.value)}>
   <span slot="footer">Marmot can use …</span>
+  <MmSuggestion slot="suggestions" provider="kubernetes">When a pod crash loops, find out why and propose a restart</MmSuggestion>
 </MmComposer>`,
       svelte: `<script lang="ts">
   import '@marmotdata/elements/composer.js';
 </script>
 
-<mm-composer label="What should it do?" hide-label submit-label="Draft task" placeholders={examples}
+<mm-composer label="What should it do?" hide-label submit-label="Draft task" placeholder="Describe the job and when it should run"
   onmm-input={(e) => (description = e.detail.value)} onmm-submit={(e) => draft(e.detail.value)}>
   <span slot="footer">Marmot can use …</span>
+  {#each ideas as idea (idea.text)}
+    <mm-suggestion slot="suggestions" provider={idea.provider}>{idea.text}</mm-suggestion>
+  {/each}
 </mm-composer>`,
     },
   },
 };
 export default meta;
 type Story = StoryObj<Args>;
+
+function WithSuggestionsRender() {
+  return (a: Args) => html`<div style="max-width:720px">
+    <mm-composer label=${a.label} hide-label placeholder="Describe the job and when it should run" submit-label="Draft task" ?loading=${a.loading}
+      >${footer}${suggestions}</mm-composer
+    >
+  </div>`;
+}
 
 const composer = (root: HTMLElement) => root.querySelector('mm-composer') as MmComposer;
 const textarea = (root: HTMLElement) => composer(root).shadowRoot!.querySelector('textarea')!;
@@ -91,6 +112,78 @@ export const RotatingExamples: Story = {
     await tab();
     await press('x');
     await waitFor(() => expect(el.shadowRoot!.querySelector('.example')).toBeNull());
+  },
+};
+export const WithSuggestions: Story = {
+  name: 'With suggestions',
+  render: (a) => html`<div style="max-width:720px">
+    <mm-composer
+      label=${a.label}
+      hide-label
+      placeholder="Describe the job and when it should run"
+      submit-label="Draft task"
+      ?loading=${a.loading}
+      @mm-suggest=${(e: CustomEvent<{ value: string }>) => onSuggest(e.detail.value)}
+      @mm-submit=${(e: CustomEvent<{ value: string }>) => onSubmit(e.detail.value)}
+      >${footer}${suggestions}</mm-composer
+    >
+  </div>`,
+  play: async ({ canvasElement }) => {
+    onSuggest.mockClear();
+    onSubmit.mockClear();
+    const el = composer(canvasElement);
+    await el.updateComplete;
+    const group = el.shadowRoot!.querySelector('[part="suggestions"]')!;
+    await expect(group).toHaveAttribute('role', 'group');
+    await expect(group).toHaveAttribute('aria-label', 'Ideas');
+    // Tab past the box and Draft task to the first idea, then choose it from the keyboard
+    await tab();
+    await tab();
+    await tab();
+    await press('{Enter}');
+    await expect(onSuggest).toHaveBeenCalledWith(ideas[0]!.text);
+    await waitFor(() => expect(deepActive()).toBe(textarea(canvasElement)));
+    await expect(el.value).toBe(ideas[0]!.text);
+    // The caret lands at the end, so the person can carry on writing; it never sends
+    await expect(textarea(canvasElement).selectionStart).toBe(ideas[0]!.text.length);
+    await expect(onSubmit).not.toHaveBeenCalled();
+    await waitFor(() => expect(el.shadowRoot!.querySelector('[role="status"]')).toHaveTextContent('Idea added'));
+  },
+};
+export const SuggestionClick: Story = {
+  name: 'A click on a suggestion fills the box',
+  render: WithSuggestionsRender(),
+  play: async ({ canvasElement }) => {
+    const el = composer(canvasElement);
+    await el.updateComplete;
+    const second = canvasElement.querySelectorAll('mm-suggestion')[1]!;
+    await userEvent.click(second.shadowRoot!.querySelector('button')!);
+    await expect(el.value).toBe(ideas[1]!.text);
+    await waitFor(() => expect(deepActive()).toBe(textarea(canvasElement)));
+  },
+};
+export const SuggestionCancelled: Story = {
+  name: 'Cancelling mm-suggest leaves the box alone',
+  render: () => html`<div style="max-width:720px">
+    <mm-composer label="What should it do?" hide-label submit-label="Draft task" @mm-suggest=${(e: Event) => e.preventDefault()}
+      >${suggestions}</mm-composer
+    >
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const el = composer(canvasElement);
+    await el.updateComplete;
+    await userEvent.click(canvasElement.querySelector('mm-suggestion')!.shadowRoot!.querySelector('button')!);
+    await expect(el.value).toBe('');
+  },
+};
+export const SuggestionsWhileLoading: Story = {
+  name: 'Suggestions rest while loading',
+  args: { loading: true },
+  render: WithSuggestionsRender(),
+  play: async ({ canvasElement }) => {
+    const el = composer(canvasElement);
+    await el.updateComplete;
+    await expect(el.shadowRoot!.querySelector('[part="suggestions"]')).toHaveAttribute('inert');
   },
 };
 export const WithText: Story = { args: { value: 'Every morning at 08:00, check Flux, pods and Grafana alerts, then post a short report to #homelab.' } };
@@ -128,7 +221,7 @@ export const Overflowing: Story = {
 export const RightToLeft: Story = { parameters: { dir: 'rtl' }, args: { label: 'ماذا يجب أن تفعل؟', placeholder: 'كل صباح، تحقق من الجداول.' } };
 export const Narrow: Story = {
   name: 'Narrow screen',
-  render: (a) => html`<div style="width:320px">${meta.render!(a, {} as never)}</div>`,
+  render: (a) => html`<div style="width:320px">${WithSuggestionsRender()(a)}</div>`,
 };
 export const KeyboardSubmit: Story = {
   name: 'Keyboard: Ctrl+Enter or ⌘+Enter sends',
@@ -169,10 +262,55 @@ export const ButtonSubmit: Story = {
     await expect(submitted).not.toHaveBeenCalled();
   },
 };
+const heroRows = [
+  { provider: 'github', meta: 'Every Monday', text: 'List pull requests waiting for review', value: 'Every Monday, list pull requests waiting for review' },
+  { icon: 'schema', meta: 'When a schema changes', text: 'Tell me what changed', value: "When a table's schema changes, tell me what changed" },
+  { icon: 'history', meta: 'When a run fails', text: 'Explain what went wrong', value: 'When a pipeline run fails, explain what went wrong' },
+];
+function LeadRender() {
+  return (a: Args) => html`<div style="max-width:720px">
+    <mm-composer
+      label="What should it take care of?"
+      placeholder="Say what to check, when it runs and where the result goes"
+      submit-label="Draft task"
+      ?loading=${a.loading}
+      @mm-suggest=${(e: CustomEvent<{ value: string }>) => onSuggest(e.detail.value)}
+      ><mm-button slot="footer" variant="text">Set up manually</mm-button>${heroRows.map(
+        (c) => html`<mm-suggestion slot="suggestions" variant="row" provider=${c.provider ?? ''} icon=${c.icon ?? ''} meta=${c.meta} value=${c.value}
+          >${c.text}</mm-suggestion
+        >`,
+      )}</mm-composer
+    >
+  </div>`;
+}
+export const Lead: Story = {
+  name: 'Leading its page, with rows',
+  render: (a) => LeadRender()(a),
+  play: async ({ canvasElement }) => {
+    onSuggest.mockClear();
+    const el = composer(canvasElement);
+    await el.updateComplete;
+    const group = el.shadowRoot!.querySelector('[part="suggestions"]')!;
+    await expect(group).toHaveAttribute('aria-label', 'Ideas');
+    await expect(group).toHaveClass('rows');
+    // Rows span the box's full width
+    const panel = el.shadowRoot!.querySelector('[part="control"]')!;
+    const row = canvasElement.querySelector('mm-suggestion')!;
+    await expect(Math.round(row.getBoundingClientRect().width)).toBe(Math.round(panel.getBoundingClientRect().width));
+    await tab();
+    await tab();
+    await tab();
+    await tab();
+    await press('{Enter}');
+    await expect(onSuggest).toHaveBeenCalledWith(heroRows[0]!.value);
+    await waitFor(() => expect(deepActive()).toBe(textarea(canvasElement)));
+    await expect(el.value).toBe(heroRows[0]!.value);
+  },
+};
 export const BothThemes: Story = {
   render: (a) =>
     themes(html`<div style="display:grid;gap:var(--space-4);max-width:640px">
       ${meta.render!({ ...a, value: '' }, {} as never)} ${meta.render!({ ...a, value: 'Check Flux every morning.', loading: true }, {} as never)}
-      ${meta.render!({ ...a, error: 'Say what the task should do.' }, {} as never)}
+      ${meta.render!({ ...a, error: 'Say what the task should do.' }, {} as never)} ${WithSuggestionsRender()(a)} ${LeadRender()(a)}
     </div>`),
 };

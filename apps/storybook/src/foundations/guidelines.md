@@ -30,7 +30,7 @@ The visual idea is **Earth & survey**: warm paper and ink, one burnt-sienna acce
 - There is one accent colour, burnt sienna (`mm-primary`). It marks the main button, links, the active tab and the logo, and covers less than 5% of any screen.
 - Selected items use a neutral tint, never the accent.
 - The warm neutrals (`mm-paper`, `mm-text`, `mm-rule`) carry the brand, not gradients or tinted cards.
-- Decoration has to earn its place. The contour pattern appears on empty states, sign-in, marketing and loading screens, never behind working data.
+- Decoration has to earn its place. The contour pattern appears on empty states, sign-in, marketing and loading screens and never behind working data or a form.
 
 ### Say it once
 

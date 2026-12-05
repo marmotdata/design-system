@@ -10314,7 +10314,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The composer is where a person describes work in their own words, such as the first screen of\nNew task: a large box on the surface with room to write, a bar beneath it for context (what\nMarmot can use, as provider logos in the `footer` slot) and the one primary action. It grows with\nwhat is written, up to about sixteen lines, then scrolls.\n\n`placeholders` gives a few examples that take turns while the box is empty, fading every four\nseconds. They are decoration: assistive technology hears only the first, as the native\nplaceholder, and nothing rotates under reduced motion, while focused with text, or once anything\nis typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; the composer never\nsubmits an enclosing form itself, so the page decides what sending means.\n\nForm-associated: submits `value` under `name`, validates `required` and `maxlength`, resets with\nthe form and is disabled by a disabled fieldset.",
+          "description": "The composer is where a person describes work in their own words, such as the first screen of\nNew task: a large box on the surface with room to write, a bar beneath it with the one primary\naction at the end and, in the `footer` slot at the start, context or a quiet way round the box\n(an `mm-button variant=\"text\"` such as \"Set up manually\"). It grows with\nwhat is written, up to about sixteen lines, then scrolls.\n\nIdeas for what to write are `mm-suggestion` elements in the `suggestions` slot, laid out under the\nbox as a group named by `suggestions-label` (\"Ideas\" by default). Choosing one fires `mm-suggest`\nfirst (cancel it to do something else), then fills the box, fires `mm-input`, moves focus to the\nend of the text and announces it; it never sends. Suggestions rest while the composer is loading\nor disabled. Keep to three, four at most.\n\n`variant=\"row\"` suggestions turn the group into one quiet list across the composer's full width,\neach row's mark lined up with the text in the box. Use rows when the composer leads its page;\nkeep the quiet lines anywhere else.\n\n`placeholder` is one short line on what to say. Give no example sentence: the suggestions are the\nexamples.\n\n`placeholders` gives a few examples that take turns while the box is empty, fading every four\nseconds, for a composer with no suggestions; with suggestions, use one static `placeholder` so\nnothing is shown twice. They are decoration: assistive technology hears only the first, as the\nnative placeholder, and nothing rotates under reduced motion, while focused with text, or once\nanything is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; the composer\nnever submits an enclosing form itself, so the page decides what sending means.\n\nForm-associated: submits `value` under `name`, validates `required` and `maxlength`, resets with\nthe form and is disabled by a disabled fieldset.",
           "name": "MmComposer",
           "cssParts": [
             {
@@ -10342,14 +10342,22 @@
               "name": "help"
             },
             {
+              "description": "The group of suggestions under the box.",
+              "name": "suggestions"
+            },
+            {
               "description": "The error line.",
               "name": "error"
             }
           ],
           "slots": [
             {
-              "description": "Context at the start of the bottom bar, such as \"Marmot can use\" and provider logos.",
+              "description": "The start of the bottom bar: context, or a quiet way round the box such as \"Set up manually\".",
               "name": "footer"
+            },
+            {
+              "description": "`mm-suggestion` elements under the box, each filling it when chosen.",
+              "name": "suggestions"
             }
           ],
           "members": [
@@ -10424,6 +10432,16 @@
             },
             {
               "kind": "field",
+              "name": "suggestionsLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What assistive technology calls the group of suggestions. Defaults to \"Ideas\".",
+              "attribute": "suggestions-label"
+            },
+            {
+              "kind": "field",
               "name": "turn",
               "type": {
                 "text": "number"
@@ -10439,6 +10457,33 @@
               },
               "privacy": "private",
               "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "hasSuggestions",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "rowed",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "announcement",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
             },
             {
               "kind": "field",
@@ -10588,6 +10633,16 @@
             {
               "kind": "field",
               "name": "#onPanelClick",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSuggestions",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSuggestion",
               "privacy": "private"
             },
             {
@@ -11228,6 +11283,13 @@
               }
             },
             {
+              "description": "When a suggestion is chosen, before it fills the box. Cancelable.",
+              "name": "mm-suggest",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
               "name": "input",
               "type": {
                 "text": "InputEvent"
@@ -11303,6 +11365,15 @@
               "default": "''",
               "description": "The send button's label.",
               "fieldName": "submitLabel"
+            },
+            {
+              "name": "suggestions-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What assistive technology calls the group of suggestions. Defaults to \"Ideas\".",
+              "fieldName": "suggestionsLabel"
             },
             {
               "name": "label",
@@ -23785,7 +23856,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "An editable title is a heading the person can rename where it stands, such as a draft's name at\nthe top of the page that reviews it. It reads as an ordinary heading with a small Edit button\nbeside it. The button, or a click on the text, turns the heading into a field of the same size;\nEnter or leaving the field keeps the new name and fires `mm-change`, and Escape puts the old one\nback. Focus then returns to the Edit button. An empty title shows its `placeholder` in the\ntertiary ink.",
+          "description": "An editable title is a heading the person can rename where it stands, such as a draft's name at\nthe top of the page that reviews it. It reads as an ordinary heading with a small Edit button\nbeside it. The button, or a click on the text, turns the heading into a field of the same size;\nEnter or leaving the field keeps the new name and fires `mm-change`, and Escape puts the old one\nback. Focus then returns to the Edit button. An empty title shows its `placeholder` (\"Name this task\") in the\nsecondary ink on a dashed line, so it reads as something to fill in.",
           "name": "MmEditableTitle",
           "cssParts": [
             {
@@ -56178,6 +56249,271 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/suggestion/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A suggestion is a prompt starter: a sentence the person could have typed, such as \"Every Monday,\nlist pull requests waiting for review\", offered under a composer. Choosing it fills the box so\nthe person can edit it first; it never sends. It is quieter than any button: regular weight, no\nborder and no fill until hover or focus, with the logo of the source it uses (`provider`) or a\nplain icon (`icon`) before it. It wraps rather than truncating, so the whole sentence is always\nits accessible name.\n\nPut suggestions in `mm-composer`'s `suggestions` slot, which lays them out under the box and\nfills it on choice. Write each as a full sentence in sentence case with no full stop, keep to\nthree (four on a wide page), and never use `mm-button`, `mm-filter-pill` or `mm-tag` for one.\n\n`variant=\"row\"` draws it as one row of a list for a composer that leads its page: the mark at\nthe start, the sentence, and a muted `meta` tag at the end such as when the job runs (\"Every\nMonday\"). Rows have no border of their own, an even height and a highlight on hover and focus;\nthe composer stacks them across its full width as one quiet group. When `meta` says when it\nruns, leave that out of the sentence and give the whole sentence as `value`, so nothing is said\ntwice.\n\nKeyboard follows the WAI-ARIA button pattern (https://www.w3.org/WAI/ARIA/apg/patterns/button/):\nTab reaches it, Enter and Space choose it.",
+          "name": "MmSuggestion",
+          "cssProperties": [
+            {
+              "description": "The resting text colour; the composer dims it while it is busy.",
+              "name": "--mm-suggestion-ink"
+            },
+            {
+              "description": "A row's inline padding; the composer sets it so marks line up with its text.",
+              "name": "--mm-suggestion-inset"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The native button.",
+              "name": "button"
+            },
+            {
+              "description": "The leading mark.",
+              "name": "mark"
+            },
+            {
+              "description": "The sentence.",
+              "name": "text"
+            },
+            {
+              "description": "The muted tag at the end of a row.",
+              "name": "meta"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The sentence.",
+              "name": ""
+            },
+            {
+              "description": "A leading mark, if you need more than `provider` or `icon`.",
+              "name": "icon"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "shadowRootOptions",
+              "type": {
+                "text": "ShadowRootInit"
+              },
+              "static": true,
+              "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }"
+            },
+            {
+              "kind": "field",
+              "name": "provider",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading provider logo for the source the suggestion uses, such as `kubernetes`.",
+              "attribute": "provider"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading Material Symbols icon, in place of `provider`, for a suggestion that uses no one source.",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text to write into the box, when it differs from the sentence shown. Defaults to the sentence.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "type": {
+                "text": "'line' | 'row'"
+              },
+              "default": "'line'",
+              "description": "`line` (the default) is a quiet line of text; `row` is a row of a list for a composer that leads its page.",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "meta",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "On a row, a few muted words at the end, such as when the job runs.",
+              "attribute": "meta"
+            },
+            {
+              "kind": "field",
+              "name": "#button",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#hasIcon",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "blur",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "text",
+              "type": {
+                "text": "string"
+              },
+              "description": "The text choosing it writes.",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "#onIcon",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onClick",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "When the suggestion is chosen, with the text to write.",
+              "name": "mm-activate",
+              "type": {
+                "text": "CustomEvent<MmSuggestionDetail>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "provider",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading provider logo for the source the suggestion uses, such as `kubernetes`.",
+              "fieldName": "provider"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Leading Material Symbols icon, in place of `provider`, for a suggestion that uses no one source.",
+              "fieldName": "icon"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The text to write into the box, when it differs from the sentence shown. Defaults to the sentence.",
+              "fieldName": "value"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "'line' | 'row'"
+              },
+              "default": "'line'",
+              "description": "`line` (the default) is a quiet line of text; `row` is a row of a list for a composer that leads its page.",
+              "fieldName": "variant"
+            },
+            {
+              "name": "meta",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "On a row, a few muted words at the end, such as when the job runs.",
+              "fieldName": "meta"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-suggestion",
+          "customElement": true,
+          "summary": "A sentence that fills a composer when chosen."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmSuggestion",
+          "declaration": {
+            "name": "MmSuggestion",
+            "module": "src/components/suggestion/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/switch/class.ts",
       "declarations": [
         {
@@ -60385,12 +60721,16 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Tiles are cards that are one target: a ready-made task to start from, an asset node in a list\nview of lineage, a way to begin. The whole tile is a button (or a link with `href`) with a short\ntitle, an optional icon or provider logo before it, one quiet line of `description` and an\noptional `meta` row for tags or a status pill. Lay tiles out in a grid; they never nest.\n\nA tile that picks one of a few options is a radio, not a button: use `mm-radio-group variant=\"tiles\"`\nso the group keeps radio semantics and arrow keys. A tile that toggles a choice of its own sets\n`pressed`; one that folds detail open beneath it sets `expanded`, which adds a chevron.\n\nThe tile's text is its accessible name, title first, so keep the description to one short line\nand the meta row to a few words. Hover darkens the border; tiles never lift. Selected (`pressed=\"true\"`) is the neutral selection fill with an ink border, never\nburnt sienna.\n\nKeyboard follows the WAI-ARIA button pattern (https://www.w3.org/WAI/ARIA/apg/patterns/button/):\nTab reaches the tile, Enter and Space activate it; a link tile activates with Enter.",
+          "description": "Tiles are cards that are one target: a ready-made task to start from, an asset node in a list\nview of lineage, a way to begin. The whole tile is a button (or a link with `href`) with a short\ntitle, an optional icon or provider logo before it, one quiet line of `description` and an\noptional `meta` row for tags or a status pill. Lay tiles out in a grid; they never nest.\n\nA tile that picks one of a few options is a radio, not a button: use `mm-radio-group variant=\"tiles\"`\nso the group keeps radio semantics and arrow keys. A tile that toggles a choice of its own sets\n`pressed`; one that folds detail open beneath it sets `expanded`, which adds a chevron.\n\nA summary tile names a part of something and shows its current value, such as \"When it runs\"\nover \"Every Monday at 09:00\" at the top of a draft. Give the part as `label` and the value as the\ntitle; the value is regular weight, and the chevron sits at the end of the label row on every\ntile in the set. With `expanded=\"true\"` it shows the ink border, so the open tile reads as the\none its panel below belongs to; keep one open at a time and give the panel the same heading.\n\nThe tile's text is its accessible name, title first, so keep the description to one short line\nand the meta row to a few words. Hover darkens the border; tiles never lift. Selected (`pressed=\"true\"`) is the neutral selection fill with an ink border, never\nburnt sienna.\n\nKeyboard follows the WAI-ARIA button pattern (https://www.w3.org/WAI/ARIA/apg/patterns/button/):\nTab reaches the tile, Enter and Space activate it; a link tile activates with Enter.",
           "name": "MmTile",
           "cssParts": [
             {
               "description": "The native button or link.",
               "name": "tile"
+            },
+            {
+              "description": "The label row of a summary tile.",
+              "name": "label"
             },
             {
               "description": "The title row.",
@@ -60428,6 +60768,16 @@
               },
               "static": true,
               "default": "{ ...LitElement.shadowRootOptions, delegatesFocus: true }"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "For a summary tile: the part it names, shown over the title, which is then the current value.",
+              "attribute": "label"
             },
             {
               "kind": "field",
@@ -60569,6 +60919,15 @@
             }
           ],
           "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "For a summary tile: the part it names, shown over the title, which is then the current value.",
+              "fieldName": "label"
+            },
             {
               "name": "description",
               "type": {

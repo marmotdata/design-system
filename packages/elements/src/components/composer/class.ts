@@ -10,40 +10,62 @@ import { emit } from '../../core/events.js';
 import { MmFieldControl, fieldStyles, nativeValidity, type MmValueDetail } from '../form-field/class.js';
 import '../button/define.js';
 import '../kbd/define.js';
+import '../suggestion/define.js';
+import type { MmSuggestionDetail } from '../suggestion/class.js';
 
 /** How long each rotating placeholder shows, in milliseconds. */
 const ROTATE_MS = 4000;
 /** The tallest the box grows, in lines, before it scrolls. */
 const MAX_LINES = 16;
+/** More suggestions than this stop being read; the page should pick fewer. */
+const MAX_SUGGESTIONS = 4;
 
 /**
  * The composer is where a person describes work in their own words, such as the first screen of
- * New task: a large box on the surface with room to write, a bar beneath it for context (what
- * Marmot can use, as provider logos in the `footer` slot) and the one primary action. It grows with
+ * New task: a large box on the surface with room to write, a bar beneath it with the one primary
+ * action at the end and, in the `footer` slot at the start, context or a quiet way round the box
+ * (an `mm-button variant="text"` such as "Set up manually"). It grows with
  * what is written, up to about sixteen lines, then scrolls.
  *
+ * Ideas for what to write are `mm-suggestion` elements in the `suggestions` slot, laid out under the
+ * box as a group named by `suggestions-label` ("Ideas" by default). Choosing one fires `mm-suggest`
+ * first (cancel it to do something else), then fills the box, fires `mm-input`, moves focus to the
+ * end of the text and announces it; it never sends. Suggestions rest while the composer is loading
+ * or disabled. Keep to three, four at most.
+ *
+ * `variant="row"` suggestions turn the group into one quiet list across the composer's full width,
+ * each row's mark lined up with the text in the box. Use rows when the composer leads its page;
+ * keep the quiet lines anywhere else.
+ *
+ * `placeholder` is one short line on what to say. Give no example sentence: the suggestions are the
+ * examples.
+ *
  * `placeholders` gives a few examples that take turns while the box is empty, fading every four
- * seconds. They are decoration: assistive technology hears only the first, as the native
- * placeholder, and nothing rotates under reduced motion, while focused with text, or once anything
- * is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; the composer never
- * submits an enclosing form itself, so the page decides what sending means.
+ * seconds, for a composer with no suggestions; with suggestions, use one static `placeholder` so
+ * nothing is shown twice. They are decoration: assistive technology hears only the first, as the
+ * native placeholder, and nothing rotates under reduced motion, while focused with text, or once
+ * anything is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; the composer
+ * never submits an enclosing form itself, so the page decides what sending means.
  *
  * Form-associated: submits `value` under `name`, validates `required` and `maxlength`, resets with
  * the form and is disabled by a disabled fieldset.
  *
  * @tagname mm-composer
  * @summary A large box for describing work in your own words, with a send action.
- * @slot footer - Context at the start of the bottom bar, such as "Marmot can use" and provider logos.
+ * @slot footer - The start of the bottom bar: context, or a quiet way round the box such as "Set up manually".
+ * @slot suggestions - `mm-suggestion` elements under the box, each filling it when chosen.
  * @csspart label - The label.
  * @csspart control - The panel around the text and the bar.
  * @csspart textarea - The native textarea.
  * @csspart bar - The bottom bar.
  * @csspart submit - The send button.
  * @csspart help - The help line.
+ * @csspart suggestions - The group of suggestions under the box.
  * @csspart error - The error line.
  * @fires mm-input - {MmValueDetail} On every edit.
  * @fires mm-change - {MmValueDetail} When the value is committed (blur after editing).
  * @fires mm-submit - {MmValueDetail} When the person sends: the button, or Ctrl+Enter (⌘+Enter on Apple).
+ * @fires mm-suggest - {MmValueDetail} When a suggestion is chosen, before it fills the box. Cancelable.
  * @fires input - Native, composed; on every edit.
  * @fires change - Native, re-dispatched on the host when the value is committed.
  */
@@ -161,7 +183,37 @@ export class MmComposer extends MmFieldControl {
         gap: var(--space-3);
         margin-inline-start: auto;
       }
+      /* Inset so each suggestion's mark lines up with the text in the box */
+      .suggestions {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-1);
+        margin-block-start: var(--space-1);
+        padding-inline: calc(var(--space-5) + 1px - var(--space-2));
+      }
+      .suggestions:not(.has) {
+        display: none;
+      }
+      /* Rows: one quiet list across the box's full width, each mark in line with the text in the box */
+      .suggestions.rows {
+        gap: 0;
+        justify-items: stretch;
+        margin-block-start: var(--space-2);
+        padding-inline: 0;
+      }
+      ::slotted([variant='row']) {
+        --mm-suggestion-inset: calc(var(--space-5) + 1px);
+      }
+      .suggestions[inert] {
+        --mm-suggestion-ink: var(--mm-text-3);
+      }
       @media (max-width: 480px) {
+        .suggestions {
+          padding-inline: calc(var(--space-4) + 1px - var(--space-2));
+        }
+        ::slotted([variant='row']) {
+          --mm-suggestion-inset: calc(var(--space-4) + 1px);
+        }
         .panel {
           padding: var(--space-3) var(--space-4);
         }
@@ -196,9 +248,14 @@ export class MmComposer extends MmFieldControl {
   @property({ type: Boolean, reflect: true }) accessor loading = false;
   /** The send button's label. */
   @property({ attribute: 'submit-label' }) accessor submitLabel = '';
+  /** What assistive technology calls the group of suggestions. Defaults to "Ideas". */
+  @property({ attribute: 'suggestions-label' }) accessor suggestionsLabel = '';
 
   @state() private accessor turn = 0;
   @state() private accessor fading = false;
+  @state() private accessor hasSuggestions = false;
+  @state() private accessor rowed = false;
+  @state() private accessor announcement = '';
 
   @query('textarea') private accessor textarea!: HTMLTextAreaElement | null;
 
@@ -299,6 +356,34 @@ export class MmComposer extends MmFieldControl {
     if (e.target === e.currentTarget) this.focus();
   };
 
+  #onSuggestions = (e: Event) => {
+    const found = (e.target as HTMLSlotElement).assignedElements();
+    this.hasSuggestions = found.length > 0;
+    this.rowed = found.some((el) => el.getAttribute('variant') === 'row');
+    if (found.length > MAX_SUGGESTIONS) {
+      console.warn(`mm-composer: ${found.length} suggestions is more than people read. Offer ${MAX_SUGGESTIONS} at most, three where you can.`, this);
+    }
+  };
+
+  #onSuggestion = async (e: CustomEvent<MmSuggestionDetail>) => {
+    e.stopPropagation();
+    if (this.isDisabled || this.loading) return;
+    const value = e.detail.value;
+    if (!emit(this, 'mm-suggest', { value } satisfies MmValueDetail, { cancelable: true })) return;
+    this.value = value;
+    this.updateValidity();
+    this.emitInput<MmValueDetail>({ value }, true);
+    await this.updateComplete;
+    const ta = this.textarea;
+    if (!ta) return;
+    ta.focus();
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+    // Cleared first so choosing the same idea twice is still announced
+    this.announcement = '';
+    await this.updateComplete;
+    this.announcement = tr('composerSuggestionAdded', 'Idea added');
+  };
+
   #submit = () => {
     if (this.isDisabled || this.loading) return;
     emit(this, 'mm-submit', { value: this.value } satisfies MmValueDetail);
@@ -312,6 +397,7 @@ export class MmComposer extends MmFieldControl {
     const spoken = examples[0] ?? this.placeholder;
     const shown = rotating ? (examples[this.turn % examples.length] ?? '') : '';
     const label = this.submitLabel || tr('composerSubmit', 'Send');
+    const groupLabel = this.suggestionsLabel || tr('composerSuggestions', 'Ideas');
     return html`<div class="field">
       ${this.renderLabel()}
       <div part="control" class=${classMap({ panel: true, invalid, disabled })} style="--_rows: ${this.rows}" @click=${this.#onPanelClick}>
@@ -351,6 +437,17 @@ export class MmComposer extends MmFieldControl {
         </div>
       </div>
       ${this.renderMessages()}
+      <div
+        part="suggestions"
+        class=${classMap({ suggestions: true, has: this.hasSuggestions, rows: this.rowed })}
+        role="group"
+        aria-label=${groupLabel}
+        ?inert=${disabled || this.loading}
+        @mm-activate=${this.#onSuggestion}
+      >
+        <slot name="suggestions" @slotchange=${this.#onSuggestions}></slot>
+      </div>
+      <div class="visually-hidden" role="status">${this.announcement}</div>
     </div>`;
   }
 }

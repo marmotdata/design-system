@@ -85,6 +85,8 @@
   "collapseDetails": "Collapse details",
   "collapseSidebar": "Collapse sidebar",
   "composerSubmit": "Send",
+  "composerSuggestionAdded": "Idea added",
+  "composerSuggestions": "Ideas",
   "confirm": "Confirm",
   "contourDensity": "Density",
   "contourMarked": "marked {names}",

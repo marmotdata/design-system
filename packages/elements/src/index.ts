@@ -98,6 +98,7 @@ export * from './components/split-pane/define.js';
 export * from './components/sql-editor/define.js';
 export * from './components/status-pill/define.js';
 export * from './components/stepper/define.js';
+export * from './components/suggestion/define.js';
 export * from './components/switch/define.js';
 export * from './components/tabs/define.js';
 export * from './components/tag/define.js';
