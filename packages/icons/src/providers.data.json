@@ -12,6 +12,10 @@
     "name": "Airflow",
     "icon": "logos:airflow-icon"
   },
+  "alertmanager": {
+    "name": "Alertmanager",
+    "icon": "simple-icons:prometheus"
+  },
   "alloydb": {
     "name": "AlloyDB",
     "icon": "logos:postgresql"
@@ -146,6 +150,10 @@
   "databricks": {
     "name": "Databricks",
     "icon": "simple-icons:databricks"
+  },
+  "datadog": {
+    "name": "Datadog",
+    "icon": "simple-icons:datadog"
   },
   "db2": {
     "name": "Db2",

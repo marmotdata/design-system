@@ -9,7 +9,7 @@
 | [SVG Logos](https://github.com/gilbarbara/logos) by Gil Barbara | Provider marks | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Devicon](https://github.com/devicons/devicon) | Provider marks | [MIT](https://github.com/devicons/devicon/blob/master/LICENSE) |
 
-Each provider's source is its `icon` in `src/providers.data.json` (the prefix names the set). For example, the Atlassian, Discord, Linear and Notion marks come from SVG Logos (`logos:atlassian`, `logos:discord-icon`, `logos:linear-icon`, `logos:notion-icon`).
+Each provider's source is its `icon` in `src/providers.data.json` (the prefix names the set). For example, the Atlassian, Discord, Linear and Notion marks come from SVG Logos (`logos:atlassian`, `logos:discord-icon`, `logos:linear-icon`, `logos:notion-icon`). Alertmanager has no mark of its own and uses the Prometheus mark from Simple Icons (`simple-icons:prometheus`), as part of the Prometheus project; Datadog uses `simple-icons:datadog`. Both come from `@iconify-json/simple-icons` 1.2.101 (Simple Icons 16.36.0).
 
 ## Official marks in `src/marks`
 
