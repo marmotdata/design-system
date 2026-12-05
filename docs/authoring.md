@@ -102,6 +102,15 @@ Feedback: the UI was too busy and looked like too many fonts, mostly from overus
 - Show each piece of state once: applied filters show once (the search bar tokens where there is a search bar, with the facet sidebar set to `hide-applied`), result counts do not repeat the query, and one value is never edited in two places on screen at the same time.
 - Fewer boxes: don't wrap single values in pills, tags or chips just to group them; prefer plain text separated by " · ".
 
+**Attention treatment: when and how.** Things waiting on the viewer (a personal inbox on Home, a "Needs your attention" panel) must be noticed without shouting.
+- Use it only for what this person can act on: a decision, a review, a broken connection. Totals and other people's work stay in the default tone.
+- The panel is `mm-panel tone="attention"`: an ochre soft head, an ochre icon and the count as an ochre badge (`mm-count tone="attention"`). Set the tone only while it lists something. Empty, it goes back to the default tone with one calm sentence ("Nothing needs you right now").
+- One attention panel per page. Never a coloured stripe or left bar, never tinted rows, never burnt sienna.
+- Pills follow urgency: `draft` neutral (waiting on its author or someone else), `proposed` and `review-due` ochre (needs a decision from you, or due now), `overdue` and `failed` crimson (late or broken).
+- Age goes in the row's secondary line as "Waiting 3 days", not "Waiting since". When overdue, put it in the `secondary` slot as `mm-text variant="caption" tone="danger"` ("Review was due 5 weeks ago").
+- Colour is never the only signal: every row keeps its icon and its pill's word, and the badge sits beside a heading that says what it counts.
+- Each row links straight to where the person acts, oldest and most urgent first.
+
 **Plain words.** "Manually", not "by hand"; "automatically", not "on its own". Labels match: "Manual", "From rules".
 
 **Truthful copy.** Never imply something is required when it is optional, or that there is one way when there are several ("You need a GitHub App" when a personal access token also works). Say what the option gives instead.
