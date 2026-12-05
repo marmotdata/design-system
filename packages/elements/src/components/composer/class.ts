@@ -359,7 +359,10 @@ export class MmComposer extends MmFieldControl {
   #onSuggestions = (e: Event) => {
     const found = (e.target as HTMLSlotElement).assignedElements();
     this.hasSuggestions = found.length > 0;
-    this.rowed = found.some((el) => el.getAttribute('variant') === 'row');
+    // Read the property too: a framework may set `variant` before the suggestion has reflected it,
+    // and a row list laid out as lines shrinks each row to its text
+    const isRow = (el: Element) => (el as Element & { variant?: string }).variant === 'row' || el.getAttribute('variant') === 'row';
+    this.rowed = found.some(isRow);
     if (found.length > MAX_SUGGESTIONS) {
       console.warn(`mm-composer: ${found.length} suggestions is more than people read. Offer ${MAX_SUGGESTIONS} at most, three where you can.`, this);
     }
