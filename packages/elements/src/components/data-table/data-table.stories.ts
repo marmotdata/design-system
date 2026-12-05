@@ -7,6 +7,7 @@ import '@marmotdata/elements/data-table.js';
 import '@marmotdata/elements/copy-button.js';
 import '@marmotdata/elements/menu-button.js';
 import '@marmotdata/elements/menu.js';
+import '@marmotdata/elements/pagination.js';
 import '@marmotdata/elements/tag.js';
 import '@marmotdata/icons/define.js';
 import type { DataTableColumn, MmDataTable } from './class.ts';
@@ -489,6 +490,23 @@ export const Compact: Story = { name: 'Compact density', render: () => assetsTab
 export const StickyFirstColumn: Story = {
   name: 'Sticky first column',
   render: () => html`<div style="max-inline-size:640px">${assetsTable({ rows: ASSETS.slice(0, 12), stickyFirstColumn: true })}</div>`,
+};
+
+export const AutoHeight: Story = {
+  name: 'Auto height (one page of many)',
+  render: () => html`<div class="mm-stack" style="--mm-gap: var(--space-3)">
+    <mm-data-table label="Assets" height="auto" .columns=${assetColumns()} .rows=${ASSETS.slice(0, 25)}></mm-data-table>
+    <mm-pagination page="1" page-size="25" total="60" page-sizes="" label="Asset pages"></mm-pagination>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const table = tableIn(canvasElement);
+    await table.updateComplete;
+    await settle();
+    // Every row of the page is rendered and the table never scrolls inside itself.
+    await expect(sr(canvasElement).querySelectorAll('.body [role="row"]').length).toBe(25);
+    const scroller = sr(canvasElement).querySelector<HTMLElement>('.scroller')!;
+    await expect(scroller.scrollHeight).toBeLessThanOrEqual(scroller.clientHeight + 1);
+  },
 };
 
 export const RightToLeft: Story = { parameters: { dir: 'rtl' }, render: () => assetsTable({ rows: ASSETS.slice(0, 8) }) };

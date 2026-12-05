@@ -111,6 +111,9 @@ type Cell = { r: number; c: number };
  * Rows are virtualised, so 100,000 records scroll smoothly while the markup stays an ARIA grid
  * with `aria-rowcount`, `aria-rowindex`, `aria-colcount` and `aria-colindex`.
  *
+ * A paginated table shows one page, so it never scrolls inside itself: set `height="auto"` and the
+ * table grows to every row of the page, with the page scrolling and `mm-pagination` below it.
+ *
  * Keyboard (https://www.w3.org/WAI/ARIA/apg/patterns/grid/): the grid is one tab stop. Arrow keys
  * move between cells, Home and End go to the start and end of the row, Ctrl+Home and Ctrl+End to
  * the first and last cell, Page Up and Page Down move a screen at a time. On a header, Enter or
@@ -139,7 +142,7 @@ type Cell = { r: number; c: number };
  * @csspart header - The header row.
  * @csspart row - Each body row.
  * @csspart cell - Each body cell.
- * @cssprop --mm-data-table-max-height - Height at which the table scrolls. Defaults to 560px. To fill a fixed-height container, give the element a height and set this to `none`.
+ * @cssprop --mm-data-table-max-height - Height at which the table scrolls. Defaults to 560px. To fill a fixed-height container, give the element a height and set this to `none`. Ignored with `height="auto"`.
  * @fires mm-sort-change - {DataTableSortChangeDetail} A sortable header was activated. `direction` is null when sorting was cleared.
  * @fires mm-selection-change - {DataTableSelectionChangeDetail} Rows were selected or deselected.
  * @fires mm-row-activate - {DataTableRowActivateDetail} A row was clicked or Enter was pressed on it.
@@ -183,6 +186,12 @@ export class MmDataTable extends LitElement {
         overscroll-behavior: contain;
         scroll-padding-block-start: var(--_head-h, 32px);
         scroll-padding-inline-start: var(--_sticky-w, 0px);
+      }
+      /* One page of a paginated list: the page scrolls, never the table. */
+      :host([height='auto']) .scroller {
+        max-block-size: none;
+        overflow-y: hidden;
+        overscroll-behavior: auto;
       }
       .grid {
         inline-size: max(100%, var(--_minw, 0px));
@@ -486,6 +495,8 @@ export class MmDataTable extends LitElement {
   @property({ type: Boolean, attribute: 'manual-sort' }) accessor manualSort = false;
   /** Lets people drag headers (or press Alt+Shift+Left/Right) to reorder columns. */
   @property({ type: Boolean, reflect: true }) accessor reorderable = false;
+  /** `auto` grows the table to show every row, with no scroll inside it: use it for one page of a paginated list. `scroll` (the default) scrolls past `--mm-data-table-max-height`. */
+  @property({ reflect: true }) accessor height: 'scroll' | 'auto' = 'scroll';
   /** Keeps the first data column (and the checkbox column) in view while scrolling sideways. */
   @property({ type: Boolean, reflect: true, attribute: 'sticky-first-column' }) accessor stickyFirstColumn = false;
   /** `compact` (36px rows) or `default` (40px). Unset follows `data-density` on an ancestor. */
@@ -575,6 +586,8 @@ export class MmDataTable extends LitElement {
       observeElementOffset,
       scrollToFn: elementScroll,
       rangeExtractor: (range: Range) => {
+        // Every row of an auto-height table is on screen, so none is left out.
+        if (this.height === 'auto') return Array.from({ length: range.count }, (_, i) => i);
         const out = defaultRangeExtractor(range);
         // Keep the focused row rendered so focus is never lost when it scrolls away.
         const a = this.#active.r - 1;
