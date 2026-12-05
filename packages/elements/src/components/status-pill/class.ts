@@ -19,7 +19,10 @@ export type StatusState =
   | 'skipped'
   | 'pending'
   | 'historical'
-  | 'review-due';
+  | 'review-due'
+  | 'proposed'
+  | 'draft'
+  | 'overdue';
 
 /** Local fallback until the keys land in `defaultStrings` (see the component report). */
 const s = (key: string, fallback: string): string => (t(key as never) as string | undefined) ?? fallback;
@@ -39,6 +42,9 @@ export const STATUS_STATES: Record<StatusState, { tone: StatusTone; icon?: strin
   pending: { tone: 'info', icon: 'pending', word: () => s('statusPending', 'Not in use yet') },
   historical: { tone: 'neutral', icon: 'archive', word: () => s('statusHistorical', 'No longer in use') },
   'review-due': { tone: 'warning', icon: 'schedule', word: () => s('statusReviewDue', 'Review due') },
+  proposed: { tone: 'warning', icon: 'gavel', word: () => s('statusProposed', 'Proposed') },
+  draft: { tone: 'neutral', icon: 'edit-note', word: () => s('statusDraft', 'Draft') },
+  overdue: { tone: 'danger', icon: 'schedule', word: () => s('statusOverdue', 'Overdue') },
 };
 
 /**
@@ -59,7 +65,13 @@ export const isHappyPath = (state: string | undefined | null): boolean => HAPPY_
  * `denied`, `allowed`, `cancelled`, `skipped`), which picks the tone, glyph and default word for
  * you. Written records such as policies and decisions use `pending` (a draft, under review or not
  * yet in force), `historical` (superseded or retired) and `review-due` (past its review date); slot
- * the record's own status word ("Draft", "Superseded") where it says more than the default. `partial` is a run that finished with some failures: ochre (warning) with a part-filled ring,
+ * the record's own status word ("Draft", "Superseded") where it says more than the default.
+ *
+ * Things waiting on someone take their pill by urgency, so a list of them reads at a glance:
+ * `draft` (neutral, waiting on its author or someone else), `proposed` (ochre, needs a decision from
+ * the viewer) and `review-due` (ochre, due now), then `overdue` (crimson, past its date) beside
+ * `failed`. Neutral means it can wait, ochre means it needs you, crimson means it is late or broken.
+ * `partial` is a run that finished with some failures: ochre (warning) with a part-filled ring,
  * kept apart from burnt sienna and the failed crimson. Set `status` directly for anything else and slot your own word.
  *
  * Don't badge the happy path. Show a pill only when something needs attention (Denied, Failed,

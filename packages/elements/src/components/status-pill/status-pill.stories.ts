@@ -55,6 +55,9 @@ const allStates = () => html`<div style="display:flex;flex-wrap:wrap;gap:var(--s
   <mm-status-pill state="pending"></mm-status-pill>
   <mm-status-pill state="historical"></mm-status-pill>
   <mm-status-pill state="review-due"></mm-status-pill>
+  <mm-status-pill state="draft"></mm-status-pill>
+  <mm-status-pill state="proposed"></mm-status-pill>
+  <mm-status-pill state="overdue"></mm-status-pill>
 </div>`;
 
 export const States: Story = {
@@ -81,6 +84,28 @@ export const States: Story = {
     // Colour is never the only signal: every pill carries a glyph and a word.
     for (const pill of canvasElement.querySelectorAll('mm-status-pill')) {
       await expect(pill.shadowRoot!.querySelector('mm-icon, .dot')).not.toBeNull();
+    }
+  },
+};
+
+export const Urgency: Story = {
+  name: 'Waiting on someone, by urgency',
+  render: () => html`<div style="display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center">
+    <mm-status-pill state="draft"></mm-status-pill>
+    <mm-status-pill state="proposed"></mm-status-pill>
+    <mm-status-pill state="review-due"></mm-status-pill>
+    <mm-status-pill state="overdue"></mm-status-pill>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const pill = (st: string) => canvasElement.querySelector(`mm-status-pill[state="${st}"]`)!.shadowRoot!;
+    await expect(pill('draft').querySelector('.pill')).toHaveClass('neutral');
+    await expect(pill('proposed').querySelector('.pill')).toHaveClass('warning');
+    await expect(pill('overdue').querySelector('.pill')).toHaveClass('danger');
+    await expect(pill('draft').textContent).toContain('Draft');
+    await expect(pill('proposed').textContent).toContain('Proposed');
+    await expect(pill('overdue').textContent).toContain('Overdue');
+    for (const st of ['draft', 'proposed', 'overdue']) {
+      await expect(pill(st).querySelector('mm-icon')).not.toBeNull();
     }
   },
 };
