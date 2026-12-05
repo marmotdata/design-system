@@ -100,6 +100,7 @@ Feedback: the UI was too busy and looked like too many fonts, mostly from overus
 - In-place "Show more" or "Show all 12 runs" is `mm-button variant="text"` with `expanded`; a destination is an `mm-link`.
 - Dates and times use `mm-date-field`, `mm-time-field` or `mm-date-time-field` (values in ISO 8601, shown in the reader's locale, `zone="UTC"` when not local time), never a bare native input.
 - Logs and long code in drawers and panels use `mm-code-sample wrap`, so nothing hides off the edge; give a `filename` and Copy moves up beside it.
+- Code blocks name their language: every `mm-code-sample` sets `language` (`ini`, `yaml`, `json`, `hcl`, `shell`, `sql`, `promql` and so on), so it is highlighted. `text` only for output that has no syntax, such as a log or a bare URL.
 - Show each piece of state once: applied filters show once (the search bar tokens where there is a search bar, with the facet sidebar set to `hide-applied`), result counts do not repeat the query, and one value is never edited in two places on screen at the same time.
 - Fewer boxes: don't wrap single values in pills, tags or chips just to group them; prefer plain text separated by " · ".
 

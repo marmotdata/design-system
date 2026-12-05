@@ -25,6 +25,9 @@ const LANGUAGE_NAMES: Record<string, string> = {
   hcl: 'HCL',
   terraform: 'Terraform',
   go: 'Go',
+  ini: 'INI',
+  toml: 'TOML',
+  promql: 'PromQL',
 };
 
 /**
@@ -33,8 +36,8 @@ const LANGUAGE_NAMES: Record<string, string> = {
  * "Copied". There are no window dots and no language badge; an optional `filename` sits above the
  * block in `mm-text-2`, outside the dark ground.
  *
- * Highlighting is a small built-in tokenizer for SQL, shell, JSON, YAML, TypeScript and JavaScript,
- * HCL and Go. It runs in `render()`, so the sample is highlighted during SSR too. Give the code in
+ * Highlighting is a small built-in tokenizer for SQL, shell, JSON, YAML, INI, PromQL, TypeScript and
+ * JavaScript, HCL and Go. Always name the `language`; anything else shows as plain text. It runs in `render()`, so the sample is highlighted during SSR too. Give the code in
  * `code`, or as the element's text (indentation is removed). Long lines scroll, or wrap with `wrap`
  * (use it for logs in narrow places such as drawers). With a `filename`, Copy sits beside it so the
  * code keeps its full width; without one, Copy keeps its own column at the end of the block, so
@@ -163,7 +166,7 @@ export class MmCodeSample extends LitElement {
     `,
   ];
 
-  /** `sql`, `bash`/`shell`, `json`, `yaml`, `typescript`/`javascript`, `hcl`, `go` or `text`. */
+  /** `sql`, `bash`/`shell`, `json`, `yaml`, `ini`/`toml`, `promql`, `typescript`/`javascript`, `hcl`/`terraform`, `go` or `text`. */
   @property({ reflect: true }) accessor language = 'text';
   /** The code. Defaults to the element's text, de-indented. */
   @property() accessor code = '';

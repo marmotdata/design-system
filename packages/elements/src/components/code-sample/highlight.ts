@@ -1,8 +1,10 @@
 /**
  * A small, dependency-free syntax tokenizer for code samples and for the static fallback of the
  * code editor. It runs in `render()`, so it never touches the DOM and is safe during SSR. It knows
- * enough of SQL, shell, JSON, YAML, TypeScript and JavaScript, HCL and Go to colour keywords,
- * functions, strings, numbers and comments with the `mm-syn-*` tokens; it is not a parser.
+ * enough of SQL, shell, JSON, YAML, INI, PromQL, TypeScript and JavaScript, HCL and Go to colour
+ * keywords, functions, strings, numbers and comments with the `mm-syn-*` tokens; it is not a parser.
+ * It stays built in rather than a highlighting library: the languages Marmot shows need a few hundred
+ * bytes each, where a grammar-based highlighter costs tens of kilobytes before the first language.
  */
 import { html, type TemplateResult } from 'lit';
 
@@ -28,6 +30,9 @@ export type SampleLanguage =
   | 'hcl'
   | 'terraform'
   | 'go'
+  | 'ini'
+  | 'toml'
+  | 'promql'
   | 'text';
 
 interface LangSpec {
@@ -75,6 +80,10 @@ const HCL_CONSTANTS = words('true false null');
 
 const SH_KEYWORDS = words('if then else elif fi for do done while until case esac function in select return export local readonly unset');
 
+const PROMQL_KEYWORDS = words(`
+  by without on ignoring group_left group_right bool offset and or unless atan2 sum min max avg group stddev stdvar count
+  count_values bottomk topk quantile limitk limit_ratio`);
+
 const isIdentStart = (c: string | undefined) => !!c && /[A-Za-z_]/.test(c);
 const isIdent = (c: string | undefined) => !!c && /[\w$]/.test(c);
 
@@ -105,6 +114,25 @@ const yamlExtra: LangSpec['extra'] = (src, i, lineStart) => {
   const dash = m[0].length - m[1]!.length;
   if (dash) return { t: '', len: dash };
   return { t: 'f', len: m[0].length };
+};
+
+/** INI: comments, `[section]` headers and keys only count at the start of a line, so `#` in a value stays a value. */
+const iniExtra: LangSpec['extra'] = (src, i, lineStart) => {
+  if (!lineStart) return null;
+  const rest = src.slice(i, i + 400);
+  const m = /^[;#][^\n]*/.exec(rest);
+  if (m) return { t: 'c', len: m[0].length };
+  const section = /^\[[^\]\n]*\]/.exec(rest);
+  if (section) return { t: 'k', len: section[0].length };
+  const key = /^[A-Za-z_][\w.\-]*(?=[ \t]*[=:])/.exec(rest);
+  return key ? { t: 'f', len: key[0].length } : null;
+};
+
+/** PromQL: range and offset durations (`5m`, `1h30m`) are numbers. */
+const promqlExtra: LangSpec['extra'] = (src, i) => {
+  if (!/[0-9]/.test(src[i]!) || isIdent(src[i - 1])) return null;
+  const m = /^(?:\d+(?:ms|[smhdwy]))+(?![\w])/.exec(src.slice(i, i + 32));
+  return m ? { t: 'n', len: m[0].length } : null;
 };
 
 /** JSON: a string followed by a colon is a key. */
@@ -138,6 +166,8 @@ const LANGS: Record<string, LangSpec> = {
     multiline: ['`'],
     calls: true,
   },
+  ini: { keywords: new Set(), constants: words('true false on off yes no'), strings: ['"', "'"], extra: iniExtra, calls: true },
+  promql: { keywords: PROMQL_KEYWORDS, lineComments: ['#'], strings: ['"', "'", '`'], extra: promqlExtra, calls: true },
   hcl: { keywords: HCL_KEYWORDS, constants: HCL_CONSTANTS, lineComments: ['#', '//'], blockComment: ['/*', '*/'], strings: ['"'], calls: true },
   go: {
     keywords: GO_KEYWORDS,
@@ -149,7 +179,7 @@ const LANGS: Record<string, LangSpec> = {
     calls: true,
   },
 };
-const ALIASES: Record<string, string> = { bash: 'shell', sh: 'shell', zsh: 'shell', yml: 'yaml', ts: 'typescript', javascript: 'typescript', js: 'typescript', terraform: 'hcl', tf: 'hcl', golang: 'go' };
+const ALIASES: Record<string, string> = { bash: 'shell', sh: 'shell', zsh: 'shell', yml: 'yaml', ts: 'typescript', javascript: 'typescript', js: 'typescript', terraform: 'hcl', tf: 'hcl', golang: 'go', toml: 'ini', conf: 'ini', cfg: 'ini', prometheus: 'promql' };
 
 const specFor = (language: string): LangSpec | undefined => {
   const key = language.toLowerCase();

@@ -83,13 +83,27 @@ func main() {
 	fmt.Println(asset.Owners, 1284019)
 }`;
 
+const INI = `; Trust Marmot's identity
+[auth.jwt]
+enabled = true
+header_name = Authorization
+username_claim = sub
+jwk_set_url = https://shop.marmotdata.cloud/.well-known/jwks.json
+expect_claims = {"iss": "https://shop.marmotdata.cloud", "sub": "pipeline:shop-grafana"}
+role_attribute_path = join('', ['Viewer'])
+role_attribute_strict = true`;
+
+const PROMQL = `# Share of failed requests over the last five minutes
+sum by (job) (rate(http_requests_total{status=~"5.."}[5m]))
+  / sum by (job) (rate(http_requests_total[5m])) > 0.05`;
+
 type Args = { language: string; code: string; filename: string; wrap: boolean; highlight: string; lineNumbers: boolean };
 
 const meta: Meta<Args> = {
   title: 'Components/Docs and marketing/Code sample',
   component: 'mm-code-sample',
   args: { language: 'sql', code: SQL, filename: '', wrap: false, highlight: '', lineNumbers: false },
-  argTypes: { language: { control: 'select', options: ['sql', 'bash', 'json', 'yaml', 'typescript', 'javascript', 'hcl', 'go', 'text'] } },
+  argTypes: { language: { control: 'select', options: ['sql', 'bash', 'json', 'yaml', 'ini', 'promql', 'typescript', 'javascript', 'hcl', 'go', 'text'] } },
   render: (a) =>
     html`<mm-code-sample
       language=${a.language}
@@ -158,9 +172,49 @@ export const Languages: Story = {
     <mm-code-sample language="json" .code=${JSON_SAMPLE} filename="GET /api/v1/assets/{mrn}"></mm-code-sample>
     <mm-code-sample language="yaml" .code=${YAML_SAMPLE} filename="pipelines/shop-postgres.yaml"></mm-code-sample>
     <mm-code-sample language="typescript" .code=${TS} filename="scripts/owners.ts"></mm-code-sample>
+    <mm-code-sample language="ini" .code=${INI} filename="grafana.ini"></mm-code-sample>
+    <mm-code-sample language="promql" .code=${PROMQL} label="Failed requests query"></mm-code-sample>
     <mm-code-sample language="hcl" .code=${HCL} filename="marmot.tf"></mm-code-sample>
     <mm-code-sample language="go" .code=${GO} filename="main.go"></mm-code-sample>
   </div>`,
+};
+
+const spans = (el: Element, cls: string) => [...el.shadowRoot!.querySelectorAll(`pre .${cls}`)].map((s) => s.textContent);
+
+export const Ini: Story = {
+  name: 'INI: sections, keys and values',
+  args: { language: 'ini', code: INI, filename: 'grafana.ini' },
+  play: async ({ canvasElement }) => {
+    const sample = sampleIn(canvasElement);
+    await expect(spans(sample, 'k')).toEqual(['[auth.jwt]']);
+    await expect(spans(sample, 'c')).toEqual(["; Trust Marmot's identity"]);
+    await expect(spans(sample, 'f')).toContain('role_attribute_path');
+    await expect(spans(sample, 's')).toContain("'Viewer'");
+    // A URL's slashes and a value's words are never read as comments or keys.
+    await expect(spans(sample, 'f')).not.toContain('https');
+  },
+};
+
+export const PromQL: Story = {
+  name: 'PromQL: functions, aggregations and durations',
+  args: { language: 'promql', code: PROMQL },
+  play: async ({ canvasElement }) => {
+    const sample = sampleIn(canvasElement);
+    await expect(spans(sample, 'k')).toEqual(expect.arrayContaining(['sum', 'by']));
+    await expect(spans(sample, 'f')).toContain('rate');
+    await expect(spans(sample, 'n')).toEqual(expect.arrayContaining(['5m', '0.05']));
+    await expect(sample.shadowRoot!.querySelector('pre')).toHaveAttribute('aria-label', 'PromQL sample');
+  },
+};
+
+export const UnknownLanguage: Story = {
+  name: 'Unknown language: plain text',
+  args: { language: 'cobol', code: 'DISPLAY "orders_daily".' },
+  play: async ({ canvasElement }) => {
+    const pre = sampleIn(canvasElement).shadowRoot!.querySelector('pre')!;
+    await expect(pre.querySelector('.k, .f, .s, .n, .c')).toBeNull();
+    await expect(pre).toHaveTextContent('DISPLAY "orders_daily".');
+  },
 };
 
 export const FromText: Story = {
