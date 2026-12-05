@@ -24,6 +24,7 @@ export * from './components/confirm-dialog/define.js';
 export * from './components/context-menu/define.js';
 export * from './components/contour-chart/define.js';
 export * from './components/copy-button/define.js';
+export * from './components/copy-value/define.js';
 export * from './components/count/define.js';
 export * from './components/cron-field/define.js';
 export * from './components/data-table/define.js';

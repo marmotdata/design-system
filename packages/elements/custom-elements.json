@@ -8799,7 +8799,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Code samples show read-only code in documentation and marketing: the warm near-black code ground\nin both themes, Geist Mono at `mono-editor`, and a copy button that confirms with\n\"Copied\". There are no window dots and no language badge; an optional `filename` sits above the\nblock in `mm-text-2`, outside the dark ground.\n\nHighlighting is a small built-in tokenizer for SQL, shell, JSON, YAML, TypeScript and JavaScript,\nHCL and Go. It runs in `render()`, so the sample is highlighted during SSR too. Give the code in\n`code`, or as the element's text (indentation is removed). Long lines scroll, or wrap with `wrap`\n(use it for logs in narrow places such as drawers). With a `filename`, Copy sits beside it so the\ncode keeps its full width; without one, Copy keeps its own column at the end of the block, so\ncode never runs under it.\nUse `highlight=\"3,5-7\"` to pick out lines. Code always reads left to right, even in RTL pages.",
+          "description": "Code samples show read-only code in documentation and marketing: the warm near-black code ground\nin both themes, Geist Mono at `mono-editor`, and a copy button that confirms with\n\"Copied\". There are no window dots and no language badge; an optional `filename` sits above the\nblock in `mm-text-2`, outside the dark ground.\n\nHighlighting is a small built-in tokenizer for SQL, shell, JSON, YAML, INI, PromQL, TypeScript and\nJavaScript, HCL and Go. Always name the `language`; anything else shows as plain text. It runs in `render()`, so the sample is highlighted during SSR too. Give the code in\n`code`, or as the element's text (indentation is removed). Long lines scroll, or wrap with `wrap`\n(use it for logs in narrow places such as drawers). With a `filename`, Copy sits beside it so the\ncode keeps its full width; without one, Copy keeps its own column at the end of the block, so\ncode never runs under it.\nUse `highlight=\"3,5-7\"` to pick out lines. Code always reads left to right, even in RTL pages.",
           "name": "MmCodeSample",
           "cssParts": [
             {
@@ -8833,7 +8833,7 @@
                 "text": "string"
               },
               "default": "'text'",
-              "description": "`sql`, `bash`/`shell`, `json`, `yaml`, `typescript`/`javascript`, `hcl`, `go` or `text`.",
+              "description": "`sql`, `bash`/`shell`, `json`, `yaml`, `ini`/`toml`, `promql`, `typescript`/`javascript`, `hcl`/`terraform`, `go` or `text`.",
               "attribute": "language",
               "reflects": true
             },
@@ -8952,7 +8952,7 @@
                 "text": "string"
               },
               "default": "'text'",
-              "description": "`sql`, `bash`/`shell`, `json`, `yaml`, `typescript`/`javascript`, `hcl`, `go` or `text`.",
+              "description": "`sql`, `bash`/`shell`, `json`, `yaml`, `ini`/`toml`, `promql`, `typescript`/`javascript`, `hcl`/`terraform`, `go` or `text`.",
               "fieldName": "language"
             },
             {
@@ -13327,6 +13327,148 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/copy-value/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A copy value shows a value the person copies somewhere else (an issuer URL, a callback URL, a\nlink code) so it can never be mistaken for a field to fill in. The label sits above in\n`mm-text-2`; the value is Geist Mono on a tinted ground with no input border, and a click selects\nall of it. A Copy button with its label sits at the end and confirms with \"Copied\".\n\nLong values wrap so the whole value shows. With `truncate` they stay on one line with an\nellipsis; the value then becomes a Tab stop that shows in full on focus, and in full as its\ntooltip. Use it for any value to copy, never a read-only `mm-text-field`.",
+          "name": "MmCopyValue",
+          "cssParts": [
+            {
+              "description": "The label above the value.",
+              "name": "label"
+            },
+            {
+              "description": "The tinted ground holding the value and the button.",
+              "name": "box"
+            },
+            {
+              "description": "The value text.",
+              "name": "value"
+            },
+            {
+              "description": "The copy button.",
+              "name": "copy"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The label above the value; also the group's accessible name.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value to show and copy.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "hideLabel",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "attribute": "hide-label",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "truncate",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the value on one line with an ellipsis; it shows in full on focus and as its tooltip.",
+              "attribute": "truncate",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "The value was copied (from the inner `mm-copy-button`).",
+              "name": "mm-copy",
+              "type": {
+                "text": "CustomEvent<{ value: string }>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The label above the value; also the group's accessible name.",
+              "fieldName": "label"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The value to show and copy.",
+              "fieldName": "value"
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the label visually; it stays the accessible name.",
+              "fieldName": "hideLabel"
+            },
+            {
+              "name": "truncate",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Keeps the value on one line with an ellipsis; it shows in full on focus and as its tooltip.",
+              "fieldName": "truncate"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-copy-value",
+          "customElement": true,
+          "summary": "A labelled read-only value with a copy button."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmCopyValue",
+          "declaration": {
+            "name": "MmCopyValue",
+            "module": "src/components/copy-value/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/count/class.ts",
       "declarations": [
         {
@@ -14620,11 +14762,11 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Data tables are the default way to show many records: schemas, members, audit logs, assets.\nThe header band is `mm-sunken` with 12px sentence-case `mm-text-2` labels and stays put while\nyou scroll. Rows are separated by hairlines, never zebra stripes; hover uses `mm-sunken` and\nselected rows `mm-selected`, where tertiary text steps up to `mm-text-2`. Numbers are\nright-aligned and tabular with units in the header; dates are relative, in the text face with\ntabular figures; only types and IDs use mono cells. Links in cells are ink, underlined on hover\nand focus. Status cells show a pill only when something needs attention: `succeeded` and\n`allowed` are a plain quiet word. Rows follow\n`--mm-row` (40px, or 36px under `data-density=\"compact\"` or `density=\"compact\"`): reduce row\nheight, never font size.\n\nRows are virtualised, so 100,000 records scroll smoothly while the markup stays an ARIA grid\nwith `aria-rowcount`, `aria-rowindex`, `aria-colcount` and `aria-colindex`.\n\nKeyboard (https://www.w3.org/WAI/ARIA/apg/patterns/grid/): the grid is one tab stop. Arrow keys\nmove between cells, Home and End go to the start and end of the row, Ctrl+Home and Ctrl+End to\nthe first and last cell, Page Up and Page Down move a screen at a time. On a header, Enter or\nSpace sorts, Alt+Shift+Left and Right move the column (`reorderable`), and F2 moves to the\nresize handle, where Left and Right resize (Shift for bigger steps) and Escape returns. In the\nbody, Space toggles the row's selection (Shift+Space selects the range from the last toggled\nrow, as Shift+click does), Enter follows the row link or fires `mm-row-activate`, and on a\ncell with buttons or links Enter (or F2) moves into it, Tab cycles its controls and Escape\nreturns to the cell. Ctrl+A (⌘A) selects every row.\n\nCells render inside the table's shadow root, so page stylesheets do not reach templates from a\ncolumn's `render`. Prefer elements (`mm-link`, `mm-text`, `mm-tag`, `mm-status-pill`), which\ncarry their own styles. The table also styles this set of classes inside cells, matching\n`@marmotdata/css`: `mm-link` (ink in cells, underlined on hover and focus), `mm-code-inline` and\n`code`, `mm-kbd`, `mm-dense`, `mm-label`, `mm-caption`, plus two cell helpers: `mm-mono` (mono\ndense, for IDs and keys only) and `mm-muted` (`mm-text-3`, which steps up to `mm-text-2` in a selected\nrow). Number columns align their header with their values.",
+          "description": "Data tables are the default way to show many records: schemas, members, audit logs, assets.\nThe header band is `mm-sunken` with 12px sentence-case `mm-text-2` labels and stays put while\nyou scroll. Rows are separated by hairlines, never zebra stripes; hover uses `mm-sunken` and\nselected rows `mm-selected`, where tertiary text steps up to `mm-text-2`. Numbers are\nright-aligned and tabular with units in the header; dates are relative, in the text face with\ntabular figures; only types and IDs use mono cells. Links in cells are ink, underlined on hover\nand focus. Status cells show a pill only when something needs attention: `succeeded` and\n`allowed` are a plain quiet word. Rows follow\n`--mm-row` (40px, or 36px under `data-density=\"compact\"` or `density=\"compact\"`): reduce row\nheight, never font size.\n\nRows are virtualised, so 100,000 records scroll smoothly while the markup stays an ARIA grid\nwith `aria-rowcount`, `aria-rowindex`, `aria-colcount` and `aria-colindex`.\n\nA paginated table shows one page, so it never scrolls inside itself: set `height=\"auto\"` and the\ntable grows to every row of the page, with the page scrolling and `mm-pagination` below it.\n\nKeyboard (https://www.w3.org/WAI/ARIA/apg/patterns/grid/): the grid is one tab stop. Arrow keys\nmove between cells, Home and End go to the start and end of the row, Ctrl+Home and Ctrl+End to\nthe first and last cell, Page Up and Page Down move a screen at a time. On a header, Enter or\nSpace sorts, Alt+Shift+Left and Right move the column (`reorderable`), and F2 moves to the\nresize handle, where Left and Right resize (Shift for bigger steps) and Escape returns. In the\nbody, Space toggles the row's selection (Shift+Space selects the range from the last toggled\nrow, as Shift+click does), Enter follows the row link or fires `mm-row-activate`, and on a\ncell with buttons or links Enter (or F2) moves into it, Tab cycles its controls and Escape\nreturns to the cell. Ctrl+A (⌘A) selects every row.\n\nCells render inside the table's shadow root, so page stylesheets do not reach templates from a\ncolumn's `render`. Prefer elements (`mm-link`, `mm-text`, `mm-tag`, `mm-status-pill`), which\ncarry their own styles. The table also styles this set of classes inside cells, matching\n`@marmotdata/css`: `mm-link` (ink in cells, underlined on hover and focus), `mm-code-inline` and\n`code`, `mm-kbd`, `mm-dense`, `mm-label`, `mm-caption`, plus two cell helpers: `mm-mono` (mono\ndense, for IDs and keys only) and `mm-muted` (`mm-text-3`, which steps up to `mm-text-2` in a selected\nrow). Number columns align their header with their values.",
           "name": "MmDataTable",
           "cssProperties": [
             {
-              "description": "Height at which the table scrolls. Defaults to 560px. To fill a fixed-height container, give the element a height and set this to `none`.",
+              "description": "Height at which the table scrolls. Defaults to 560px. To fill a fixed-height container, give the element a height and set this to `none`. Ignored with `height=\"auto\"`.",
               "name": "--mm-data-table-max-height"
             }
           ],
@@ -14751,6 +14893,17 @@
               "default": "false",
               "description": "Lets people drag headers (or press Alt+Shift+Left/Right) to reorder columns.",
               "attribute": "reorderable",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "height",
+              "type": {
+                "text": "'scroll' | 'auto'"
+              },
+              "default": "'scroll'",
+              "description": "`auto` grows the table to show every row, with no scroll inside it: use it for one page of a paginated list. `scroll` (the default) scrolls past `--mm-data-table-max-height`.",
+              "attribute": "height",
               "reflects": true
             },
             {
@@ -15761,6 +15914,15 @@
               "default": "false",
               "description": "Lets people drag headers (or press Alt+Shift+Left/Right) to reorder columns.",
               "fieldName": "reorderable"
+            },
+            {
+              "name": "height",
+              "type": {
+                "text": "'scroll' | 'auto'"
+              },
+              "default": "'scroll'",
+              "description": "`auto` grows the table to show every row, with no scroll inside it: use it for one page of a paginated list. `scroll` (the default) scrolls past `--mm-data-table-max-height`.",
+              "fieldName": "height"
             },
             {
               "name": "sticky-first-column",
