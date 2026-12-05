@@ -43,6 +43,8 @@ export const pairs: Pair[] = [
   { fg: 'mm-success', bg: 'mm-success-soft', kind: 'text', where: 'Success pill' },
   ...(['mm-paper', 'mm-surface'] as const).map((bg) => ({ fg: 'mm-warning-text', bg, kind: 'text' as const, where: 'Ochre warning text' })),
   { fg: 'mm-warning-text', bg: 'mm-warning-soft', kind: 'text', where: 'Warning pill' },
+  { fg: 'mm-surface', bg: 'mm-warning-text', kind: 'text', where: 'Attention count badge' },
+  { fg: 'mm-warning-text', bg: 'mm-warning-soft', kind: 'ui', where: 'Attention count badge on an attention panel head' },
   { fg: 'mm-warning', bg: 'mm-paper', kind: 'ui', where: 'Ochre icons and marks (never body text)' },
   { fg: 'mm-warning', bg: 'mm-warning-soft', kind: 'ui', where: 'Warning callout icon' },
   ...(['mm-paper', 'mm-surface'] as const).map((bg) => ({ fg: 'mm-info', bg, kind: 'text' as const, where: 'Slate status text' })),

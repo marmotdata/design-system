@@ -97,6 +97,26 @@ export const Empty: Story = {
   },
 };
 
+export const Attention: Story = {
+  name: 'Attention badge',
+  render: () => html`<div style="display:flex;gap:var(--space-4);align-items:center">
+    <mm-count tone="attention" value="3"></mm-count>
+    <mm-count tone="attention" value="12"></mm-count>
+    <mm-count tone="attention" value="140" max="99"></mm-count>
+  </div>`,
+  play: async ({ canvasElement }) => {
+    const [three, , over] = canvasElement.querySelectorAll('mm-count');
+    await expect(shown(three!)).toBe('3');
+    await expect(shown(over!)).toBe('99+');
+    await expect(getComputedStyle(three!).borderRadius).not.toBe('0px');
+  },
+};
+
+export const AttentionBothThemes: Story = {
+  name: 'Attention badge, both themes',
+  render: () => themes(html`<mm-count tone="attention" value="4"></mm-count>`),
+};
+
 export const InContext: Story = { name: 'In tabs, filter pills and a badge', render: () => inContext };
 
 export const RightToLeft: Story = { parameters: { dir: 'rtl' }, render: () => inContext };

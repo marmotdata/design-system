@@ -10,6 +10,7 @@ import '@marmotdata/elements/text.js';
 import '@marmotdata/elements/button.js';
 import '@marmotdata/elements/empty-state.js';
 import '@marmotdata/elements/callout.js';
+import '@marmotdata/elements/count.js';
 import '@marmotdata/icons/define.js';
 
 type Args = { heading: string; icon: string; count: number | undefined; linkHref: string; padding: string; loading: boolean; empty: boolean };
@@ -183,6 +184,53 @@ export const Empty: Story = {
     <mm-empty-state slot="empty" compact heading="Nothing needs attention" description="Failed runs, stale assets and access requests appear here when they happen."></mm-empty-state>
   </mm-panel>`,
 };
+
+const waiting = html`<mm-list>
+  <mm-list-item href="#/knowledge/refund-policy">
+    <mm-icon slot="start" name="gavel" aria-hidden="true"></mm-icon>
+    Refund policy for annual plans
+    <mm-text slot="secondary" variant="caption" tone="secondary">Waiting 3 days</mm-text>
+    <mm-status-pill slot="end" state="proposed"></mm-status-pill>
+  </mm-list-item>
+  <mm-list-item href="#/knowledge/orders-daily-definition">
+    <mm-icon slot="start" name="schedule" aria-hidden="true"></mm-icon>
+    How orders_daily counts refunds
+    <mm-text slot="secondary" variant="caption" tone="danger">Review was due 5 weeks ago</mm-text>
+    <mm-status-pill slot="end" state="overdue"></mm-status-pill>
+  </mm-list-item>
+  <mm-list-item href="#/knowledge/nightly-maintenance">
+    <mm-icon slot="start" name="edit-note" aria-hidden="true"></mm-icon>
+    Nightly maintenance windows
+    <mm-text slot="secondary" variant="caption" tone="secondary">Waiting 2 hours</mm-text>
+    <mm-status-pill slot="end" state="draft"></mm-status-pill>
+  </mm-list-item>
+</mm-list>`;
+
+const attention = html`<div style="display:grid;gap:var(--space-5);max-width:560px">
+  <mm-panel heading="Needs your attention" icon="flag" tone="attention" count="3" link-href="#/inbox">${waiting}</mm-panel>
+  <mm-panel heading="Needs your attention" icon="flag" padding="default">
+    <mm-text variant="dense" tone="secondary" block>Nothing needs you right now.</mm-text>
+  </mm-panel>
+</div>`;
+
+export const Attention: Story = {
+  name: 'Attention',
+  render: () => attention,
+  play: async ({ canvasElement }) => {
+    const [busy, calm] = canvasElement.querySelectorAll('mm-panel');
+    const count = busy!.shadowRoot!.querySelector('mm-count')!;
+    await expect(count.getAttribute('tone')).toBe('attention');
+    await expect(getComputedStyle(busy!.shadowRoot!.querySelector('.head')!).backgroundColor).not.toBe(
+      getComputedStyle(calm!.shadowRoot!.querySelector('.head')!).backgroundColor,
+    );
+    // Colour is never the only signal: every row has a glyph and a word.
+    for (const pill of busy!.querySelectorAll('mm-status-pill')) {
+      await expect(pill.shadowRoot!.querySelector('mm-icon')).not.toBeNull();
+    }
+  },
+};
+
+export const AttentionBothThemes: Story = { name: 'Attention, both themes', render: () => themes(attention) };
 
 export const ErrorState: Story = {
   name: 'Error',

@@ -16,6 +16,10 @@ const readmeCompact = (s: string): string =>
  * `compact` large numbers shorten to `1.28M`. On an ink-filled selected filter pill use the `inverse`
  * tone.
  *
+ * `attention` makes the count a small ochre badge, for the number of things waiting on the viewer
+ * (the head of an `mm-panel tone="attention"`). The heading beside it says what is counted, so the
+ * colour is never the only signal. Never use it for plain totals.
+ *
  * A bare count reads as just a number. When the number is not explained by the text beside it (a
  * badge on a bell, for example), give `label` the full sentence, such as "12 unread notifications".
  *
@@ -47,6 +51,17 @@ export class MmCount extends LitElement {
       :host([tone='inverse']) .n {
         opacity: 0.8;
       }
+      :host([tone='attention']) {
+        justify-content: center;
+        min-inline-size: 20px;
+        block-size: 20px;
+        padding-inline: 6px;
+        border-radius: var(--radius-full);
+        background: var(--mm-warning-text);
+        color: var(--mm-count-color, var(--mm-surface));
+        font-weight: 600;
+        vertical-align: middle;
+      }
     `,
   ];
 
@@ -56,8 +71,8 @@ export class MmCount extends LitElement {
   @property({ type: Number }) accessor max: number | undefined;
   /** Shortens large numbers: 1284019 becomes `1.28M`. */
   @property({ type: Boolean, reflect: true }) accessor compact = false;
-  /** `default` (muted ink) or `inverse` (on an ink-filled selected filter pill). */
-  @property({ reflect: true }) accessor tone: 'default' | 'inverse' = 'default';
+  /** `default` (muted ink), `inverse` (on an ink-filled selected filter pill) or `attention` (an ochre badge for things waiting on the viewer). */
+  @property({ reflect: true }) accessor tone: 'default' | 'inverse' | 'attention' = 'default';
   /** Full accessible text, such as "12 unread notifications". The visible number is then hidden from assistive technology. */
   @property() accessor label = '';
 

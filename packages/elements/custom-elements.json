@@ -13331,7 +13331,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The count used by tabs, filter pills and badge counts: a number in the text face with tabular\nfigures, quieter than the label it sits beside, and always numerals. Over `max` it shows `99+`; with\n`compact` large numbers shorten to `1.28M`. On an ink-filled selected filter pill use the `inverse`\ntone.\n\nA bare count reads as just a number. When the number is not explained by the text beside it (a\nbadge on a bell, for example), give `label` the full sentence, such as \"12 unread notifications\".",
+          "description": "The count used by tabs, filter pills and badge counts: a number in the text face with tabular\nfigures, quieter than the label it sits beside, and always numerals. Over `max` it shows `99+`; with\n`compact` large numbers shorten to `1.28M`. On an ink-filled selected filter pill use the `inverse`\ntone.\n\n`attention` makes the count a small ochre badge, for the number of things waiting on the viewer\n(the head of an `mm-panel tone=\"attention\"`). The heading beside it says what is counted, so the\ncolour is never the only signal. Never use it for plain totals.\n\nA bare count reads as just a number. When the number is not explained by the text beside it (a\nbadge on a bell, for example), give `label` the full sentence, such as \"12 unread notifications\".",
           "name": "MmCount",
           "cssProperties": [
             {
@@ -13379,10 +13379,10 @@
               "kind": "field",
               "name": "tone",
               "type": {
-                "text": "'default' | 'inverse'"
+                "text": "'default' | 'inverse' | 'attention'"
               },
               "default": "'default'",
-              "description": "`default` (muted ink) or `inverse` (on an ink-filled selected filter pill).",
+              "description": "`default` (muted ink), `inverse` (on an ink-filled selected filter pill) or `attention` (an ochre badge for things waiting on the viewer).",
               "attribute": "tone",
               "reflects": true
             },
@@ -13435,10 +13435,10 @@
             {
               "name": "tone",
               "type": {
-                "text": "'default' | 'inverse'"
+                "text": "'default' | 'inverse' | 'attention'"
               },
               "default": "'default'",
-              "description": "`default` (muted ink) or `inverse` (on an ink-filled selected filter pill).",
+              "description": "`default` (muted ink), `inverse` (on an ink-filled selected filter pill) or `attention` (an ochre badge for things waiting on the viewer).",
               "fieldName": "tone"
             },
             {
@@ -39749,7 +39749,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Panels group one subject on a page, such as Needs attention, Pipelines or Activity on Home. A\npanel is `mm-surface` with a 1px `mm-rule` border and `radius-md`, and no shadow: the step from\npaper to surface is enough. The head has an optional 16px `mm-text-3` icon, a 13px/650 title in a\nreal heading (text face, never display), an optional count and one right-aligned \"View all\" link\nin ink, underlined on hover and focus.\n\nThe body is usually an `mm-list` or a table, edge to edge (`padding=\"none\"`, the default). Use\n`padding=\"default\"` for prose or a form. Never put cards or other panels inside a panel: separate\nits parts with hairlines or spacing. Nesting one panel in another warns in the console.\n\n`loading` shows skeleton lines (after 200ms, for at least 400ms) and marks the body busy. `empty`\nswaps the body for the `empty` slot, usually a compact `mm-empty-state`.",
+          "description": "Panels group one subject on a page, such as Needs attention, Pipelines or Activity on Home. A\npanel is `mm-surface` with a 1px `mm-rule` border and `radius-md`, and no shadow: the step from\npaper to surface is enough. The head has an optional 16px `mm-text-3` icon, a 13px/650 title in a\nreal heading (text face, never display), an optional count and one right-aligned \"View all\" link\nin ink, underlined on hover and focus.\n\nThe body is usually an `mm-list` or a table, edge to edge (`padding=\"none\"`, the default). Use\n`padding=\"default\"` for prose or a form. Never put cards or other panels inside a panel: separate\nits parts with hairlines or spacing. Nesting one panel in another warns in the console.\n\n`tone=\"attention\"` marks a panel of things waiting on the viewer, such as Needs your attention: the\nhead takes the ochre soft fill, its icon turns ochre and the count becomes an ochre badge. Set it\nonly while the panel lists at least one item; an empty panel goes back to the default tone with its\none calm sentence. One attention panel per page at most, and never a coloured stripe.\n\n`loading` shows skeleton lines (after 200ms, for at least 400ms) and marks the body busy. `empty`\nswaps the body for the `empty` slot, usually a compact `mm-empty-state`.",
           "name": "MmPanel",
           "cssParts": [
             {
@@ -39873,6 +39873,17 @@
             },
             {
               "kind": "field",
+              "name": "tone",
+              "type": {
+                "text": "'default' | 'attention'"
+              },
+              "default": "'default'",
+              "description": "`default`, or `attention` for a panel of things waiting on the viewer (ochre head and count badge). Only while it lists something.",
+              "attribute": "tone",
+              "reflects": true
+            },
+            {
+              "kind": "field",
               "name": "padding",
               "type": {
                 "text": "'none' | 'default'"
@@ -39974,6 +39985,15 @@
               "default": "''",
               "description": "Text of the head link. Defaults to \"View all\".",
               "fieldName": "linkLabel"
+            },
+            {
+              "name": "tone",
+              "type": {
+                "text": "'default' | 'attention'"
+              },
+              "default": "'default'",
+              "description": "`default`, or `attention` for a panel of things waiting on the viewer (ochre head and count badge). Only while it lists something.",
+              "fieldName": "tone"
             },
             {
               "name": "padding",

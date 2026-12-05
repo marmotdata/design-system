@@ -30,6 +30,11 @@ function insidePanel(el: Element): boolean {
  * `padding="default"` for prose or a form. Never put cards or other panels inside a panel: separate
  * its parts with hairlines or spacing. Nesting one panel in another warns in the console.
  *
+ * `tone="attention"` marks a panel of things waiting on the viewer, such as Needs your attention: the
+ * head takes the ochre soft fill, its icon turns ochre and the count becomes an ochre badge. Set it
+ * only while the panel lists at least one item; an empty panel goes back to the default tone with its
+ * one calm sentence. One attention panel per page at most, and never a coloured stripe.
+ *
  * `loading` shows skeleton lines (after 200ms, for at least 400ms) and marks the body busy. `empty`
  * swaps the body for the `empty` slot, usually a compact `mm-empty-state`.
  *
@@ -78,6 +83,15 @@ export class MmPanel extends LitElement {
       .icon {
         color: var(--mm-text-3);
         flex: none;
+      }
+      :host([tone='attention']) .head {
+        background: var(--mm-warning-soft);
+      }
+      :host([tone='attention']) .icon {
+        color: var(--mm-warning);
+      }
+      :host([tone='attention']) .title {
+        align-items: center;
       }
       .title {
         display: flex;
@@ -147,6 +161,8 @@ export class MmPanel extends LitElement {
   @property({ attribute: 'link-href' }) accessor linkHref = '';
   /** Text of the head link. Defaults to "View all". */
   @property({ attribute: 'link-label' }) accessor linkLabel = '';
+  /** `default`, or `attention` for a panel of things waiting on the viewer (ochre head and count badge). Only while it lists something. */
+  @property({ reflect: true }) accessor tone: 'default' | 'attention' = 'default';
   /** `none` (default, for lists and tables) or `default` (space-4 by space-5). */
   @property({ reflect: true }) accessor padding: 'none' | 'default' = 'none';
   /** Shows skeleton lines in the body and marks it busy. */
@@ -189,7 +205,7 @@ export class MmPanel extends LitElement {
           <mm-heading part="heading" level=${this.level} variant="panel-title"
             ><slot name="heading" @slotchange=${this.#onSlot}>${this.heading}</slot></mm-heading
           >
-          ${this.count !== undefined && this.count !== null ? html`<mm-count part="count" value=${this.count}></mm-count>` : nothing}
+          ${this.count !== undefined && this.count !== null ? html`<mm-count part="count" value=${this.count} tone=${this.tone === 'attention' ? 'attention' : 'default'}></mm-count>` : nothing}
         </div>
         <div class="actions" ?hidden=${!this.#slotted.has('actions')}><slot name="actions" @slotchange=${this.#onSlot}></slot></div>
         <slot name="link" @slotchange=${this.#onSlot}>${this.#link()}</slot>
