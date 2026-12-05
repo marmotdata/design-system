@@ -35,6 +35,7 @@ export * from './components/dialog/define.js';
 export * from './components/diff-viewer/define.js';
 export * from './components/disclosure/define.js';
 export * from './components/drawer/define.js';
+export * from './components/editable-title/define.js';
 export * from './components/empty-state/define.js';
 export * from './components/facet-sidebar/define.js';
 export * from './components/fieldset/define.js';

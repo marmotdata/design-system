@@ -23781,6 +23781,257 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/editable-title/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "An editable title is a heading the person can rename where it stands, such as a draft's name at\nthe top of the page that reviews it. It reads as an ordinary heading with a small Edit button\nbeside it. The button, or a click on the text, turns the heading into a field of the same size;\nEnter or leaving the field keeps the new name and fires `mm-change`, and Escape puts the old one\nback. Focus then returns to the Edit button. An empty title shows its `placeholder` in the\ntertiary ink.",
+          "name": "MmEditableTitle",
+          "cssParts": [
+            {
+              "description": "The heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The field shown while editing.",
+              "name": "input"
+            },
+            {
+              "description": "The Edit button.",
+              "name": "edit"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title.",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shown in the tertiary ink when the title is empty, and in the field while editing.",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What the title names, such as \"Name\": the field's accessible name and part of the Edit button's.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "description": "Heading level, 1 to 6.",
+              "attribute": "level"
+            },
+            {
+              "kind": "field",
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length while editing.",
+              "attribute": "maxlength"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "editing",
+              "type": {
+                "text": "boolean"
+              },
+              "privacy": "private",
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "draft",
+              "type": {
+                "text": "string"
+              },
+              "privacy": "private",
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "input",
+              "type": {
+                "text": "HTMLInputElement | null"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "editButton",
+              "type": {
+                "text": "HTMLElement | null"
+              },
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#settled",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "edit",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Starts editing, with the text selected."
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#cancel",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onInput",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#heading",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "On every edit.",
+              "name": "mm-input",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            },
+            {
+              "description": "When a new name is kept (Enter or leaving the field). Not fired when Escape cancels or nothing changed.",
+              "name": "mm-change",
+              "type": {
+                "text": "CustomEvent<MmValueDetail>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The title.",
+              "fieldName": "value"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shown in the tertiary ink when the title is empty, and in the field while editing.",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What the title names, such as \"Name\": the field's accessible name and part of the Edit button's.",
+              "fieldName": "label"
+            },
+            {
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "description": "Heading level, 1 to 6.",
+              "fieldName": "level"
+            },
+            {
+              "name": "maxlength",
+              "type": {
+                "text": "number | undefined"
+              },
+              "description": "Maximum length while editing.",
+              "fieldName": "maxlength"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-editable-title",
+          "customElement": true,
+          "summary": "A heading renamed in place."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmEditableTitle",
+          "declaration": {
+            "name": "MmEditableTitle",
+            "module": "src/components/editable-title/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/empty-state/class.ts",
       "declarations": [
         {

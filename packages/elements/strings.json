@@ -146,6 +146,8 @@
   "dismiss": "Dismiss",
   "download": "Download",
   "dropFiles": "Drop files here or browse",
+  "editableTitleEdit": "Edit {name}",
+  "editableTitleName": "Name",
   "email": "Email",
   "expand": "Expand",
   "expandDetails": "Expand details",
