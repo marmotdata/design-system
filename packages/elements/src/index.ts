@@ -19,6 +19,7 @@ export * from './components/code-editor/define.js';
 export * from './components/code-sample/define.js';
 export * from './components/combobox/define.js';
 export * from './components/command-palette/define.js';
+export * from './components/composer/define.js';
 export * from './components/confirm-dialog/define.js';
 export * from './components/context-menu/define.js';
 export * from './components/contour-chart/define.js';
