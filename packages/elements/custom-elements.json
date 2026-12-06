@@ -6784,6 +6784,243 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/chat-panel/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "The chat panel holds a conversation with an agent, such as Marmot's assistant opened from any\npage: a head with the agent's `smart-toy` icon, its name and a close button, the conversation in\na scrolling log, and a composer pinned underneath. Dock it in `mm-app-shell`'s `assistant` slot,\nwhere it sits beside the page rather than over it.\n\nThe conversation is `mm-chat-message`, `mm-chat-step` and `mm-change-request` elements, in the\norder they happened. The log is a polite live region (`role=\"log\"`), so new messages are\nannounced as they arrive. It follows new content while the person is at the end (within 40px), and\nstays where it is once they scroll up to read; `scrollToEnd()` brings it back, for example after\nthe person sends a message. While the conversation overflows, the log is a Tab stop so it can be\nscrolled from the keyboard; otherwise it has `tabindex=\"-1\"`.\n\nPut small ghost icon buttons in `actions` (History, New conversation) and the composer in\n`footer`. The close button and Escape anywhere inside the panel fire `mm-close`; Escape is left\nalone when something inside has already handled it, such as an open menu. The panel never hides\nitself: remove it or stop slotting it, and move focus back to whatever opened it.\n\nThe panel is 26rem wide on `mm-surface` and fills the height of its container; under 720px it\ntakes the full width. There is no width token for it, so `--mm-chat-panel-width` sets it.",
+          "name": "MmChatPanel",
+          "cssProperties": [
+            {
+              "description": "Width of the panel on wide screens. Defaults to 26rem.",
+              "name": "--mm-chat-panel-width"
+            }
+          ],
+          "cssParts": [
+            {
+              "description": "The labelled region.",
+              "name": "panel"
+            },
+            {
+              "description": "The head row.",
+              "name": "head"
+            },
+            {
+              "description": "The heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The close button.",
+              "name": "close"
+            },
+            {
+              "description": "The scrolling conversation.",
+              "name": "log"
+            },
+            {
+              "description": "The area under the log.",
+              "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The conversation: `mm-chat-message`, `mm-chat-step` and `mm-change-request` elements.",
+              "name": ""
+            },
+            {
+              "description": "A leading icon in the head, such as `<mm-icon name=\"smart-toy\">`.",
+              "name": "icon"
+            },
+            {
+              "description": "Small ghost icon buttons in the head, before Close.",
+              "name": "actions"
+            },
+            {
+              "description": "The composer, pinned under the log.",
+              "name": "footer"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The agent's name, shown in the head (\"Marmot\"). Long names are cut short with an ellipsis.",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the panel. Defaults to `heading`.",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "description": "Outline level of the heading, 1 to 6.",
+              "attribute": "level"
+            },
+            {
+              "kind": "field",
+              "name": "#slotted",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#log",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#content",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#pinned",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "#ro",
+              "privacy": "private",
+              "type": {
+                "text": "ResizeObserver | undefined"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "atEnd",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "True while the log is at (or within 40px of) its end, so new content keeps it there.",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "scrollToEnd",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "description": "Scrolls the conversation to its end and keeps following new content from there."
+            },
+            {
+              "kind": "method",
+              "name": "#observe",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#syncTabStop",
+              "privacy": "private",
+              "description": "A log that overflows is a Tab stop, so people can scroll the history with the keyboard even when\nno message holds a link or button. One that fits keeps `tabindex=\"-1\"`, so Firefox adds no empty\nstop before the composer."
+            },
+            {
+              "kind": "field",
+              "name": "#onScroll",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onKeydown",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#close",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "The close button or Escape asked to close the panel.",
+              "name": "mm-close",
+              "type": {
+                "text": "CustomEvent<Record<string, never>>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The agent's name, shown in the head (\"Marmot\"). Long names are cut short with an ellipsis.",
+              "fieldName": "heading"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the panel. Defaults to `heading`.",
+              "fieldName": "label"
+            },
+            {
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "2",
+              "description": "Outline level of the heading, 1 to 6.",
+              "fieldName": "level"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-chat-panel",
+          "customElement": true,
+          "summary": "A conversation with an agent: a head, a scrolling log and a composer."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmChatPanel",
+          "declaration": {
+            "name": "MmChatPanel",
+            "module": "src/components/chat-panel/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/chat-step/class.ts",
       "declarations": [
         {

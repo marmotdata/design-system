@@ -50,6 +50,8 @@ export const defaultStrings = {
   exportCsv: 'Export CSV',
   exportJson: 'Export JSON',
   keyboardShortcuts: 'Keyboard shortcuts',
+  assistant: 'Assistant',
+  chatConversation: 'Conversation',
   chatFromPerson: 'You',
   chatFromAgent: 'Assistant',
   chatStepRunning: 'In progress',

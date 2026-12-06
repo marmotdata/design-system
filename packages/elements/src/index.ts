@@ -15,6 +15,7 @@ export * from './components/callout/define.js';
 export * from './components/change-request/define.js';
 export * from './components/chart-core/define.js';
 export * from './components/chat-message/define.js';
+export * from './components/chat-panel/define.js';
 export * from './components/chat-step/define.js';
 export * from './components/checkbox/define.js';
 export * from './components/coachmark/define.js';
