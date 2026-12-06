@@ -5795,6 +5795,356 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/change-request/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A change an agent asks the person to approve before anything runs: an assistant that wants to\nupdate an asset, or a task that wants to restart a pipeline. The heading says what the change is\nin the system's words (\"Update an asset\"); the default slot holds the exact request, usually an\n`mm-disclosure` around an `mm-code-sample`; and the `reason` slot holds the agent's own words,\nshown quietly with a \"Generated\" tag so nobody mistakes them for the system's.\n\nWhile `pending` it offers Approve (the primary button) and Decline, firing `mm-approve` and\n`mm-decline`; the element never changes its own state, so the app sets `state` (and `busy` while\nthe decision is being sent). `expires` is shown as \"Waits until …\"; pass it already formatted for\nthe reader. A `destructive` change (a removal) says \"Wants to remove something\", draws its\nhairline in a quiet crimson and asks for \"Approve removal\" on a danger button with a delete\nicon, never a coloured stripe.\n\nOnce decided, the buttons go and a quiet line says what happened. `done`, `declined` and\n`dismissed` are plain captions, because they are the expected ends; `running` is a live Running\npill; `failed` and `expired` are pills (crimson and neutral) because they need attention. Put the\nerror or any follow-up in `meta`. Changes of state are announced politely, and if focus was on a\nbutton that goes away it moves to the request itself, so it is never lost.\n\nIt is one hairline-bordered block on `mm-surface`, never a card inside a card. A conversation\nshould have at most one pending request at a time, so its Approve is the one primary on screen.",
+          "name": "MmChangeRequest",
+          "cssParts": [
+            {
+              "description": "The bordered block.",
+              "name": "request"
+            },
+            {
+              "description": "The caption above the heading.",
+              "name": "kicker"
+            },
+            {
+              "description": "The heading.",
+              "name": "heading"
+            },
+            {
+              "description": "The agent's reason.",
+              "name": "reason"
+            },
+            {
+              "description": "The request details.",
+              "name": "body"
+            },
+            {
+              "description": "The row of buttons, or the outcome once decided.",
+              "name": "actions"
+            },
+            {
+              "description": "The Approve button.",
+              "name": "approve"
+            },
+            {
+              "description": "The Decline button.",
+              "name": "decline"
+            },
+            {
+              "description": "The \"Waits until …\" caption.",
+              "name": "expires"
+            },
+            {
+              "description": "The outcome caption or pill.",
+              "name": "outcome"
+            },
+            {
+              "description": "The `meta` wrapper.",
+              "name": "meta"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The exact request: an `mm-disclosure` around an `mm-code-sample`, or a short description list.",
+              "name": ""
+            },
+            {
+              "description": "The caption above the heading, if it needs markup. Otherwise use `kicker`.",
+              "name": "kicker"
+            },
+            {
+              "description": "The agent's own words on why, shown as a quiet caption with a \"Generated\" tag.",
+              "name": "reason"
+            },
+            {
+              "description": "Extra detail under the decision, such as the error after a failure.",
+              "name": "meta"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What the change is, in the system's words (\"Update an asset\").",
+              "attribute": "heading"
+            },
+            {
+              "kind": "field",
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Outline level of the heading, 1 to 6.",
+              "attribute": "level"
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "ChangeRequestState"
+              },
+              "default": "'pending'",
+              "description": "`pending` (default), `running`, `done`, `failed`, `declined`, `expired` or `dismissed`. Set by the app.",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "destructive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The change removes something: crimson hairline, \"Wants to remove something\" and a danger \"Approve removal\".",
+              "attribute": "destructive",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "expires",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "When the request lapses, already formatted for the reader (\"16:30\", \"Friday 14:00\"). Shown as \"Waits until …\" while pending.",
+              "attribute": "expires"
+            },
+            {
+              "kind": "field",
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The decision is being sent: both buttons are disabled.",
+              "attribute": "busy",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "kicker",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The caption above the heading. Defaults to \"Wants to make a change\", or \"Wants to remove something\" when destructive.",
+              "attribute": "kicker"
+            },
+            {
+              "kind": "field",
+              "name": "approveLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The approve button's label. Defaults to \"Approve\", or \"Approve removal\" when destructive.",
+              "attribute": "approve-label"
+            },
+            {
+              "kind": "field",
+              "name": "declineLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The decline button's label. Defaults to \"Decline\".",
+              "attribute": "decline-label"
+            },
+            {
+              "kind": "field",
+              "name": "#slotted",
+              "privacy": "private",
+              "default": "new Set<string>()"
+            },
+            {
+              "kind": "field",
+              "name": "#announcement",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#hadFocus",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "method",
+              "name": "#word",
+              "privacy": "private",
+              "return": {
+                "type": {
+                  "text": "string"
+                }
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#onSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#approve",
+              "privacy": "private"
+            },
+            {
+              "kind": "field",
+              "name": "#decline",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#outcome",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#actions",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "The person approved the change.",
+              "name": "mm-approve",
+              "type": {
+                "text": "CustomEvent<Record<string, never>>"
+              }
+            },
+            {
+              "description": "The person declined the change.",
+              "name": "mm-decline",
+              "type": {
+                "text": "CustomEvent<Record<string, never>>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "What the change is, in the system's words (\"Update an asset\").",
+              "fieldName": "heading"
+            },
+            {
+              "name": "level",
+              "type": {
+                "text": "number"
+              },
+              "default": "3",
+              "description": "Outline level of the heading, 1 to 6.",
+              "fieldName": "level"
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "ChangeRequestState"
+              },
+              "default": "'pending'",
+              "description": "`pending` (default), `running`, `done`, `failed`, `declined`, `expired` or `dismissed`. Set by the app.",
+              "fieldName": "state"
+            },
+            {
+              "name": "destructive",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The change removes something: crimson hairline, \"Wants to remove something\" and a danger \"Approve removal\".",
+              "fieldName": "destructive"
+            },
+            {
+              "name": "expires",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "When the request lapses, already formatted for the reader (\"16:30\", \"Friday 14:00\"). Shown as \"Waits until …\" while pending.",
+              "fieldName": "expires"
+            },
+            {
+              "name": "busy",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The decision is being sent: both buttons are disabled.",
+              "fieldName": "busy"
+            },
+            {
+              "name": "kicker",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The caption above the heading. Defaults to \"Wants to make a change\", or \"Wants to remove something\" when destructive.",
+              "fieldName": "kicker"
+            },
+            {
+              "name": "approve-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The approve button's label. Defaults to \"Approve\", or \"Approve removal\" when destructive.",
+              "fieldName": "approveLabel"
+            },
+            {
+              "name": "decline-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The decline button's label. Defaults to \"Decline\".",
+              "fieldName": "declineLabel"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-change-request",
+          "customElement": true,
+          "summary": "A change an agent asks the person to approve or decline."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmChangeRequest",
+          "declaration": {
+            "name": "MmChangeRequest",
+            "module": "src/components/change-request/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/chart-core/class.ts",
       "declarations": [
         {

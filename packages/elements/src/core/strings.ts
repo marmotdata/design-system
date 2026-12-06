@@ -54,6 +54,19 @@ export const defaultStrings = {
   chatFromAgent: 'Assistant',
   chatStepRunning: 'In progress',
   chatStepFailed: 'Failed',
+  changeRequestKicker: 'Wants to make a change',
+  changeRequestKickerRemoval: 'Wants to remove something',
+  changeRequestApprove: 'Approve',
+  changeRequestApproveRemoval: 'Approve removal',
+  changeRequestDecline: 'Decline',
+  changeRequestExpires: 'Waits until {time}',
+  changeRequestRunning: 'Making the change',
+  changeRequestDone: 'Done',
+  changeRequestFailed: 'Failed',
+  changeRequestDeclined: 'Declined',
+  changeRequestExpired: 'Expired',
+  changeRequestDismissed: 'Dismissed',
+  changeRequestReason: 'Reason given',
 } as const;
 
 export type StringKey = keyof typeof defaultStrings;
