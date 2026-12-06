@@ -13,6 +13,7 @@ export * from './components/button/define.js';
 export * from './components/button-group/define.js';
 export * from './components/callout/define.js';
 export * from './components/chart-core/define.js';
+export * from './components/chat-message/define.js';
 export * from './components/checkbox/define.js';
 export * from './components/coachmark/define.js';
 export * from './components/code-editor/define.js';

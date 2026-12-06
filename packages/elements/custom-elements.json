@@ -6294,6 +6294,146 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/chat-message/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "One message in a conversation with an agent, inside `mm-chat-panel`. What the person wrote sits\nat the end of the line on a sunken ground, up to 85% of the width, with their line breaks kept.\nThe agent's reply is plain text across the full width in the text face: no bubble and no avatar,\nbecause the panel's head already says who is answering.\n\nMessages are light DOM, so the app renders the agent's Markdown itself and puts it inside an\nelement with the `mm-prose mm-prose-compact` classes from `@marmotdata/css`: dense type, a tight\nrhythm, no outer margins and no 72ch measure, so it sits well in a 26rem panel. Person messages\nare plain text.\n\n`streaming` shows a quiet pulsing dot after the text while the reply is still arriving, and marks\nthe message busy so screen readers hear it once it is complete. The pulse stops under reduced\nmotion.\n\n`generated` adds the small \"Generated\" tag under an agent's reply. Inside the agent's own panel\nevery reply is the agent's and the head says so, so leave it off there. Set it where the agent's\nwords stand among content people wrote or the system recorded: a reply quoted in a task, a\nsummary placed on a page, a message shown in someone else's history. Never use a sparkle.\n\nScreen readers hear who wrote each message first: \"You\" for the person, and `author` (or\n\"Assistant\") for the agent.",
+          "name": "MmChatMessage",
+          "cssParts": [
+            {
+              "description": "The message wrapper (the bubble for a person).",
+              "name": "message"
+            },
+            {
+              "description": "The text.",
+              "name": "content"
+            },
+            {
+              "description": "The dot shown while `streaming`.",
+              "name": "indicator"
+            },
+            {
+              "description": "The \"Generated\" tag.",
+              "name": "tag"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The message. For an agent's reply, rendered Markdown inside `<div class=\"mm-prose mm-prose-compact\">`.",
+              "name": ""
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "from",
+              "type": {
+                "text": "'person' | 'agent'"
+              },
+              "default": "'agent'",
+              "description": "Who wrote it: `person` or `agent` (default).",
+              "attribute": "from",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "author",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The agent's name, read to screen readers before its replies (\"Marmot\"). Defaults to \"Assistant\".",
+              "attribute": "author"
+            },
+            {
+              "kind": "field",
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The reply is still arriving: shows a quiet live dot and marks the message busy.",
+              "attribute": "streaming",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "generated",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the small \"Generated\" tag under an agent's reply. See the description for when to use it.",
+              "attribute": "generated",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#internals",
+              "privacy": "private"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "from",
+              "type": {
+                "text": "'person' | 'agent'"
+              },
+              "default": "'agent'",
+              "description": "Who wrote it: `person` or `agent` (default).",
+              "fieldName": "from"
+            },
+            {
+              "name": "author",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The agent's name, read to screen readers before its replies (\"Marmot\"). Defaults to \"Assistant\".",
+              "fieldName": "author"
+            },
+            {
+              "name": "streaming",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The reply is still arriving: shows a quiet live dot and marks the message busy.",
+              "fieldName": "streaming"
+            },
+            {
+              "name": "generated",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Shows the small \"Generated\" tag under an agent's reply. See the description for when to use it.",
+              "fieldName": "generated"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-chat-message",
+          "customElement": true,
+          "summary": "One message from a person or an agent in a conversation."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmChatMessage",
+          "declaration": {
+            "name": "MmChatMessage",
+            "module": "src/components/chat-message/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/checkbox/class.ts",
       "declarations": [
         {

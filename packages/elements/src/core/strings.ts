@@ -50,6 +50,8 @@ export const defaultStrings = {
   exportCsv: 'Export CSV',
   exportJson: 'Export JSON',
   keyboardShortcuts: 'Keyboard shortcuts',
+  chatFromPerson: 'You',
+  chatFromAgent: 'Assistant',
 } as const;
 
 export type StringKey = keyof typeof defaultStrings;

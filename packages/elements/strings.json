@@ -68,6 +68,8 @@
   "chartValue": "Value",
   "chartValues": "Values",
   "chartX": "Value",
+  "chatFromAgent": "Assistant",
+  "chatFromPerson": "You",
   "chooseDate": "Choose date",
   "chooseDateTime": "Choose date and time",
   "chooseTime": "Choose time",
