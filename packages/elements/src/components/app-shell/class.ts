@@ -4,7 +4,7 @@ import { base } from '../../core/styles.js';
 import { emit } from '../../core/events.js';
 import { deepActive, openedFromKeyboard } from '../../core/floating.js';
 import { isModKey } from '../../core/platform.js';
-import { tr } from '../../core/strings.js';
+import { t, tr } from '../../core/strings.js';
 import '@marmotdata/icons/define.js';
 
 /** Under this width the sidebar becomes an off-canvas drawer and the page gutters shrink to space-4. */
@@ -52,11 +52,12 @@ export function tabbables(root: Element): HTMLElement[] {
 /**
  * The app shell lays out a Marmot screen: an optional full-width system banner, the sidebar on the
  * start edge, the top bar, the scrolling main area with page gutters (`space-8`, or `space-4` under
- * 720px) and an optional details blade on the end edge. The page is paper; the sidebar sits on
+ * 720px), an optional details blade on the end edge and, after it, an optional assistant column.
+ * The page is paper; the sidebar sits on
  * `mm-chrome` behind a hairline (paper on Light, sunken on Peat), so the chrome stays quieter than the data it frames.
  *
  * The shell provides the landmarks: the top bar is wrapped in a `header`, the content in `main` and
- * the blade in a labelled `aside`; slot an `mm-sidebar-nav` (a `nav`) into `sidebar`. A "Skip to
+ * the blade and the assistant each in a labelled `aside`; slot an `mm-sidebar-nav` (a `nav`) into `sidebar`. A "Skip to
  * content" link is the first thing Tab reaches.
  *
  * ⌘B (Ctrl+B elsewhere) collapses the sidebar to a 56px rail and back, and the shell passes the state
@@ -75,11 +76,16 @@ export function tabbables(root: Element): HTMLElement[] {
  * `bleed` to drop the main area's gutters and fill it edge to edge; `data-bleed` is also honoured.
  *
  * @slot blade - A details blade on the end edge; the column takes the blade's own width. The `aside` is only shown when filled.
+ * @slot assistant - A docked conversation panel (`mm-chat-panel`) on the end edge, after the blade. The
+ * column takes the panel's own width (26rem), capped at half the shell, and the main area reflows
+ * beside it rather than being covered; under 720px it lies over the page at full width, as the blade
+ * does. Its `aside` is named by `assistant-label` ("Assistant") and is only shown when filled.
  * @csspart skip-link - The "Skip to content" link.
  * @csspart sidebar - The sidebar column, and the drawer under 720px.
  * @csspart topbar - The `header` around the top bar.
  * @csspart main - The scrolling `main` area.
  * @csspart blade - The `aside` around the blade.
+ * @csspart assistant - The `aside` around the assistant panel.
  * @csspart scrim - The scrim behind the open drawer.
  * @cssprop --mm-shell-height - Height of the shell (default `100dvh`).
  * @fires mm-sidebar-toggle - {SidebarToggleDetail} ⌘B or the sidebar's toggle button is about to collapse or expand the sidebar. Cancel it to keep the current state.
@@ -92,10 +98,10 @@ export class MmAppShell extends LitElement {
       :host {
         display: grid;
         grid-template-areas:
-          'banner banner banner'
-          'sidebar topbar topbar'
-          'sidebar main blade';
-        grid-template-columns: auto minmax(0, 1fr) auto;
+          'banner banner banner banner'
+          'sidebar topbar topbar topbar'
+          'sidebar main blade assistant';
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
         grid-template-rows: auto auto minmax(0, 1fr);
         height: var(--mm-shell-height, 100dvh);
         position: relative;
@@ -181,6 +187,16 @@ export class MmAppShell extends LitElement {
       aside[hidden] {
         display: none;
       }
+      .assistant {
+        grid-area: assistant;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .assistant ::slotted(*) {
+        flex: 1;
+        min-block-size: 0;
+      }
       .scrim {
         display: none;
       }
@@ -195,7 +211,8 @@ export class MmAppShell extends LitElement {
           padding: 0;
           scroll-padding-block: 0;
         }
-        aside {
+        aside,
+        .assistant {
           grid-area: 3 / 1 / 4 / -1;
           width: auto;
           max-width: none;
@@ -295,10 +312,13 @@ export class MmAppShell extends LitElement {
   @property({ type: Boolean, reflect: true }) accessor bleed = false;
   /** Accessible name of the blade `aside`. Defaults to "Details". */
   @property({ attribute: 'blade-label' }) accessor bladeLabel = '';
+  /** Accessible name of the assistant `aside`. Defaults to "Assistant". */
+  @property({ attribute: 'assistant-label' }) accessor assistantLabel = '';
 
   /** True under 720px, where the sidebar is a drawer. Read-only; reflected as `narrow`. */
   @state() accessor narrow = false;
   @state() accessor #hasBlade = false;
+  @state() accessor #hasAssistant = false;
 
   @query('main') accessor #main!: HTMLElement | null;
   @query('.sidebar') accessor #sidebar!: HTMLElement | null;
@@ -427,8 +447,16 @@ export class MmAppShell extends LitElement {
     });
   }
 
+  #filled(slot: HTMLSlotElement) {
+    return slot.assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || !!n.textContent?.trim());
+  }
+
   #onBladeSlot(e: Event) {
-    this.#hasBlade = (e.target as HTMLSlotElement).assignedNodes({ flatten: true }).some((n) => n.nodeType === 1 || !!n.textContent?.trim());
+    this.#hasBlade = this.#filled(e.target as HTMLSlotElement);
+  }
+
+  #onAssistantSlot(e: Event) {
+    this.#hasAssistant = this.#filled(e.target as HTMLSlotElement);
   }
 
   protected override updated(changed: Map<PropertyKey, unknown>): void {
@@ -469,6 +497,15 @@ export class MmAppShell extends LitElement {
       <main id="main" part="main" tabindex="-1" ?inert=${modal}><slot></slot></main>
       <aside part="blade" aria-label=${this.bladeLabel || tr('details', 'Details')} ?hidden=${!this.#hasBlade} ?inert=${modal}>
         <slot name="blade" @slotchange=${this.#onBladeSlot}></slot>
+      </aside>
+      <aside
+        class="assistant"
+        part="assistant"
+        aria-label=${this.assistantLabel || t('assistant')}
+        ?hidden=${!this.#hasAssistant}
+        ?inert=${modal}
+      >
+        <slot name="assistant" @slotchange=${this.#onAssistantSlot}></slot>
       </aside>`;
   }
 }

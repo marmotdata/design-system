@@ -761,7 +761,7 @@
         },
         {
           "kind": "class",
-          "description": "The app shell lays out a Marmot screen: an optional full-width system banner, the sidebar on the\nstart edge, the top bar, the scrolling main area with page gutters (`space-8`, or `space-4` under\n720px) and an optional details blade on the end edge. The page is paper; the sidebar sits on\n`mm-chrome` behind a hairline (paper on Light, sunken on Peat), so the chrome stays quieter than the data it frames.\n\nThe shell provides the landmarks: the top bar is wrapped in a `header`, the content in `main` and\nthe blade in a labelled `aside`; slot an `mm-sidebar-nav` (a `nav`) into `sidebar`. A \"Skip to\ncontent\" link is the first thing Tab reaches.\n\n⌘B (Ctrl+B elsewhere) collapses the sidebar to a 56px rail and back, and the shell passes the state\nto the slotted sidebar as `collapsed`. Under 720px the sidebar becomes an off-canvas drawer, opened\nby the menu button an `mm-top-bar` shows at that width (or `openDrawer()`): a modal dialog that\nkeeps Tab inside it, closes on Escape, the scrim or a link, and returns focus to the button.",
+          "description": "The app shell lays out a Marmot screen: an optional full-width system banner, the sidebar on the\nstart edge, the top bar, the scrolling main area with page gutters (`space-8`, or `space-4` under\n720px), an optional details blade on the end edge and, after it, an optional assistant column.\nThe page is paper; the sidebar sits on\n`mm-chrome` behind a hairline (paper on Light, sunken on Peat), so the chrome stays quieter than the data it frames.\n\nThe shell provides the landmarks: the top bar is wrapped in a `header`, the content in `main` and\nthe blade and the assistant each in a labelled `aside`; slot an `mm-sidebar-nav` (a `nav`) into `sidebar`. A \"Skip to\ncontent\" link is the first thing Tab reaches.\n\n⌘B (Ctrl+B elsewhere) collapses the sidebar to a 56px rail and back, and the shell passes the state\nto the slotted sidebar as `collapsed`. Under 720px the sidebar becomes an off-canvas drawer, opened\nby the menu button an `mm-top-bar` shows at that width (or `openDrawer()`): a modal dialog that\nkeeps Tab inside it, closes on Escape, the scrim or a link, and returns focus to the button.",
           "name": "MmAppShell",
           "cssProperties": [
             {
@@ -791,6 +791,10 @@
               "name": "blade"
             },
             {
+              "description": "The `aside` around the assistant panel.",
+              "name": "assistant"
+            },
+            {
               "description": "The scrim behind the open drawer.",
               "name": "scrim"
             }
@@ -815,6 +819,10 @@
             {
               "description": "A details blade on the end edge; the column takes the blade's own width. The `aside` is only shown when filled.",
               "name": "blade"
+            },
+            {
+              "description": "A docked conversation panel (`mm-chat-panel`) on the end edge, after the blade. The column takes the panel's own width (26rem), capped at half the shell, and the main area reflows beside it rather than being covered; under 720px it lies over the page at full width, as the blade does. Its `aside` is named by `assistant-label` (\"Assistant\") and is only shown when filled.",
+              "name": "assistant"
             }
           ],
           "members": [
@@ -873,6 +881,16 @@
             },
             {
               "kind": "field",
+              "name": "assistantLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the assistant `aside`. Defaults to \"Assistant\".",
+              "attribute": "assistant-label"
+            },
+            {
+              "kind": "field",
               "name": "narrow",
               "type": {
                 "text": "boolean"
@@ -883,6 +901,15 @@
             {
               "kind": "field",
               "name": "#hasBlade",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#hasAssistant",
               "privacy": "private",
               "type": {
                 "text": "boolean"
@@ -1045,7 +1072,33 @@
             },
             {
               "kind": "method",
+              "name": "#filled",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "slot",
+                  "type": {
+                    "text": "HTMLSlotElement"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
               "name": "#onBladeSlot",
+              "privacy": "private",
+              "parameters": [
+                {
+                  "name": "e",
+                  "type": {
+                    "text": "Event"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "#onAssistantSlot",
               "privacy": "private",
               "parameters": [
                 {
@@ -1118,6 +1171,15 @@
               "default": "''",
               "description": "Accessible name of the blade `aside`. Defaults to \"Details\".",
               "fieldName": "bladeLabel"
+            },
+            {
+              "name": "assistant-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Accessible name of the assistant `aside`. Defaults to \"Assistant\".",
+              "fieldName": "assistantLabel"
             }
           ],
           "superclass": {

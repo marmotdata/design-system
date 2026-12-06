@@ -11,6 +11,11 @@ import '@marmotdata/elements/logo.js';
 import '@marmotdata/elements/status-pill.js';
 import '@marmotdata/elements/org-switcher.js';
 import '@marmotdata/elements/details-blade.js';
+import '@marmotdata/elements/chat-panel.js';
+import '@marmotdata/elements/chat-message.js';
+import '@marmotdata/elements/chat-step.js';
+import '@marmotdata/elements/composer.js';
+import '@marmotdata/elements/button.js';
 import type { Organisation } from '../org-switcher/class.ts';
 
 const orgs: Organisation[] = [
@@ -26,7 +31,7 @@ const orgs: Organisation[] = [
 import type { MmAppShell } from './class.ts';
 import type { MmSidebarNav } from '../sidebar-nav/class.ts';
 
-type Args = { sidebarCollapsed: boolean; banner: boolean; blade: boolean };
+type Args = { sidebarCollapsed: boolean; banner: boolean; blade: boolean; assistant: boolean };
 
 const nav = (cloud = false) => html`<mm-sidebar-nav slot="sidebar">
   <mm-logo slot="header" size="24"></mm-logo>
@@ -104,18 +109,29 @@ const blade = () => html`<div slot="blade" style="inline-size:var(--blade-w);pad
   </dl>
 </div>`;
 
+const assistant = () => html`<mm-chat-panel slot="assistant" heading="Marmot">
+  <mm-icon slot="icon" name="smart-toy" size="20"></mm-icon>
+  <mm-button slot="actions" variant="ghost" icon="history" label="Past conversations"></mm-button>
+  <mm-chat-message from="person">Who owns orders, and is it fresh?</mm-chat-message>
+  <mm-chat-step>Read orders</mm-chat-step>
+  <mm-chat-message author="Marmot"
+    ><div class="mm-prose mm-prose-compact"><p>Analytics Engineering owns orders. It was updated 5 hours ago.</p></div></mm-chat-message
+  >
+  <mm-composer slot="footer" label="Ask Marmot" hide-label rows="2" placeholder="Ask about your data" submit-label="Send"></mm-composer>
+</mm-chat-panel>`;
+
 const shell = (a: Partial<Args> = {}, style = '--mm-shell-height: 640px') => html`<mm-app-shell ?sidebar-collapsed=${!!a.sidebarCollapsed} style=${style}>
   ${a.banner
     ? html`<mm-banner slot="banner" tone="warning" href="#/status" link-text="View status">Planned maintenance on Sunday 2 November from 06:00 to 07:00 UTC. Search may be slow.</mm-banner>`
     : nothing}
   ${nav()} ${topbar()}
-  ${page()} ${a.blade ? blade() : nothing}
+  ${page()} ${a.blade ? blade() : nothing} ${a.assistant ? assistant() : nothing}
 </mm-app-shell>`;
 
 const meta: Meta<Args> = {
   title: 'Components/Navigation/App shell',
   component: 'mm-app-shell',
-  args: { sidebarCollapsed: false, banner: true, blade: false },
+  args: { sidebarCollapsed: false, banner: true, blade: false, assistant: false },
   render: (a) => shell(a),
   parameters: {
     layout: 'fullscreen',
@@ -234,6 +250,37 @@ export const FoldedBlade: Story = {
     await expect(Math.abs(aside.getBoundingClientRect().width - blade.getBoundingClientRect().width)).toBeLessThan(2);
   },
 };
+export const WithAssistant: Story = {
+  name: 'Assistant docked beside the page',
+  args: { banner: false, assistant: true },
+  play: async ({ canvasElement }) => {
+    const { el, main } = get(canvasElement);
+    const aside = el.shadowRoot!.querySelector('aside[part="assistant"]') as HTMLElement;
+    await expect(aside).toHaveAttribute('aria-label', 'Assistant');
+    await expect(aside).not.toHaveAttribute('hidden');
+    // The main area reflows beside the panel rather than lying under it.
+    const m = main.getBoundingClientRect();
+    const a = aside.getBoundingClientRect();
+    await expect(m.right).toBeLessThanOrEqual(a.left + 1);
+    const panel = el.querySelector('mm-chat-panel')!;
+    await expect(Math.abs(panel.getBoundingClientRect().height - a.height)).toBeLessThan(2);
+    // Empty, the column goes away.
+    panel.remove();
+    await waitFor(() => expect(aside).toHaveAttribute('hidden'));
+  },
+};
+
+export const WithBladeAndAssistant: Story = {
+  name: 'Blade and assistant together',
+  args: { banner: false, blade: true, assistant: true },
+  play: async ({ canvasElement }) => {
+    const { el } = get(canvasElement);
+    const [blade, assistant] = el.shadowRoot!.querySelectorAll('aside');
+    // The assistant sits after the blade, on the end edge.
+    await expect(assistant!.getBoundingClientRect().left).toBeGreaterThanOrEqual(blade!.getBoundingClientRect().right - 1);
+  },
+};
+
 export const WithBanner: Story = { name: 'With system banner', args: { banner: true } };
 export const SidebarCollapsed: Story = {
   name: 'Collapsed rail',
@@ -363,6 +410,18 @@ export const DrawerShortcut: Story = {
 };
 
 export const MobileWithBlade: Story = { name: 'Mobile with blade over the page', args: { banner: true, blade: true }, render: narrow };
+
+export const MobileWithAssistant: Story = {
+  name: 'Mobile with assistant over the page',
+  args: { banner: false, assistant: true },
+  render: narrow,
+  play: async ({ canvasElement }) => {
+    const { el, main } = get(canvasElement);
+    await waitFor(() => expect(el).toHaveAttribute('narrow'));
+    const aside = el.shadowRoot!.querySelector('aside[part="assistant"]') as HTMLElement;
+    await waitFor(() => expect(Math.abs(aside.getBoundingClientRect().width - main.getBoundingClientRect().width)).toBeLessThan(2));
+  },
+};
 
 export const OverflowingContent: Story = {
   name: 'Overflowing content',
