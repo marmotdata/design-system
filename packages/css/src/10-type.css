@@ -49,8 +49,9 @@
   .mm-prose-compact h3, .mm-prose-compact h4 { font: var(--text-panel-title); margin-block: var(--space-4) 0; }
   .mm-prose-compact > :first-child { margin-block-start: 0; }
   .mm-prose-compact ul, .mm-prose-compact ol { padding-inline-start: var(--space-4); }
-  .mm-prose-compact pre { font: var(--text-mono-dense); padding: var(--space-3); overflow-wrap: normal; }
-  .mm-prose-compact table { display: block; max-width: 100%; overflow-x: auto; font: var(--text-caption); overflow-wrap: normal; }
+  /* Nothing scrolls sideways in a narrow column: code wraps (as mm-code-sample wrap does in panels) and table cells wrap. */
+  .mm-prose-compact pre { font: var(--text-mono-dense); padding: var(--space-3); white-space: pre-wrap; overflow: visible; }
+  .mm-prose-compact table { font: var(--text-caption); }
   .mm-prose-compact th, .mm-prose-compact td { padding: var(--space-1) var(--space-2); }
   .mm-prose-compact hr { margin-block: var(--space-4); }
 }
