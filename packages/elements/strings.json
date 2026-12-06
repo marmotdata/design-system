@@ -70,6 +70,8 @@
   "chartX": "Value",
   "chatFromAgent": "Assistant",
   "chatFromPerson": "You",
+  "chatStepFailed": "Failed",
+  "chatStepRunning": "In progress",
   "chooseDate": "Choose date",
   "chooseDateTime": "Choose date and time",
   "chooseTime": "Choose time",

@@ -52,6 +52,8 @@ export const defaultStrings = {
   keyboardShortcuts: 'Keyboard shortcuts',
   chatFromPerson: 'You',
   chatFromAgent: 'Assistant',
+  chatStepRunning: 'In progress',
+  chatStepFailed: 'Failed',
 } as const;
 
 export type StringKey = keyof typeof defaultStrings;

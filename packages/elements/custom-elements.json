@@ -6434,6 +6434,184 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/chat-step/class.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "A step an agent took while answering, in plain words: \"Searched the catalog\", \"Read\norders_daily\", \"Couldn't read the lineage\". It is one quiet caption line in `mm-text-2` with an\nicon for its state, never function-call syntax or token counts.\n\n`running` shows a small spinner (a still ring under reduced motion) and tells screen readers it\nis in progress; `done` shows a tick and no word, because finishing is the expected path; `failed`\nshows an error icon and the word \"Failed\" in crimson, so colour is never the only signal.\n\nRaw input folds away, as in runs and traces: put the exact request (an `mm-code-sample` with the\nquery or arguments, or a short list of what it read) in the `detail` slot, and the line becomes a\nbutton that shows and hides it, with `aria-expanded`. Enter or Space toggles it.",
+          "name": "MmChatStep",
+          "cssParts": [
+            {
+              "description": "The line, a button when there is detail.",
+              "name": "step"
+            },
+            {
+              "description": "The state icon or spinner.",
+              "name": "icon"
+            },
+            {
+              "description": "The words.",
+              "name": "label"
+            },
+            {
+              "description": "The folded detail.",
+              "name": "detail"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The step in plain words (\"Searched the catalog\").",
+              "name": ""
+            },
+            {
+              "description": "The raw input or result, shown when the step is opened.",
+              "name": "detail"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "state",
+              "type": {
+                "text": "ChatStepState"
+              },
+              "default": "'done'",
+              "description": "`running`, `done` (default) or `failed`.",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the detail is shown. Only applies when the `detail` slot is filled.",
+              "attribute": "open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "#hasDetail",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "#button",
+              "privacy": "private",
+              "type": {
+                "text": "HTMLButtonElement | null"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "#id",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "options",
+                  "optional": true,
+                  "type": {
+                    "text": "FocusOptions"
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "toggle",
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              },
+              "parameters": [
+                {
+                  "name": "force",
+                  "optional": true,
+                  "type": {
+                    "text": "boolean"
+                  }
+                }
+              ],
+              "description": "Shows or hides the detail and fires `mm-toggle`, as if the line were pressed."
+            },
+            {
+              "kind": "field",
+              "name": "#onDetailSlot",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "#mark",
+              "privacy": "private"
+            }
+          ],
+          "events": [
+            {
+              "description": "The detail was shown or hidden by the person.",
+              "name": "mm-toggle",
+              "type": {
+                "text": "CustomEvent<{ open: boolean }>"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "state",
+              "type": {
+                "text": "ChatStepState"
+              },
+              "default": "'done'",
+              "description": "`running`, `done` (default) or `failed`.",
+              "fieldName": "state"
+            },
+            {
+              "name": "open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Whether the detail is shown. Only applies when the `detail` slot is filled.",
+              "fieldName": "open"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "mm-chat-step",
+          "customElement": true,
+          "summary": "A step an agent took, in plain words, with its raw input folded away."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MmChatStep",
+          "declaration": {
+            "name": "MmChatStep",
+            "module": "src/components/chat-step/class.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/checkbox/class.ts",
       "declarations": [
         {
