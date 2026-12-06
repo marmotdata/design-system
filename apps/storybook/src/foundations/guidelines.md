@@ -161,6 +161,19 @@ The components that are easiest to misuse:
 20. **Timelines.** A horizontal timeline is one straight line with a dot per step, the step's name and time under its dot, and the time between steps as a quiet caption on the line. No end ticks or drawing marks.
 21. **Global search.** The search in the top bar opens the command palette (⌘K or Ctrl+K), never a separate search page or an inline dropdown. It mixes pages, commands and live catalog results, shows recent items before anything is typed, and every typed query ends with "Search the catalog for …", which opens Discover with that query. People can always get from the palette to every result, including when nothing matched.
 
+### Assistant and agent conversations
+
+An agent people talk to, such as Marmot's assistant, opens in `mm-chat-panel`, docked in the app shell's `assistant` slot beside the page rather than over it, so the person can still see what they asked about. Use these components for any conversation with an agent and for any change an agent proposes, in a panel or on a page such as a task.
+
+- Show the agent with the Material Symbols `smart-toy` icon and its name in the panel's head. Never sparkles, gradients, glowing avatars or "AI" badges.
+- Replies are plain text across the panel (`mm-chat-message`), with no bubble and no avatar; only the person's own messages sit on a sunken ground. Render the agent's Markdown inside `.mm-prose.mm-prose-compact`.
+- Show what the agent did as steps in plain words (`mm-chat-step`): "Searched the catalog", "Read orders_daily". Never lead with function names, arguments or token counts; the raw request folds away behind the step, as in runs and traces.
+- An agent never changes anything by itself. Every change it wants to make is an `mm-change-request` that the person approves or declines before anything runs: what the change is in the system's words, the exact request behind a disclosure, and the agent's reason with a Generated tag. A removal says so ("Approve removal" on a danger button with an icon). Keep one pending request at a time, so its Approve is the one primary on screen.
+- After a decision, say what happened quietly. Done, Declined and Dismissed are captions; only Failed and Expired, which need attention, get a pill.
+- Content the agent wrote carries the small "Generated" tag wherever it appears among people's content or system records (a reason on a request, a reply quoted in a task, a summary on a page). Inside the agent's own panel the head already says who is speaking, so its replies are not tagged one by one.
+- Keep it calm: a quiet dot while a reply streams, no typing animations, and errors in the same plain sentences as anywhere else.
+- Escape or Close closes the panel and focus returns to whatever opened it; new replies and decisions are announced politely.
+
 ### Data visualisation
 
 - Grey is the main colour. Context series use `mm-text-3` or `mm-rule`. The one series that matters uses `mm-primary` or `mm-info`, and that is the only colour on the chart.
