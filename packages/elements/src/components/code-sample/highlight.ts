@@ -9,7 +9,7 @@
 import { html, type TemplateResult } from 'lit';
 
 /** `k` keyword, `f` function or key, `s` string, `n` number or constant, `c` comment, `''` plain. */
-export type TokenKind = 'k' | 'f' | 's' | 'n' | 'c' | '';
+export type TokenKind = 'k' | 'f' | 's' | 'n' | 'c' | 'p' | '';
 export interface Token {
   t: TokenKind;
   v: string;

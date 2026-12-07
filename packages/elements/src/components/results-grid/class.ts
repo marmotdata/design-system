@@ -10,6 +10,7 @@ import { isModKey } from '../../core/platform.js';
 import { isRtl } from '../../core/roving.js';
 import { openedFromKeyboard } from '../../core/floating.js';
 import { cellFromPath, clamp, csvField, downloadText, plain, tsvField, writeClipboard } from '../data-table/shared.js';
+import { renderTokens, tokenize, type Token } from '../code-sample/highlight.js';
 import '@marmotdata/icons/define.js';
 import '../button/define.js';
 import '../copy-button/define.js';
@@ -145,6 +146,22 @@ export class MmResultsGrid extends LitElement {
         background: var(--mm-surface);
         overflow: hidden;
         block-size: 100%;
+      }
+      /* Highlighting on the light ground of the results, so it uses the status inks rather than the dark code ground's syntax colours */
+      .text .f {
+        color: var(--mm-primary);
+      }
+      .text .s {
+        color: var(--mm-success);
+      }
+      .text .n {
+        color: var(--mm-info);
+      }
+      .text .k {
+        color: var(--mm-warning-text);
+      }
+      .text .p {
+        color: var(--mm-text-3);
       }
       .text {
         margin: 0;
@@ -960,7 +977,7 @@ export class MmResultsGrid extends LitElement {
     const text = textView ? this.#text(textView) : '';
     return html`<div class="wrap" part="base">
       ${textView
-        ? html`<pre class="text" part="text" tabindex="0" aria-label=${`${this.label || tr('queryResults', 'Query results')}, ${textView.toUpperCase()}`}>${text}</pre>`
+        ? html`<pre class="text" part="text" tabindex="0" aria-label=${`${this.label || tr('queryResults', 'Query results')}, ${textView.toUpperCase()}`}>${highlightResults(text, textView)}</pre>`
         : nothing}
       <div class="area" ?hidden=${!!textView}>
         <div class="scroller" part="scroller" tabindex="-1" style="--_gw:${gw}px">
@@ -1100,4 +1117,45 @@ declare global {
   interface HTMLElementTagNameMap {
     'mm-results-grid': MmResultsGrid;
   }
+}
+
+/** Beyond this the text view is shown plain, so a very large result never stalls rendering. */
+const HIGHLIGHT_LIMIT = 200_000;
+
+/** The CSV or JSON view with its values coloured: keys, strings, numbers and constants in JSON; the header, quoted fields, numbers and separators in CSV. */
+function highlightResults(text: string, format: 'csv' | 'json'): unknown {
+  if (text.length > HIGHLIGHT_LIMIT) return text;
+  return renderTokens(format === 'json' ? tokenize(text, 'json') : tokenizeCsv(text));
+}
+
+/** Splits CSV into tokens: the first line is the header, quoted fields are strings, bare numbers are numbers, commas are punctuation. */
+function tokenizeCsv(text: string): Token[] {
+  const out: Token[] = [];
+  let header = true;
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i]!;
+    if (ch === ',') {
+      out.push({ t: 'p', v: ',' });
+      i++;
+    } else if (ch === '\n' || ch === '\r') {
+      let j = i;
+      while (j < text.length && (text[j] === '\n' || text[j] === '\r')) j++;
+      out.push({ t: '', v: text.slice(i, j) });
+      header = false;
+      i = j;
+    } else if (ch === '"') {
+      let j = i + 1;
+      while (j < text.length && !(text[j] === '"' && text[j + 1] !== '"')) j += text[j] === '"' ? 2 : 1;
+      out.push({ t: header ? 'f' : 's', v: text.slice(i, j + 1) });
+      i = j + 1;
+    } else {
+      let j = i;
+      while (j < text.length && text[j] !== ',' && text[j] !== '\n' && text[j] !== '\r') j++;
+      const v = text.slice(i, j);
+      out.push({ t: header ? 'f' : /^-?\d+(\.\d+)?([eE][-+]?\d+)?$/.test(v) ? 'n' : '', v });
+      i = j;
+    }
+  }
+  return out;
 }
