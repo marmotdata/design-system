@@ -8,9 +8,10 @@ import { fileURLToPath } from 'node:url';
 const here = new URL('./', import.meta.url);
 const logos = new URL('../../../../tokens/source/logos/', import.meta.url);
 
-// The logo is the wordmark only (decided 2026-10-27): the marmot illustration is not used.
+// The logo is the wordmark (decided 2026-10-27). The marmot illustration is the assistant's mark only (decided 2026-12-07): Ask Marmot's launcher shows it, nothing else does.
 const files = {
   wordmark: 'marmot-wordmark.svg',
+  mascot: 'marmot-mascot.svg',
 };
 
 const clean = (svg) =>
