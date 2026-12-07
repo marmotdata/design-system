@@ -10562,6 +10562,24 @@
       "declarations": [
         {
           "kind": "function",
+          "name": "looksLikeQuestion",
+          "return": {
+            "type": {
+              "text": "boolean"
+            }
+          },
+          "parameters": [
+            {
+              "name": "text",
+              "type": {
+                "text": "string"
+              }
+            }
+          ],
+          "description": "True when typed text reads as a question rather than a name to find."
+        },
+        {
+          "kind": "function",
           "name": "fuzzyScore",
           "return": {
             "type": {
@@ -10593,7 +10611,7 @@
         },
         {
           "kind": "class",
-          "description": "The command palette is the keyboard entry point to everything in the catalog. It mixes page\nnavigation and actions (`commands`, filtered locally with a prefix, then word-start, then\nsubstring scorer that also matches keyword synonyms) with live catalogue results (`search`,\ndebounced 120ms, stale calls aborted). It opens and closes instantly: the guidelines bans animated\ncommand palettes, so the dialog has no transition at all.\n\nScope the search with Tab (All, Assets, Glossary, Teams, Pages) or the chips under the input, and\ntype `>` to see commands only. With an empty query it shows `recents`, then every command.\n\nEvery row shows its own shortcut as a keycap when it has one, and the active row also shows the\nEnter keycap, so the key that will act is always on screen. Rows without a shortcut show only the\nEnter keycap when active.\n\nBuilt as a modal `<dialog>` containing an ARIA combobox (the input, with `aria-activedescendant`)\nthat controls a grouped listbox, following\nhttps://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/. Keys:\nArrowDown and ArrowUp move and wrap, Home and End jump to the first and last result, PageDown and\nPageUp move by ten, Enter opens the active row, Tab and Shift+Tab change scope, Escape closes and\nreturns focus to where it was. Set `global-shortcut` to toggle with ⌘K or Ctrl+K anywhere.\n\nSelecting a row fires `mm-select`; unless that is cancelled, the palette then calls the command's\n`run()` or navigates to its `href`. It always closes.\n\nWith `search-href` (such as `/discover?q={query}`), every typed query ends with a \"Search the\ncatalog for …\" row that opens the full search page, so people can always get from the palette to\nevery result, including when nothing matched. It fires `mm-search-all`; cancel it to route in a\nsingle-page app.",
+          "description": "The command palette is the keyboard entry point to everything in the catalog. It mixes page\nnavigation and actions (`commands`, filtered locally with a prefix, then word-start, then\nsubstring scorer that also matches keyword synonyms) with live catalogue results (`search`,\ndebounced 120ms, stale calls aborted). It opens and closes instantly: the guidelines bans animated\ncommand palettes, so the dialog has no transition at all.\n\nScope the search with Tab (All, Assets, Glossary, Teams, Pages) or the chips under the input, and\ntype `>` to see commands only. With an empty query it shows `recents`, then every command.\n\nEvery row shows its own shortcut as a keycap when it has one, and the active row also shows the\nEnter keycap, so the key that will act is always on screen. Rows without a shortcut show only the\nEnter keycap when active.\n\nBuilt as a modal `<dialog>` containing an ARIA combobox (the input, with `aria-activedescendant`)\nthat controls a grouped listbox, following\nhttps://www.w3.org/WAI/ARIA/apg/patterns/combobox/examples/combobox-autocomplete-list/. Keys:\nArrowDown and ArrowUp move and wrap, Home and End jump to the first and last result, PageDown and\nPageUp move by ten, Enter opens the active row, Tab and Shift+Tab change scope, Escape closes and\nreturns focus to where it was. Set `global-shortcut` to toggle with ⌘K or Ctrl+K anywhere.\n\nSelecting a row fires `mm-select`; unless that is cancelled, the palette then calls the command's\n`run()` or navigates to its `href`. It always closes.\n\nWith `search-href` (such as `/discover?q={query}`), every typed query ends with a \"Search the\ncatalog for …\" row that opens the full search page, so people can always get from the palette to\nevery result, including when nothing matched. It fires `mm-search-all`; cancel it to route in a\nsingle-page app.\n\nWith `ask-label` (such as \"Ask Marmot\"), every typed query starts with a row that hands it to an\nassistant: the label, then what was typed. It is the active row when the text reads as a\nquestion (it ends in \"?\" or starts with who, what, why, how and the like); otherwise the first\nmatch is. Choosing it fires `mm-ask` and closes. Put the assistant's mark in the `ask-icon` slot.",
           "name": "MmCommandPalette",
           "cssParts": [
             {
@@ -10619,6 +10637,12 @@
             {
               "description": "The navigation hints on `mm-sunken`.",
               "name": "footer"
+            }
+          ],
+          "slots": [
+            {
+              "description": "The assistant's mark on the ask row, such as `<mm-logo variant=\"mascot\" size=\"16\" label=\"\">`. Defaults to a speech bubble.",
+              "name": "ask-icon"
             }
           ],
           "members": [
@@ -10712,6 +10736,16 @@
             },
             {
               "kind": "field",
+              "name": "askLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Turns on the ask row, labelled with this, such as \"Ask Marmot\".",
+              "attribute": "ask-label"
+            },
+            {
+              "kind": "field",
               "name": "globalShortcut",
               "type": {
                 "text": "boolean"
@@ -10738,6 +10772,16 @@
                 "text": "number"
               },
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "#moved",
+              "privacy": "private",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Set once the person moves the active row themselves, so arriving results do not move it again."
             },
             {
               "kind": "field",
@@ -11168,6 +11212,13 @@
               "type": {
                 "text": "CustomEvent<MmPaletteSearchAllDetail>"
               }
+            },
+            {
+              "description": "When the ask row is chosen.",
+              "name": "mm-ask",
+              "type": {
+                "text": "CustomEvent<MmPaletteAskDetail>"
+              }
             }
           ],
           "attributes": [
@@ -11225,6 +11276,15 @@
               "fieldName": "searchHref"
             },
             {
+              "name": "ask-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Turns on the ask row, labelled with this, such as \"Ask Marmot\".",
+              "fieldName": "askLabel"
+            },
+            {
               "name": "global-shortcut",
               "type": {
                 "text": "boolean"
@@ -11259,6 +11319,14 @@
       "exports": [
         {
           "kind": "js",
+          "name": "looksLikeQuestion",
+          "declaration": {
+            "name": "looksLikeQuestion",
+            "module": "src/components/command-palette/class.ts"
+          }
+        },
+        {
+          "kind": "js",
           "name": "fuzzyScore",
           "declaration": {
             "name": "fuzzyScore",
@@ -11281,7 +11349,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The composer is where a person describes work in their own words, such as the first screen of\nNew task: a large box on the surface with room to write, a bar beneath it with the one primary\naction at the end and, in the `footer` slot at the start, context or a quiet way round the box\n(an `mm-button variant=\"text\"` such as \"Set up manually\"). It grows with\nwhat is written, up to about sixteen lines, then scrolls.\n\nIdeas for what to write are `mm-suggestion` elements in the `suggestions` slot, laid out under the\nbox as a group named by `suggestions-label` (\"Ideas\" by default). Choosing one fires `mm-suggest`\nfirst (cancel it to do something else), then fills the box, fires `mm-input`, moves focus to the\nend of the text and announces it; it never sends. Suggestions rest while the composer is loading\nor disabled. Keep to three, four at most.\n\n`variant=\"row\"` suggestions turn the group into one quiet list across the composer's full width,\neach row's mark lined up with the text in the box. Use rows when the composer leads its page;\nkeep the quiet lines anywhere else.\n\n`placeholder` is one short line on what to say. Give no example sentence: the suggestions are the\nexamples.\n\n`placeholders` gives a few examples that take turns while the box is empty, fading every four\nseconds, for a composer with no suggestions; with suggestions, use one static `placeholder` so\nnothing is shown twice. They are decoration: assistive technology hears only the first, as the\nnative placeholder, and nothing rotates under reduced motion, while focused with text, or once\nanything is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; the composer\nnever submits an enclosing form itself, so the page decides what sending means.\n\nForm-associated: submits `value` under `name`, validates `required` and `maxlength`, resets with\nthe form and is disabled by a disabled fieldset.",
+          "description": "The composer is where a person describes work in their own words, such as the first screen of\nNew task: a large box on the surface with room to write, a bar beneath it with the one primary\naction at the end and, in the `footer` slot at the start, context or a quiet way round the box\n(an `mm-button variant=\"text\"` such as \"Set up manually\"). It grows with\nwhat is written, up to about sixteen lines, then scrolls.\n\nIdeas for what to write are `mm-suggestion` elements in the `suggestions` slot, laid out under the\nbox as a group named by `suggestions-label` (\"Ideas\" by default). Choosing one fires `mm-suggest`\nfirst (cancel it to do something else), then fills the box, fires `mm-input`, moves focus to the\nend of the text and announces it; it never sends. Suggestions rest while the composer is loading\nor disabled. Keep to three, four at most.\n\n`variant=\"row\"` suggestions turn the group into one quiet list across the composer's full width,\neach row's mark lined up with the text in the box. Use rows when the composer leads its page;\nkeep the quiet lines anywhere else.\n\n`placeholder` is one short line on what to say. Give no example sentence: the suggestions are the\nexamples.\n\n`placeholders` gives a few examples that take turns while the box is empty, fading every four\nseconds, for a composer with no suggestions; with suggestions, use one static `placeholder` so\nnothing is shown twice. They are decoration: assistive technology hears only the first, as the\nnative placeholder, and nothing rotates under reduced motion, while focused with text, or once\nanything is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; with `enter-sends`,\nas in a chat, Enter sends and Shift+Enter starts a new line, and the hint shows ↵ alone. The composer\nnever submits an enclosing form itself, so the page decides what sending means.\n\nForm-associated: submits `value` under `name`, validates `required` and `maxlength`, resets with\nthe form and is disabled by a disabled fieldset.",
           "name": "MmComposer",
           "cssParts": [
             {
@@ -11396,6 +11464,17 @@
               "default": "''",
               "description": "The send button's label.",
               "attribute": "submit-label"
+            },
+            {
+              "kind": "field",
+              "name": "enterSends",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Enter sends and Shift+Enter starts a new line, as in a chat. For short questions; long writing keeps the default, where Enter is a new line.",
+              "attribute": "enter-sends",
+              "reflects": true
             },
             {
               "kind": "field",
@@ -12243,7 +12322,7 @@
               }
             },
             {
-              "description": "When the person sends: the button, or Ctrl+Enter (⌘+Enter on Apple).",
+              "description": "When the person sends: the button, or Ctrl+Enter (⌘+Enter on Apple), or Enter with `enter-sends`.",
               "name": "mm-submit",
               "type": {
                 "text": "CustomEvent<MmValueDetail>"
@@ -12332,6 +12411,15 @@
               "default": "''",
               "description": "The send button's label.",
               "fieldName": "submitLabel"
+            },
+            {
+              "name": "enter-sends",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Enter sends and Shift+Enter starts a new line, as in a chat. For short questions; long writing keeps the default, where Enter is a new line.",
+              "fieldName": "enterSends"
             },
             {
               "name": "suggestions-label",
@@ -35544,7 +35632,7 @@
         },
         {
           "kind": "class",
-          "description": "The Marmot logo is the wordmark, rendered from the fixed artwork in the Logos asset group. It is\nused as supplied, so the wordmark font is not loaded. It takes ink (`mm-text`): dark\nink on Light and paper-coloured ink on Peat. The monogram is the wordmark's own \"M\", cropped from\nthe same artwork, for places too narrow for the full name such as the collapsed sidebar rail. There\nis no pictorial mark. Keep clear space of at least `CLEAR_SPACE_RATIO` of the height around it, and\nnever place it in a tile or on a gradient.",
+          "description": "The Marmot logo is the wordmark, rendered from the fixed artwork in the Logos asset group. It is\nused as supplied, so the wordmark font is not loaded. It takes ink (`mm-text`): dark\nink on Light and paper-coloured ink on Peat. The monogram is the wordmark's own \"M\", cropped from\nthe same artwork, for places too narrow for the full name such as the collapsed sidebar rail. The\nmascot is the marmot illustration, in its own colours, and marks one thing only: the Ask Marmot\nassistant, beside its name. It is not the logo. Keep clear space of at least `CLEAR_SPACE_RATIO` of the height around it, and\nnever place it in a tile or on a gradient.",
           "name": "MmLogo",
           "cssProperties": [
             {
@@ -35560,6 +35648,10 @@
             {
               "description": "The artwork.",
               "name": "wordmark"
+            },
+            {
+              "description": "The marmot artwork, with `variant=\"mascot\"`.",
+              "name": "mascot"
             }
           ],
           "members": [
@@ -35567,10 +35659,10 @@
               "kind": "field",
               "name": "variant",
               "type": {
-                "text": "'wordmark' | 'monogram'"
+                "text": "'wordmark' | 'monogram' | 'mascot'"
               },
               "default": "'wordmark'",
-              "description": "`wordmark` (default) or `monogram`, the wordmark's \"M\" alone.",
+              "description": "`wordmark` (default), `monogram` (the wordmark's \"M\" alone) or `mascot` (the marmot, for the Ask Marmot assistant only).",
               "attribute": "variant",
               "reflects": true
             },
@@ -35610,10 +35702,10 @@
             {
               "name": "variant",
               "type": {
-                "text": "'wordmark' | 'monogram'"
+                "text": "'wordmark' | 'monogram' | 'mascot'"
               },
               "default": "'wordmark'",
-              "description": "`wordmark` (default) or `monogram`, the wordmark's \"M\" alone.",
+              "description": "`wordmark` (default), `monogram` (the wordmark's \"M\" alone) or `mascot` (the marmot, for the Ask Marmot assistant only).",
               "fieldName": "variant"
             },
             {
@@ -35650,7 +35742,7 @@
           },
           "tagName": "mm-logo",
           "customElement": true,
-          "summary": "The Marmot wordmark, or its \"M\" monogram, as fixed artwork."
+          "summary": "The Marmot wordmark, its \"M\" monogram, or the assistant's marmot, as fixed artwork."
         }
       ],
       "exports": [
@@ -63516,7 +63608,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "The top bar runs across the main column of the app shell: 52px on paper with a hairline below. It\nholds page context on the start side (breadcrumbs), the global search trigger in the centre, and\nnotifications, help and the avatar menu on the end side. It is chrome, so it stays quiet: no fills,\nno burnt sienna, `mm-text-2` icons.\n\nThe search trigger looks like a search field, reads \"Search the catalog\" and shows the ⌘K keycap.\nIt does not take text: it fires `mm-open-search` so the app can open its command palette. With\n`global-shortcut`, ⌘K (Ctrl+K elsewhere) fires it from anywhere on the page.\n\nInside `mm-app-shell` under 720px a menu button appears at the start to open the navigation drawer.",
+          "description": "The top bar runs across the main column of the app shell: 52px on paper with a hairline below. It\nholds page context on the start side (breadcrumbs), the global search trigger in the centre, and\nnotifications, help and the avatar menu on the end side. It is chrome, so it stays quiet: no fills,\nno burnt sienna, `mm-text-2` icons.\n\nThe search trigger looks like a search field, reads \"Search the catalog\" and shows the ⌘K keycap.\nIt does not take text: it fires `mm-open-search` so the app can open its command palette. With\n`global-shortcut`, ⌘K (Ctrl+K elsewhere) fires it from anywhere on the page.\n\nWith `assistant-label` (such as \"Ask Marmot\") the end side gains the assistant's section: the\nmark from the `assistant-icon` slot and the label, set between hairlines and running the full\nheight of the bar, so it reads as a place rather than one more button. The whole section is the\nbutton. While `assistant-open` is set it takes the surface colour and a burnt sienna underline,\nlike the selected tab of the panel beneath it. It fires `mm-toggle-assistant`; the app opens or\ncloses its panel and sets `assistant-open` to match.\n\nInside `mm-app-shell` under 720px a menu button appears at the start to open the navigation drawer.",
           "name": "MmTopBar",
           "cssParts": [
             {
@@ -63534,6 +63626,10 @@
             {
               "description": "The bell button.",
               "name": "notifications"
+            },
+            {
+              "description": "The assistant's full-height section.",
+              "name": "assistant"
             }
           ],
           "slots": [
@@ -63548,6 +63644,10 @@
             {
               "description": "Extra actions and the `mm-avatar-menu`, after the bell and help buttons.",
               "name": "end"
+            },
+            {
+              "description": "The assistant's mark, such as `<mm-logo variant=\"mascot\" size=\"20\" label=\"\">`.",
+              "name": "assistant-icon"
             }
           ],
           "members": [
@@ -63626,6 +63726,37 @@
             },
             {
               "kind": "field",
+              "name": "assistantLabel",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shows the assistant's section with this label, such as \"Ask Marmot\".",
+              "attribute": "assistant-label"
+            },
+            {
+              "kind": "field",
+              "name": "assistantOpen",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The assistant's panel is open: the section shows as its selected tab.",
+              "attribute": "assistant-open",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "assistantShortcut",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The assistant's shortcut, shown in its tooltip, such as `mod+j`. Display only: register it in the app.",
+              "attribute": "assistant-shortcut"
+            },
+            {
+              "kind": "field",
               "name": "#trigger",
               "privacy": "private",
               "type": {
@@ -63658,6 +63789,13 @@
             {
               "description": "The bell was activated.",
               "name": "mm-open-notifications",
+              "type": {
+                "text": "CustomEvent<Record<string, never>>"
+              }
+            },
+            {
+              "description": "The assistant's section was activated.",
+              "name": "mm-toggle-assistant",
               "type": {
                 "text": "CustomEvent<Record<string, never>>"
               }
@@ -63733,6 +63871,33 @@
               "default": "false",
               "description": "Whether the navigation drawer is open, for the menu button's `aria-expanded`. Set by `mm-app-shell`.",
               "fieldName": "navExpanded"
+            },
+            {
+              "name": "assistant-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "Shows the assistant's section with this label, such as \"Ask Marmot\".",
+              "fieldName": "assistantLabel"
+            },
+            {
+              "name": "assistant-open",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "The assistant's panel is open: the section shows as its selected tab.",
+              "fieldName": "assistantOpen"
+            },
+            {
+              "name": "assistant-shortcut",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The assistant's shortcut, shown in its tooltip, such as `mod+j`. Display only: register it in the app.",
+              "fieldName": "assistantShortcut"
             }
           ],
           "superclass": {

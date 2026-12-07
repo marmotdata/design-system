@@ -32,6 +32,13 @@ export interface ThemeChangeDetail {
  * It does not take text: it fires `mm-open-search` so the app can open its command palette. With
  * `global-shortcut`, ⌘K (Ctrl+K elsewhere) fires it from anywhere on the page.
  *
+ * With `assistant-label` (such as "Ask Marmot") the end side gains the assistant's section: the
+ * mark from the `assistant-icon` slot and the label, set between hairlines and running the full
+ * height of the bar, so it reads as a place rather than one more button. The whole section is the
+ * button. While `assistant-open` is set it takes the surface colour and a burnt sienna underline,
+ * like the selected tab of the panel beneath it. It fires `mm-toggle-assistant`; the app opens or
+ * closes its panel and sets `assistant-open` to match.
+ *
  * Inside `mm-app-shell` under 720px a menu button appears at the start to open the navigation drawer.
  *
  * @tagname mm-top-bar
@@ -39,12 +46,15 @@ export interface ThemeChangeDetail {
  * @slot start - Page context, usually `mm-breadcrumbs`.
  * @slot search - Replaces the built-in search trigger.
  * @slot end - Extra actions and the `mm-avatar-menu`, after the bell and help buttons.
+ * @slot assistant-icon - The assistant's mark, such as `<mm-logo variant="mascot" size="20" label="">`.
  * @csspart bar - The bar.
  * @csspart nav-toggle - The menu button that opens the navigation drawer on narrow screens.
  * @csspart search - The search trigger.
  * @csspart notifications - The bell button.
+ * @csspart assistant - The assistant's full-height section.
  * @fires mm-open-search - {OpenSearchDetail} The search trigger was activated or ⌘K pressed.
  * @fires mm-open-notifications - {} The bell was activated.
+ * @fires mm-toggle-assistant - {} The assistant's section was activated.
  * @fires mm-nav-toggle - {} The narrow-screen menu button was activated. `mm-app-shell` opens its drawer.
  */
 export class MmTopBar extends LitElement {
@@ -77,6 +87,37 @@ export class MmTopBar extends LitElement {
       }
       .end {
         justify-content: flex-end;
+        align-self: stretch;
+      }
+      .assistant {
+        all: unset;
+        box-sizing: border-box;
+        align-self: stretch;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding-inline: var(--space-3);
+        margin-inline: var(--space-1);
+        border-inline: 1px solid var(--mm-rule);
+        color: var(--mm-text);
+        font: var(--text-label);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background var(--mm-dur-press) var(--mm-ease);
+      }
+      .assistant:hover {
+        background: var(--mm-selected);
+      }
+      .assistant:focus-visible {
+        outline: var(--mm-focus-ring-width) solid var(--mm-text);
+        outline-offset: calc(-1 * var(--mm-focus-ring-width));
+      }
+      .assistant[aria-pressed='true'] {
+        background: var(--mm-surface);
+        box-shadow: inset 0 -2px 0 var(--mm-primary);
+      }
+      .assistant ::slotted(*) {
+        flex: none;
       }
       .start ::slotted(*) {
         min-width: 0;
@@ -208,6 +249,12 @@ export class MmTopBar extends LitElement {
   @property({ attribute: 'help-href' }) accessor helpHref = '';
   /** Whether the navigation drawer is open, for the menu button's `aria-expanded`. Set by `mm-app-shell`. */
   @property({ type: Boolean, attribute: 'nav-expanded' }) accessor navExpanded = false;
+  /** Shows the assistant's section with this label, such as "Ask Marmot". */
+  @property({ attribute: 'assistant-label' }) accessor assistantLabel = '';
+  /** The assistant's panel is open: the section shows as its selected tab. */
+  @property({ type: Boolean, reflect: true, attribute: 'assistant-open' }) accessor assistantOpen = false;
+  /** The assistant's shortcut, shown in its tooltip, such as `mod+j`. Display only: register it in the app. */
+  @property({ attribute: 'assistant-shortcut' }) accessor assistantShortcut = '';
 
   @query('.trigger') accessor #trigger!: HTMLButtonElement | null;
 
@@ -285,11 +332,37 @@ export class MmTopBar extends LitElement {
         ${this.helpHref
           ? html`<mm-button variant="ghost" icon="help" href=${this.helpHref} label=${tr('helpAndDocs', 'Help and documentation')}></mm-button>`
           : nothing}
+        ${this.assistantLabel
+          ? html`<button
+              part="assistant"
+              class="assistant"
+              type="button"
+              aria-pressed=${this.assistantOpen ? 'true' : 'false'}
+              aria-keyshortcuts=${ifDefined(this.assistantShortcut ? keyshortcuts(this.assistantShortcut) : undefined)}
+              title=${this.assistantShortcut ? `${this.assistantLabel} (${shortcutText(this.assistantShortcut)})` : this.assistantLabel}
+              @click=${() => emit(this, 'mm-toggle-assistant', {})}
+            >
+              <slot name="assistant-icon"></slot>${this.assistantLabel}
+            </button>`
+          : nothing}
         <slot name="end"></slot>
       </div>
     </div>`;
   }
 }
+
+/** `mod+j` as aria-keyshortcuts: Meta on Apple, Control elsewhere. */
+const keyshortcuts = (keys: string): string =>
+  keys
+    .split('+')
+    .map((k) => (k === 'mod' ? (isApple() ? 'Meta' : 'Control') : k.length === 1 ? k.toUpperCase() : k))
+    .join('+');
+/** `mod+j` as people read it: ⌘J on Apple, Ctrl+J elsewhere. */
+const shortcutText = (keys: string): string =>
+  keys
+    .split('+')
+    .map((k) => (k === 'mod' ? (isApple() ? '⌘' : 'Ctrl+') : k.toUpperCase()))
+    .join('');
 
 const initials = (name: string): string => {
   const parts = name.trim().split(/\s+/).filter(Boolean);
