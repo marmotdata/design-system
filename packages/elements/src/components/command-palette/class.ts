@@ -57,6 +57,16 @@ export type PaletteSearch = (query: string, signal: AbortSignal, scope: PaletteS
 export interface MmPaletteSelectDetail {
   item: PaletteItem;
 }
+export interface MmPaletteAskDetail {
+  /** What was typed. */
+  query: string;
+}
+
+/** True when typed text reads as a question rather than a name to find. */
+export function looksLikeQuestion(text: string): boolean {
+  const t = text.trim().toLowerCase();
+  return t.endsWith('?') || /^(who|what|which|why|how|when|where|can|could|does|do|did|is|are|should|will|show me|tell me|find)\b/.test(t);
+}
 export interface MmPaletteQueryDetail {
   query: string;
   scope: PaletteScope;
@@ -181,7 +191,7 @@ function rangesFor(queryText: string, label: string): MatchRange[] {
 /* ------------------------------------------------------------------ view model */
 
 interface Row {
-  item: PaletteItem | 'retry' | 'search-all';
+  item: PaletteItem | 'retry' | 'search-all' | 'ask';
   ranges: MatchRange[];
 }
 interface Group {
@@ -250,6 +260,11 @@ const isTextEntry = (el: Element | null): boolean => {
  * every result, including when nothing matched. It fires `mm-search-all`; cancel it to route in a
  * single-page app.
  *
+ * With `ask-label` (such as "Ask Marmot"), every typed query starts with a row that hands it to an
+ * assistant: the label, then what was typed. It is the active row when the text reads as a
+ * question (it ends in "?" or starts with who, what, why, how and the like); otherwise the first
+ * match is. Choosing it fires `mm-ask` and closes. Put the assistant's mark in the `ask-icon` slot.
+ *
  * @tagname mm-command-palette
  * @summary The ⌘K palette: navigation, commands and live catalogue search.
  * @csspart panel - The dialog panel (`mm-raised`, `radius-lg`, `shadow-dialog`).
@@ -263,6 +278,8 @@ const isTextEntry = (el: Element | null): boolean => {
  * @fires mm-close - {null} When the palette closes.
  * @fires mm-query - {MmPaletteQueryDetail} When the query or scope changes.
  * @fires mm-search-all - {MmPaletteSearchAllDetail} When "Search the catalog for …" is chosen. Cancel it to route yourself.
+ * @fires mm-ask - {MmPaletteAskDetail} When the ask row is chosen.
+ * @slot ask-icon - The assistant's mark on the ask row, such as `<mm-logo variant="mascot" size="16" label="">`. Defaults to a speech bubble.
  */
 export class MmCommandPalette extends LitElement {
   static override styles = [
@@ -442,6 +459,13 @@ export class MmCommandPalette extends LitElement {
         white-space: nowrap;
       }
       .label:only-of-type,
+      .ask-icon {
+        display: inline-grid;
+        place-items: center;
+        flex: none;
+        min-inline-size: 16px;
+        block-size: 16px;
+      }
       .label.wide {
         max-width: none;
         flex: 1 1 auto;
@@ -532,12 +556,16 @@ export class MmCommandPalette extends LitElement {
   @property() accessor placeholder = '';
   /** The full search page, with `{query}` where the encoded query goes, e.g. `/discover?q={query}`. Adds a "Search the catalog for …" row to every query. */
   @property({ attribute: 'search-href' }) accessor searchHref = '';
+  /** Turns on the ask row, labelled with this, such as "Ask Marmot". */
+  @property({ attribute: 'ask-label' }) accessor askLabel = '';
   /** Toggle with ⌘K on Apple platforms and Ctrl+K elsewhere, from anywhere on the page. */
   @property({ type: Boolean, attribute: 'global-shortcut' }) accessor globalShortcut = false;
   /** Also open with "/" when focus is not in a text field. */
   @property({ type: Boolean, attribute: 'slash-shortcut' }) accessor slashShortcut = false;
 
   @state() accessor #active = 0;
+  /** Set once the person moves the active row themselves, so arriving results do not move it again. */
+  #moved = false;
   @state() accessor #results: PaletteResult[] = [];
   @state() accessor #resultsFor = '';
   @state() accessor #pending = false;
@@ -625,6 +653,7 @@ export class MmCommandPalette extends LitElement {
       add(tr('paletteGroupRecent', 'Recent'), recents.map((item) => ({ item, ranges: [] })));
       for (const c of this.commands) if (commandInScope(c)) add(groupOf(c), [{ item: c, ranges: [] }]);
     } else {
+      if (this.askLabel && scope !== 'commands') add(this.askLabel, [{ item: 'ask', ranges: [] }]);
       const scored = this.commands
         .filter(commandInScope)
         .map((c) => ({ c, m: fuzzyScore(q, c.label, c.keywords) }))
@@ -713,12 +742,14 @@ export class MmCommandPalette extends LitElement {
       this.query = raw;
     }
     this.#active = 0;
+    this.#moved = false;
   };
 
   #setScope(scope: PaletteScope) {
     if (scope === this.scope) return;
     this.scope = scope;
     this.#active = 0;
+    this.#moved = false;
   }
 
   /* --------------------------------------------------------------- keyboard */
@@ -731,6 +762,7 @@ export class MmCommandPalette extends LitElement {
 
   /** Moves the active row from the keyboard and scrolls it into view after the update. */
   #setActive(i: number) {
+    this.#moved = true;
     this.#active = i;
     this.#scrollPending = true;
   }
@@ -798,6 +830,12 @@ export class MmCommandPalette extends LitElement {
       void this.#runSearch();
       return;
     }
+    if (row.item === 'ask') {
+      const query = this.#text;
+      if (!this.inline) this.hide();
+      emit<MmPaletteAskDetail>(this, 'mm-ask', { query });
+      return;
+    }
     if (row.item === 'search-all') {
       const href = this.searchHref.replaceAll('{query}', encodeURIComponent(this.#text));
       const go = emit<MmPaletteSearchAllDetail>(this, 'mm-search-all', { query: this.#text, scope: this.scope, href }, { cancelable: true });
@@ -822,6 +860,8 @@ export class MmCommandPalette extends LitElement {
     }
     if (changed.has('search') && this.hasUpdated) this.#schedule();
     this.#buildRows();
+    // The ask row leads; it is the one Enter takes when the text reads as a question, otherwise the first match is
+    if (!this.#moved && this.#rows[0]?.item === 'ask') this.#active = looksLikeQuestion(this.#text) || this.#rows.length < 2 ? 0 : 1;
     if (this.#active >= this.#rows.length) this.#active = Math.max(0, this.#rows.length - 1);
   }
 
@@ -937,7 +977,10 @@ export class MmCommandPalette extends LitElement {
       id,
       onClick: () => this.#choose(index),
       onMove: () => {
-        if (this.#active !== index) this.#active = index;
+        if (this.#active !== index) {
+          this.#active = index;
+          this.#moved = true;
+        }
       },
     };
     const enter = active ? html`<mm-kbd keys="enter" aria-hidden="true"></mm-kbd>` : nothing;
@@ -956,6 +999,23 @@ export class MmCommandPalette extends LitElement {
         <mm-icon name="error" aria-hidden="true"></mm-icon>
         <span class="label">${tr('paletteSearchFailed', 'Catalog search failed')}</span>
         <span class="secondary">${tr('paletteRetry', 'Retry search')}</span>
+        <span class="keys">${enter}</span>
+      </div>`;
+    }
+    if (row.item === 'ask') {
+      return html`<div
+        role="option"
+        part="option ask"
+        class="ask"
+        id=${common.id}
+        aria-selected=${active ? 'true' : 'false'}
+        aria-setsize=${total}
+        aria-posinset=${index + 1}
+        @click=${common.onClick}
+        @pointermove=${common.onMove}
+      >
+        <span class="ask-icon"><slot name="ask-icon"><mm-icon name="chat" aria-hidden="true"></mm-icon></slot></span>
+        <span class="label wide">${this.#text}</span>
         <span class="keys">${enter}</span>
       </div>`;
     }
