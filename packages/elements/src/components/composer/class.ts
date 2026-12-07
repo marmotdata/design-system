@@ -44,7 +44,8 @@ const MAX_SUGGESTIONS = 4;
  * seconds, for a composer with no suggestions; with suggestions, use one static `placeholder` so
  * nothing is shown twice. They are decoration: assistive technology hears only the first, as the
  * native placeholder, and nothing rotates under reduced motion, while focused with text, or once
- * anything is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; the composer
+ * anything is typed. Ctrl+Enter (⌘+Enter on Apple) or the button fires `mm-submit`; with `enter-sends`,
+ * as in a chat, Enter sends and Shift+Enter starts a new line, and the hint shows ↵ alone. The composer
  * never submits an enclosing form itself, so the page decides what sending means.
  *
  * Form-associated: submits `value` under `name`, validates `required` and `maxlength`, resets with
@@ -64,7 +65,7 @@ const MAX_SUGGESTIONS = 4;
  * @csspart error - The error line.
  * @fires mm-input - {MmValueDetail} On every edit.
  * @fires mm-change - {MmValueDetail} When the value is committed (blur after editing).
- * @fires mm-submit - {MmValueDetail} When the person sends: the button, or Ctrl+Enter (⌘+Enter on Apple).
+ * @fires mm-submit - {MmValueDetail} When the person sends: the button, or Ctrl+Enter (⌘+Enter on Apple), or Enter with `enter-sends`.
  * @fires mm-suggest - {MmValueDetail} When a suggestion is chosen, before it fills the box. Cancelable.
  * @fires input - Native, composed; on every edit.
  * @fires change - Native, re-dispatched on the host when the value is committed.
@@ -248,6 +249,8 @@ export class MmComposer extends MmFieldControl {
   @property({ type: Boolean, reflect: true }) accessor loading = false;
   /** The send button's label. */
   @property({ attribute: 'submit-label' }) accessor submitLabel = '';
+  /** Enter sends and Shift+Enter starts a new line, as in a chat. For short questions; long writing keeps the default, where Enter is a new line. */
+  @property({ type: Boolean, reflect: true, attribute: 'enter-sends' }) accessor enterSends = false;
   /** What assistive technology calls the group of suggestions. Defaults to "Ideas". */
   @property({ attribute: 'suggestions-label' }) accessor suggestionsLabel = '';
 
@@ -347,7 +350,9 @@ export class MmComposer extends MmFieldControl {
     this.emitChange<MmValueDetail>({ value: this.value });
   };
   #onKeydown = (e: KeyboardEvent) => {
-    if (e.key !== 'Enter' || !isModKey(e)) return;
+    if (e.key !== 'Enter' || e.isComposing) return;
+    const sends = this.enterSends ? !e.shiftKey : isModKey(e);
+    if (!sends) return;
     e.preventDefault();
     this.#submit();
   };
@@ -417,7 +422,7 @@ export class MmComposer extends MmFieldControl {
             ?disabled=${disabled}
             aria-invalid=${invalid ? 'true' : 'false'}
             aria-describedby=${ifDefined(this.describedBy())}
-            aria-keyshortcuts="Control+Enter Meta+Enter"
+            aria-keyshortcuts=${this.enterSends ? 'Enter' : 'Control+Enter Meta+Enter'}
             @input=${this.#onInput}
             @change=${this.#onChange}
             @keydown=${this.#onKeydown}
@@ -427,7 +432,7 @@ export class MmComposer extends MmFieldControl {
         <div part="bar" class="bar">
           <div class="context"><slot name="footer"></slot></div>
           <div class="send">
-            <mm-kbd class="hint" keys="mod+enter" aria-hidden="true"></mm-kbd>
+            <mm-kbd class="hint" keys=${this.enterSends ? 'enter' : 'mod+enter'} aria-hidden="true"></mm-kbd>
             <mm-button
               part="submit"
               variant="primary"
