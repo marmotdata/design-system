@@ -39,7 +39,7 @@ const RAIL = 56;
  * @tagname mm-sidebar-nav
  * @summary The grouped sidebar navigation, with a collapsed rail.
  * @slot - `mm-nav-group` and `mm-nav-item` elements.
- * @slot header - The logo, usually `<mm-logo>`. An `mm-logo` shows its "M" monogram in the rail.
+ * @slot header - The logo, usually `<mm-logo>` or a link around one. Either way the `mm-logo` shows its "M" monogram in the rail.
  * @slot footer - Settings and the organisation switcher.
  * @csspart nav - The `nav` landmark.
  * @csspart header - The header area.
@@ -88,7 +88,8 @@ export class MmSidebarNav extends LitElement {
         padding-inline: var(--space-2);
         justify-content: center;
       }
-      :host([collapsed]) ::slotted(mm-logo) {
+      /* Inherited, so it also reaches an mm-logo inside a slotted link. */
+      :host([collapsed]) ::slotted(*) {
         --mm-logo-monogram: 1;
       }
       .header.empty {

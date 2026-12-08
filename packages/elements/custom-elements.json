@@ -52010,7 +52010,7 @@
               "name": ""
             },
             {
-              "description": "The logo, usually `<mm-logo>`. An `mm-logo` shows its \"M\" monogram in the rail.",
+              "description": "The logo, usually `<mm-logo>` or a link around one. Either way the `mm-logo` shows its \"M\" monogram in the rail.",
               "name": "header"
             },
             {
