@@ -115,8 +115,8 @@ export const TilesWithMeta: Story = {
   },
 };
 const kubernetes = html`
-  <mm-radio value="marmot" description="Nothing to paste. Set Kubernetes to trust this pipeline.">Marmot's identity</mm-radio>
-  <mm-radio value="in-cluster" description="Nothing to create. Uses the service account Marmot runs as."
+  <mm-radio value="marmot" description="Set Kubernetes to trust this pipeline.">Marmot's identity</mm-radio>
+  <mm-radio value="in-cluster" description="Uses the service account Marmot runs as."
     >This cluster's service account<mm-tag slot="meta">Recommended</mm-tag></mm-radio
   >
   <mm-radio value="token" description="Paste a server URL and a token.">API server and token</mm-radio>

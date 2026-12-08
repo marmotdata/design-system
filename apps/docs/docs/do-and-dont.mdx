@@ -94,6 +94,17 @@ Each pair uses real Marmot components. The full rules are in [Principles](./foun
   </Dont>
 </DoDont>
 
+## Say what it does, not what it spares
+
+<DoDont>
+  <Do html={`<mm-radio-group label="How should Marmot sign in to Kubernetes?" value="in-cluster"><mm-radio value="in-cluster" description="Uses the service account Marmot runs as.">This cluster's service account</mm-radio></mm-radio-group>`}>
+    The description says what the option does.
+  </Do>
+  <Dont html={`<mm-radio-group label="How should Marmot sign in to Kubernetes?" value="in-cluster"><mm-radio value="in-cluster" description="Nothing to create. Uses the service account Marmot runs as.">This cluster's service account</mm-radio></mm-radio-group>`}>
+    A "Nothing to …" fragment is a sales line. The sentence after it already says everything.
+  </Dont>
+</DoDont>
+
 ## Plain words for any employee
 
 <DoDont>

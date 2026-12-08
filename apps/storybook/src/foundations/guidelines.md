@@ -223,6 +223,7 @@ The logo is the Marmot wordmark only (`mm-logo`, with an "M" monogram in the col
 - The product term is "catalog".
 - Say what happened and what to do next. Nothing else.
 - No em dashes, hype verbs ("Supercharge", "Unlock", "Seamless"), staccato fragments or grouping in threes for rhythm.
+- Say what something does, not what it spares people. Never lead with "Nothing to paste.", "Nothing to create.", "No password to copy." or "No setup needed.": write "Uses the service account Marmot runs as.", not "Nothing to create. Uses the service account Marmot runs as."
 
 ### Words
 
