@@ -37419,7 +37419,7 @@
       "declarations": [
         {
           "kind": "class",
-          "description": "Multiselects pick several values, such as tags (`pii`, `finance`, `certified`), owners or\nproviders for a filter. Chosen values sit inside the field as removable tags (sunken, radius-sm,\nlike `mm-tag`); after `max-tags` the rest collapse to “+3” until the field has focus. Each value\nsubmits as its own FormData entry under the same name, like a native `<select multiple>`.\nOptions can come from slotted `mm-option` elements or an async `loader`.\n\nKeyboard follows the WAI-ARIA editable combobox pattern with a multi-selectable listbox: Down and\nUp open and move, Enter toggles the highlighted option and keeps the list open, Escape closes and\nthen clears the text, Backspace in an empty field removes the last value. Left arrow from the\nstart of the field moves through the tags; Backspace or Delete removes the focused tag.",
+          "description": "Multiselects pick several values, such as tags (`pii`, `finance`, `certified`), owners or\nproviders for a filter. Chosen values sit inside the field as removable tags (sunken, radius-sm,\nlike `mm-tag`); after `max-tags` the rest collapse to “+3” until the field has focus. Each value\nsubmits as its own FormData entry under the same name, like a native `<select multiple>`.\nOptions can come from slotted `mm-option` elements or an async `loader`.\n\nWith `allow-custom`, free text is accepted too, as for tags: Enter with nothing highlighted adds\nthe typed text (or the option whose label it matches) and never removes a value.\n\nKeyboard follows the WAI-ARIA editable combobox pattern with a multi-selectable listbox: Down and\nUp open and move, Enter toggles the highlighted option and keeps the list open, Escape closes and\nthen clears the text, Backspace in an empty field removes the last value. Left arrow from the\nstart of the field moves through the tags; Backspace or Delete removes the focused tag.",
           "name": "MmMultiselect",
           "cssParts": [
             {
@@ -37479,6 +37479,16 @@
               "default": "false",
               "description": "Visually hide the label (it is still announced).",
               "attribute": "hide-label"
+            },
+            {
+              "kind": "field",
+              "name": "allowCustom",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Accept free text that matches no option, such as a new tag.",
+              "attribute": "allow-custom"
             },
             {
               "kind": "field",
@@ -37633,6 +37643,11 @@
             },
             {
               "kind": "method",
+              "name": "#addText",
+              "privacy": "private"
+            },
+            {
+              "kind": "method",
               "name": "#remove",
               "privacy": "private",
               "parameters": [
@@ -37675,6 +37690,16 @@
               "kind": "field",
               "name": "#onTagKeydown",
               "privacy": "private"
+            },
+            {
+              "kind": "method",
+              "name": "renderEmpty",
+              "privacy": "protected",
+              "return": {
+                "type": {
+                  "text": "unknown"
+                }
+              }
             }
           ],
           "events": [
@@ -37724,6 +37749,15 @@
               "default": "false",
               "description": "Visually hide the label (it is still announced).",
               "fieldName": "hideLabel"
+            },
+            {
+              "name": "allow-custom",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Accept free text that matches no option, such as a new tag.",
+              "fieldName": "allowCustom"
             }
           ],
           "superclass": {

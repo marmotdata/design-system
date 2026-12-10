@@ -213,6 +213,25 @@ export const Empty: Story = {
   },
 };
 
+export const AllowCustom: Story = {
+  name: 'Free text (allow-custom)',
+  render: () => html`<mm-multiselect name="tags" label="Tags" allow-custom value="pii">${tags}</mm-multiselect>`,
+  play: async ({ canvasElement }) => {
+    const m = host(canvasElement);
+    input(m).focus();
+    await press('quarterly-close');
+    await waitFor(() => expect(m.shadowRoot!.querySelector('.status')).toHaveTextContent('Press Enter to use “quarterly-close”.'));
+    await press('{Enter}');
+    await waitFor(() => expect(m.value).toEqual(['pii', 'quarterly-close']));
+    await expect(input(m).value).toBe('');
+    await press('Orders{Enter}');
+    await waitFor(() => expect(m.value).toEqual(['pii', 'quarterly-close', 'orders']));
+    await press('pii{Enter}');
+    await waitFor(() => expect(input(m).value).toBe(''));
+    await expect(m.value).toEqual(['pii', 'quarterly-close', 'orders']);
+  },
+};
+
 export const RightToLeft: Story = { parameters: { dir: 'rtl' }, args: { label: 'الوسوم' } };
 
 export const BothThemes: Story = {

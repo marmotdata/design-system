@@ -30,6 +30,9 @@ const listConverter = {
  * submits as its own FormData entry under the same name, like a native `<select multiple>`.
  * Options can come from slotted `mm-option` elements or an async `loader`.
  *
+ * With `allow-custom`, free text is accepted too, as for tags: Enter with nothing highlighted adds
+ * the typed text (or the option whose label it matches) and never removes a value.
+ *
  * Keyboard follows the WAI-ARIA editable combobox pattern with a multi-selectable listbox: Down and
  * Up open and move, Enter toggles the highlighted option and keeps the list open, Escape closes and
  * then clears the text, Backspace in an empty field removes the last value. Left arrow from the
@@ -145,6 +148,8 @@ export class MmMultiselect extends MmListboxControl {
   @property({ type: Number, attribute: 'max-tags' }) accessor maxTags = 3;
   /** Visually hide the label (it is still announced). */
   @property({ type: Boolean, attribute: 'hide-label' }) accessor hideLabel = false;
+  /** Accept free text that matches no option, such as a new tag. */
+  @property({ type: Boolean, attribute: 'allow-custom' }) accessor allowCustom = false;
 
   @state() private accessor text = '';
   @state() private accessor focused = false;
@@ -231,6 +236,17 @@ export class MmMultiselect extends MmListboxControl {
     this.focus();
   }
 
+  #addText() {
+    const t = this.text.trim();
+    const match = this.options.find((o) => o.optionLabel.toLowerCase() === t.toLowerCase() && !o.disabled);
+    if (match) this.remember(match);
+    const v = match ? match.optionValue : t;
+    if (!this.value.includes(v)) this.#setValue([...this.value, v]);
+    this.text = '';
+    this.#setQuery('');
+    if (this.loader) this.scheduleLoad(0);
+  }
+
   #remove(v: string, focusAfter?: 'prev' | 'input') {
     const i = this.value.indexOf(v);
     this.#setValue(this.value.filter((x) => x !== v));
@@ -289,6 +305,9 @@ export class MmMultiselect extends MmListboxControl {
         if (this.open && this.activeOption) {
           e.preventDefault();
           this.pick(this.activeOption);
+        } else if (this.allowCustom && this.text.trim()) {
+          e.preventDefault();
+          this.#addText();
         } else if (this.loader && this.loadState === 'error') {
           e.preventDefault();
           this.retry();
@@ -350,6 +369,12 @@ export class MmMultiselect extends MmListboxControl {
       this.#remove(v, e.key === 'Backspace' ? 'prev' : 'input');
     }
   };
+
+  protected override renderEmpty(): unknown {
+    const t = this.text.trim();
+    if (this.allowCustom && t) return `${str('noResults')}. ${str('useCustom', { text: t })}`;
+    return str('noResults');
+  }
 
   override render() {
     const disabled = this.isDisabled;
