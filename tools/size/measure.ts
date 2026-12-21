@@ -44,7 +44,7 @@ for (const name of names) {
       },
     }],
   });
-  const entryOut = Object.entries(out.metafile!.outputs).find(([, o]) => o.entryPoint)![0];
+  const entryOut = Object.entries(out.metafile!.outputs).find(([, o]) => o.entryPoint?.endsWith(`${name}/define.js`))![0];
   const gz = (path: string) => gzipSync(out.outputFiles.find((f) => f.path.endsWith(path.replace(/^.*\//, '/')))!.contents).length / 1024;
   // Initial load = the entry plus every chunk it imports statically.
   const seen = new Set<string>();
