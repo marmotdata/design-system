@@ -12,6 +12,10 @@
     "name": "Airflow",
     "icon": "logos:airflow-icon"
   },
+  "airtable": {
+    "name": "Airtable",
+    "icon": "logos:airtable"
+  },
   "alertmanager": {
     "name": "Alertmanager",
     "icon": "simple-icons:prometheus"
@@ -19,6 +23,10 @@
   "alloydb": {
     "name": "AlloyDB",
     "icon": "logos:postgresql"
+  },
+  "amplitude": {
+    "name": "Amplitude",
+    "icon": "logos:amplitude-icon"
   },
   "amqp": {
     "name": "AMQP",
@@ -34,6 +42,14 @@
     "color": "ink",
     "generic": true
   },
+  "argo": {
+    "name": "Argo",
+    "icon": "logos:argo-icon"
+  },
+  "asana": {
+    "name": "Asana",
+    "icon": "logos:asana-icon"
+  },
   "asyncapi": {
     "name": "AsyncAPI",
     "icon": "logos:async-api-icon"
@@ -41,6 +57,10 @@
   "athena": {
     "name": "Athena",
     "icon": "logos:aws-athena"
+  },
+  "atlas": {
+    "name": "MongoDB Atlas",
+    "icon": "logos:mongodb-icon"
   },
   "atlassian": {
     "name": "Atlassian",
@@ -78,6 +98,14 @@
     "name": "Bigtable",
     "icon": "marks:bigtable"
   },
+  "bookstack": {
+    "name": "BookStack",
+    "icon": "simple-icons:bookstack"
+  },
+  "box": {
+    "name": "Box",
+    "icon": "logos:box"
+  },
   "cassandra": {
     "name": "Cassandra",
     "icon": "devicon:cassandra"
@@ -85,6 +113,10 @@
   "clickhouse": {
     "name": "ClickHouse",
     "icon": "devicon:clickhouse"
+  },
+  "clickup": {
+    "name": "ClickUp",
+    "icon": "logos:clickup-icon"
   },
   "cloud-run": {
     "name": "Cloud Run",
@@ -98,6 +130,10 @@
     "name": "CockroachDB",
     "icon": "simple-icons:cockroachlabs"
   },
+  "coda": {
+    "name": "Coda",
+    "icon": "logos:coda-icon"
+  },
   "confluent": {
     "name": "Confluent",
     "icon": "marks:confluent",
@@ -106,6 +142,10 @@
   "couchbase": {
     "name": "Couchbase",
     "icon": "logos:couchbase"
+  },
+  "cube": {
+    "name": "Cube",
+    "icon": "logos:cube-icon"
   },
   "customdashboard": {
     "name": "Custom Dashboard",
@@ -151,6 +191,11 @@
     "name": "Databricks",
     "icon": "simple-icons:databricks"
   },
+  "datacontract": {
+    "name": "Data Contract",
+    "icon": "material-symbols:contract-outline",
+    "generic": true
+  },
   "datadog": {
     "name": "Datadog",
     "icon": "simple-icons:datadog"
@@ -171,6 +216,10 @@
     "name": "Discord",
     "icon": "logos:discord-icon"
   },
+  "discourse": {
+    "name": "Discourse",
+    "icon": "logos:discourse-icon"
+  },
   "docusaurus": {
     "name": "Docusaurus",
     "icon": "logos:docusaurus"
@@ -184,6 +233,10 @@
     "icon": "material-symbols:database-outline",
     "color": "ink",
     "generic": true
+  },
+  "dropbox": {
+    "name": "Dropbox",
+    "icon": "logos:dropbox"
   },
   "druid": {
     "name": "Druid",
@@ -209,6 +262,10 @@
     "name": "Microsoft Fabric",
     "icon": "logos:microsoft-azure"
   },
+  "figma": {
+    "name": "Figma",
+    "icon": "logos:figma"
+  },
   "firebase": {
     "name": "Firebase",
     "icon": "logos:firebase-icon"
@@ -225,6 +282,14 @@
     "name": "Google Cloud Storage",
     "icon": "marks:gcs"
   },
+  "gitbook": {
+    "name": "GitBook",
+    "icon": "devicon:gitbook"
+  },
+  "gitea": {
+    "name": "Gitea",
+    "icon": "devicon:gitea"
+  },
   "github": {
     "name": "GitHub",
     "icon": "logos:github-icon"
@@ -236,6 +301,11 @@
   "gke": {
     "name": "Google GKE",
     "icon": "marks:gke"
+  },
+  "glossaryfile": {
+    "name": "Glossary file",
+    "icon": "material-symbols:dictionary-outline",
+    "generic": true
   },
   "glue": {
     "name": "AWS Glue",
@@ -302,6 +372,14 @@
     "name": "Impala",
     "icon": "logos:impala"
   },
+  "intercom": {
+    "name": "Intercom",
+    "icon": "logos:intercom-icon"
+  },
+  "jenkins": {
+    "name": "Jenkins",
+    "icon": "logos:jenkins"
+  },
   "jms": {
     "name": "JMS",
     "icon": "material-symbols:memory",
@@ -336,6 +414,11 @@
     "name": "LangChain",
     "icon": "simple-icons:langchain"
   },
+  "ldap": {
+    "name": "LDAP",
+    "icon": "material-symbols:group-outline",
+    "generic": true
+  },
   "linear": {
     "name": "Linear",
     "icon": "logos:linear-icon"
@@ -347,6 +430,10 @@
   "mariadb": {
     "name": "MariaDB",
     "icon": "logos:mariadb-icon"
+  },
+  "markdown": {
+    "name": "Markdown",
+    "icon": "logos:markdown"
   },
   "marmot": {
     "name": "Marmot",
@@ -363,6 +450,10 @@
     "name": "Matillion",
     "icon": "simple-icons:matillion"
   },
+  "mattermost": {
+    "name": "Mattermost",
+    "icon": "logos:mattermost-icon"
+  },
   "metabase": {
     "name": "Metabase",
     "icon": "logos:metabase"
@@ -375,9 +466,17 @@
     "name": "Microsoft Fabric",
     "icon": "logos:microsoft-azure"
   },
+  "mixpanel": {
+    "name": "Mixpanel",
+    "icon": "logos:mixpanel"
+  },
   "mlflow": {
     "name": "MLflow",
     "icon": "simple-icons:mlflow"
+  },
+  "monday": {
+    "name": "monday.com",
+    "icon": "logos:monday-icon"
   },
   "mongodb": {
     "name": "MongoDB",
@@ -406,6 +505,10 @@
   "nats": {
     "name": "NATS",
     "icon": "devicon:nats"
+  },
+  "neo4j": {
+    "name": "Neo4j",
+    "icon": "logos:neo4j"
   },
   "netezza": {
     "name": "Netezza",
@@ -455,6 +558,14 @@
     "name": "Oracle",
     "icon": "devicon:oracle"
   },
+  "outline": {
+    "name": "Outline",
+    "icon": "simple-icons:outline"
+  },
+  "pagerduty": {
+    "name": "PagerDuty",
+    "icon": "logos:pagerduty-icon"
+  },
   "pinot": {
     "name": "Pinot",
     "icon": "marks:pinot"
@@ -466,6 +577,10 @@
   "postgresql": {
     "name": "PostgreSQL",
     "icon": "logos:postgresql"
+  },
+  "posthog": {
+    "name": "PostHog",
+    "icon": "logos:posthog-icon"
   },
   "powerbi": {
     "name": "Power BI",
@@ -479,6 +594,10 @@
     "name": "Presto",
     "icon": "logos:presto-icon"
   },
+  "productboard": {
+    "name": "Productboard",
+    "icon": "logos:productboard-icon"
+  },
   "pubsub": {
     "name": "Pub/Sub",
     "icon": "marks:googlepubsub"
@@ -486,6 +605,10 @@
   "pulsar": {
     "name": "Pulsar",
     "icon": "devicon:pulsar"
+  },
+  "qdrant": {
+    "name": "Qdrant",
+    "icon": "logos:qdrant-icon"
   },
   "qlik": {
     "name": "Qlik",
@@ -520,6 +643,14 @@
     "name": "Redshift",
     "icon": "logos:aws-redshift"
   },
+  "risingwave": {
+    "name": "RisingWave",
+    "icon": "logos:risingwave-icon"
+  },
+  "rocketchat": {
+    "name": "Rocket.Chat",
+    "icon": "logos:rocket-chat-icon"
+  },
   "s3": {
     "name": "S3",
     "icon": "logos:aws-s3"
@@ -535,6 +666,10 @@
   "sap": {
     "name": "SAP",
     "icon": "logos:sap"
+  },
+  "sentry": {
+    "name": "Sentry",
+    "icon": "logos:sentry-icon"
   },
   "sftp": {
     "name": "SFTP",
@@ -615,6 +750,10 @@
     "icon": "material-symbols:graph-4",
     "generic": true
   },
+  "stripe": {
+    "name": "Stripe",
+    "icon": "logos:stripe"
+  },
   "superset": {
     "name": "Superset",
     "icon": "logos:apache-superset-icon"
@@ -631,6 +770,10 @@
     "name": "Tableau",
     "icon": "simple-icons:tableau"
   },
+  "temporal": {
+    "name": "Temporal",
+    "icon": "logos:temporal-icon"
+  },
   "teradata": {
     "name": "Teradata",
     "icon": "simple-icons:teradata"
@@ -643,6 +786,10 @@
   "timescale": {
     "name": "Timescale",
     "icon": "simple-icons:timescale"
+  },
+  "trello": {
+    "name": "Trello",
+    "icon": "logos:trello"
   },
   "trino": {
     "name": "Trino",
@@ -665,6 +812,10 @@
     "name": "Vertex AI",
     "icon": "marks:vertex-ai"
   },
+  "weaviate": {
+    "name": "Weaviate",
+    "icon": "logos:weaviate-icon"
+  },
   "websocket": {
     "name": "WebSocket",
     "icon": "material-symbols:link",
@@ -675,5 +826,17 @@
     "name": "WhereScape",
     "icon": "material-symbols:graph-4",
     "generic": true
+  },
+  "wikijs": {
+    "name": "Wiki.js",
+    "icon": "simple-icons:wikidotjs"
+  },
+  "zendesk": {
+    "name": "Zendesk",
+    "icon": "logos:zendesk-icon"
+  },
+  "zulip": {
+    "name": "Zulip",
+    "icon": "logos:zulip-icon"
   }
 }

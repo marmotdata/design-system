@@ -12,11 +12,14 @@ These render a neutral Material Symbol in ink beside the provider name. The desi
 - `customsearch` (Custom Search)
 - `customstorage` (Custom Storage)
 - `dagster` (Dagster)
+- `datacontract` (Data Contract)
 - `dremio` (Dremio)
+- `glossaryfile` (Glossary file)
 - `hex` (Hex)
 - `http` (HTTP)
 - `ibmmq` (IBM MQ)
 - `jms` (JMS)
+- `ldap` (LDAP)
 - `materialize` (Materialize)
 - `mqtt` (MQTT)
 - `mulesoft` (MuleSoft)
@@ -37,4 +40,7 @@ These render a neutral Material Symbol in ink beside the provider name. The desi
 
 Every fill in these marks is below 2:1 on Peat paper (#151210). They are shown as supplied, never recoloured; the design system should supply dark-ground artwork.
 
+- `amplitude` (Amplitude)
 - `pulsar` (Pulsar)
+- `sentry` (Sentry)
+- `zendesk` (Zendesk)
