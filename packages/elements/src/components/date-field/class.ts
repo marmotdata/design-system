@@ -110,7 +110,10 @@ export abstract class MmDateFieldBase extends MmFieldControl {
   }
 
   protected override willUpdate(changed: PropertyValues): void {
-    if (changed.has('value')) this.setFormValue(this.value || null, this.value);
+    if (changed.has('value')) {
+      this.setFormValue(this.value || null, this.value);
+      this.#committed = this.value;
+    }
   }
 
   protected override computeValidity() {
@@ -125,18 +128,28 @@ export abstract class MmDateFieldBase extends MmFieldControl {
     this.value = state ?? '';
   }
 
+  /** The last value emitted as mm-change, or set from outside. */
+  #committed = '';
+
   #onInput = () => {
     this.value = this.input!.value;
     this.updateValidity();
     this.emitInput<MmValueDetail>({ value: this.value });
+    // A date input's value is only ever complete or empty, so each input event is a commit.
+    // Chromium and Firefox also fire change then; WebKit fires change only on blur.
+    this.#commit();
   };
   #onChange = () => {
-    // Native date inputs fire change as each complete value lands, not only on blur.
     this.value = this.input!.value;
+    this.#commit();
+  };
+  #commit() {
+    if (this.value === this.#committed) return;
+    this.#committed = this.value;
     this.touched = true;
     this.updateValidity();
     this.emitChange<MmValueDetail>({ value: this.value });
-  };
+  }
   #onKeydown = (e: KeyboardEvent) => {
     if (e.key === 'Enter' && !e.isComposing && !e.defaultPrevented) this.implicitSubmit();
   };

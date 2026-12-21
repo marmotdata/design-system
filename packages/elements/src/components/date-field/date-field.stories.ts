@@ -87,7 +87,8 @@ export const KeyboardEdit: Story = {
     await expect(el.value).toBe('10:00');
     await press('{ArrowDown}{ArrowDown}');
     await expect(el.value).toBe('08:00');
-    await expect(change).toHaveBeenCalled();
+    // One mm-change per step in every browser: WebKit fires native change only on blur.
+    await expect(change).toHaveBeenCalledTimes(3);
     // The zone is read with the label, and the picker button stays out of the tab order.
     await expect(el.shadowRoot!.querySelector('label')!.textContent).toContain('(UTC)');
     const picker = el.shadowRoot!.querySelector('button');

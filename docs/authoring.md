@@ -134,7 +134,7 @@ Empty states, errors and confirmations keep their one sentence that says what ha
 
 ## Behaviour rules
 
-- Events: `emit(this, 'mm-change', detail)` from `../../core/events.js`. Prefix `mm-`, bubbling and composed. Document with `@fires`. Also let native `input`/`change` bubble where a native control is inside, or re-dispatch them, so Svelte `bind:` style code works.
+- Events: `emit(this, 'mm-change', detail)` from `../../core/events.js`. Prefix `mm-`, bubbling and composed. Document with `@fires`. Also let native `input`/`change` bubble where a native control is inside, or re-dispatch them, so Svelte `bind:` style code works. Don't time `mm-change` by the native `change` event alone: browsers fire it at different moments (WebKit fires it for date and time inputs only on blur). Emit `mm-change` when a value is committed, from whichever native event first shows it, and skip it when the value is the one last emitted, so each commit fires once in every browser.
 - Form controls extend `MmFormControl`: call `this.setFormValue(...)` on every value change, `this.setValidity(...)` after validation (anchor element marked `data-anchor`), implement `formResetCallback()`. Expose `value` as a property and reflect `name`, `disabled`, `required`.
 - Announce changes that happen without a page load (results, suggestions, items added or removed) through a visually hidden `role="status"` region. After adding an item, focus it; after removing one, focus the next item or the add control.
 - Keyboard: follow the WAI-ARIA Authoring Practices pattern for the widget (links in the class JSDoc). Use `rovingKeydown` from `core/roving.js` for composite widgets. RTL flips horizontal arrows (`isRtl(this)`).
