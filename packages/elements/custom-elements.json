@@ -17355,6 +17355,20 @@
             },
             {
               "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The last value emitted as mm-change, or set from outside.",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#onInput",
               "privacy": "private",
               "inheritedFrom": {
@@ -17365,6 +17379,15 @@
             {
               "kind": "field",
               "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
               "privacy": "private",
               "inheritedFrom": {
                 "name": "MmDateFieldBase",
@@ -18527,6 +18550,20 @@
             },
             {
               "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The last value emitted as mm-change, or set from outside.",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#onInput",
               "privacy": "private",
               "inheritedFrom": {
@@ -18537,6 +18574,15 @@
             {
               "kind": "field",
               "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
               "privacy": "private",
               "inheritedFrom": {
                 "name": "MmDateFieldBase",
@@ -19699,6 +19745,20 @@
             },
             {
               "kind": "field",
+              "name": "#committed",
+              "privacy": "private",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "description": "The last value emitted as mm-change, or set from outside.",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "field",
               "name": "#onInput",
               "privacy": "private",
               "inheritedFrom": {
@@ -19709,6 +19769,15 @@
             {
               "kind": "field",
               "name": "#onChange",
+              "privacy": "private",
+              "inheritedFrom": {
+                "name": "MmDateFieldBase",
+                "module": "src/components/date-field/class.ts"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "#commit",
               "privacy": "private",
               "inheritedFrom": {
                 "name": "MmDateFieldBase",
