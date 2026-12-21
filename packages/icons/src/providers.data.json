@@ -16,6 +16,10 @@
     "name": "Airtable",
     "icon": "logos:airtable"
   },
+  "alation": {
+    "name": "Alation",
+    "icon": "marks:alation"
+  },
   "alertmanager": {
     "name": "Alertmanager",
     "icon": "simple-icons:prometheus"
@@ -57,6 +61,11 @@
   "athena": {
     "name": "Athena",
     "icon": "logos:aws-athena"
+  },
+  "atlan": {
+    "name": "Atlan",
+    "icon": "marks:atlan",
+    "dark": "marks:atlan-dark"
   },
   "atlas": {
     "name": "MongoDB Atlas",
@@ -110,6 +119,10 @@
     "name": "Cassandra",
     "icon": "devicon:cassandra"
   },
+  "census": {
+    "name": "Census",
+    "icon": "marks:census"
+  },
   "clickhouse": {
     "name": "ClickHouse",
     "icon": "devicon:clickhouse"
@@ -133,6 +146,10 @@
   "coda": {
     "name": "Coda",
     "icon": "logos:coda-icon"
+  },
+  "collibra": {
+    "name": "Collibra",
+    "icon": "marks:collibra"
   },
   "confluent": {
     "name": "Confluent",
@@ -199,6 +216,10 @@
   "datadog": {
     "name": "Datadog",
     "icon": "simple-icons:datadog"
+  },
+  "datahub": {
+    "name": "DataHub",
+    "icon": "marks:datahub"
   },
   "db2": {
     "name": "Db2",
@@ -274,9 +295,17 @@
     "name": "Firehose",
     "icon": "marks:firehose"
   },
+  "fivetran": {
+    "name": "Fivetran",
+    "icon": "devicon:fivetran"
+  },
   "flink": {
     "name": "Flink",
     "icon": "logos:apache-flink-icon"
+  },
+  "freshdesk": {
+    "name": "Freshdesk",
+    "icon": "marks:freshdesk"
   },
   "gcs": {
     "name": "Google Cloud Storage",
@@ -343,10 +372,24 @@
     "name": "Grafana",
     "icon": "logos:grafana"
   },
+  "gravitino": {
+    "name": "Apache Gravitino",
+    "icon": "marks:gravitino"
+  },
+  "guru": {
+    "name": "Guru",
+    "icon": "marks:guru",
+    "dark": "marks:guru-dark"
+  },
   "hex": {
     "name": "Hex",
     "icon": "material-symbols:dashboard-outline",
     "generic": true
+  },
+  "hightouch": {
+    "name": "Hightouch",
+    "icon": "marks:hightouch",
+    "dark": "marks:hightouch-dark"
   },
   "hive": {
     "name": "Hive",
@@ -394,6 +437,10 @@
     "name": "Kafka Connect",
     "icon": "devicon:apachekafka"
   },
+  "kestra": {
+    "name": "Kestra",
+    "icon": "marks:kestra"
+  },
   "keycloak": {
     "name": "Keycloak",
     "icon": "simple-icons:keycloak"
@@ -419,6 +466,10 @@
     "icon": "material-symbols:group-outline",
     "generic": true
   },
+  "lightdash": {
+    "name": "Lightdash",
+    "icon": "marks:lightdash"
+  },
   "linear": {
     "name": "Linear",
     "icon": "logos:linear-icon"
@@ -440,6 +491,11 @@
     "icon": "marmot:monogram",
     "color": "ink"
   },
+  "marquez": {
+    "name": "Marquez",
+    "icon": "marks:marquez",
+    "dark": "marks:marquez-dark"
+  },
   "materialize": {
     "name": "Materialize",
     "icon": "material-symbols:database-outline",
@@ -453,6 +509,10 @@
   "mattermost": {
     "name": "Mattermost",
     "icon": "logos:mattermost-icon"
+  },
+  "mediawiki": {
+    "name": "MediaWiki",
+    "icon": "marks:mediawiki"
   },
   "metabase": {
     "name": "Metabase",
@@ -535,6 +595,11 @@
   "onedrive": {
     "name": "OneDrive",
     "icon": "logos:microsoft-onedrive"
+  },
+  "onetrust": {
+    "name": "OneTrust",
+    "icon": "marks:onetrust",
+    "dark": "marks:onetrust-dark"
   },
   "openapi": {
     "name": "OpenAPI",
@@ -671,6 +736,10 @@
     "name": "Sentry",
     "icon": "logos:sentry-icon"
   },
+  "servicenow": {
+    "name": "ServiceNow",
+    "icon": "devicon:servicenow"
+  },
   "sftp": {
     "name": "SFTP",
     "icon": "material-symbols:drive-file-move-outline",
@@ -687,6 +756,10 @@
   "slack": {
     "name": "Slack",
     "icon": "logos:slack-icon"
+  },
+  "smartsheet": {
+    "name": "Smartsheet",
+    "icon": "marks:smartsheet"
   },
   "snowflake": {
     "name": "Snowflake",
@@ -744,6 +817,10 @@
     "name": "StarRocks",
     "icon": "material-symbols:database-outline",
     "generic": true
+  },
+  "stepfunctions": {
+    "name": "AWS Step Functions",
+    "icon": "marks:stepfunctions"
   },
   "stitch": {
     "name": "Stitch",

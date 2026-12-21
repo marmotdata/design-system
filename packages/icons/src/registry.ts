@@ -5,7 +5,7 @@ export interface IconData {
 }
 
 /**
- * A provider mark. `artwork` marks keep their own colours and are never recoloured.
+ * A provider mark. `artwork` marks keep their own colours; a one-colour mark too dark for Peat has a generated ink `dark` variant.
  * `ink` marks are black artwork or neutral glyphs drawn in mm-text so they read on Peat.
  * `brand` marks are single-colour official marks drawn in their published brand colour.
  */
@@ -13,6 +13,8 @@ export interface ProviderMark {
   name: string;
   light: IconData;
   dark?: IconData;
+  /** How the dark artwork is coloured, when it differs from tone: 'ink' for a generated one-colour dark variant. */
+  darkTone?: 'ink';
   tone: 'artwork' | 'ink' | 'brand';
   brand?: string;
   generic?: boolean;

@@ -20,7 +20,8 @@ function loadProvider(key: string): Promise<void> | undefined {
 
 /**
  * A data provider's mark (PostgreSQL, Kafka, Snowflake). Provider logos are the only full-colour
- * artwork in working views and are never recoloured. Black marks are drawn in ink, so they read on Peat.
+ * artwork in working views and keep their own colours, with two exceptions so they read on Peat: black
+ * marks are drawn in ink, and a one-colour mark too dark for Peat is drawn in ink in the dark scheme.
  * Marks load lazily from the package itself; nothing is fetched from a third party.
  *
  * The package bundles a mark for every source Marmot catalogs through a plugin. An app that shows
@@ -119,7 +120,7 @@ export class MmProviderLogo extends LitElement {
     if (!mark) return html`<svg part="svg" aria-hidden="true"></svg>`;
     // A silhouette has no light or dark artwork to choose between: the light mark's shapes are used.
     const icon = !this.mono && this.#scheme.scheme === 'dark' && mark.dark ? mark.dark : mark.light;
-    this.dataset.tone = mark.generic ? 'generic' : mark.tone;
+    this.dataset.tone = mark.generic ? 'generic' : icon === mark.dark && mark.darkTone ? mark.darkTone : mark.tone;
     // Brand marks carry their published colour, which is artwork data rather than UI colour.
     const style = !this.mono && mark.tone === 'brand' && mark.brand ? `color:${mark.brand}` : nothing;
     return html`<svg

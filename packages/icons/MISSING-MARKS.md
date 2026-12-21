@@ -38,9 +38,6 @@ These render a neutral Material Symbol in ink beside the provider name. The desi
 
 ## Marks that need a Peat variant
 
-Every fill in these marks is below 2:1 on Peat paper (#151210). They are shown as supplied, never recoloured; the design system should supply dark-ground artwork.
+Every fill in these marks is below 2:1 on Peat paper (#151210). One-colour marks get an ink dark variant at build time; these have more than one colour, so they are shown as supplied and the design system should supply dark-ground artwork.
 
-- `amplitude` (Amplitude)
-- `pulsar` (Pulsar)
-- `sentry` (Sentry)
-- `zendesk` (Zendesk)
+- None
